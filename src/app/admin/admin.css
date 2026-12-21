@@ -25,6 +25,62 @@
 .console .tabs {
   margin: 32px 0;
 }
+.console .profile-grid {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+.console .profile-grid aside,
+.console .profile-grid form {
+  display: grid;
+  min-width: 0;
+  border-radius: 14px;
+  padding: clamp(16px, 3vw, 32px);
+  gap: 16px;
+  background: white;
+  border: 1px solid #dae2ec;
+}
+.console .profile-grid aside {
+  grid-area: auto;
+  margin: 0;
+  background: #112941;
+  color: white;
+  overflow-wrap: anywhere;
+}
+.console .profile-grid strong,
+.console .profile-grid h2 {
+  font-size: 22px;
+  margin: 0;
+}
+.console .profile-grid aside span {
+  color: #a7defc;
+}
+.console .profile-grid aside p {
+  margin: 0;
+  color: #e4eef6;
+  line-height: 1.6;
+}
+.console .profile-grid .reveal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.console .reveal input {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+}
+.console .profile-grid [role="alert"] {
+  color: #a42722;
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .console .profile-grid {
+    grid-template-columns: 1fr 1.7fr;
+  }
+}
 .console details {
   margin-top: 12px;
   padding-block: 8px;

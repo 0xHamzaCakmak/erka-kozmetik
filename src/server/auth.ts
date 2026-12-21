@@ -10,6 +10,12 @@ export type Staff = {
   username: string;
   role: "admin" | "sales" | "editor";
 };
+export function validPassword(value: string) {
+  const length = Array.from(value).length;
+  return (
+    length >= 15 && length <= 128 && !!value.trim() && !/[\r\n\0]/.test(value)
+  );
+}
 export async function credential(
   password: string,
   salt = randomBytes(16).toString("hex"),
@@ -62,6 +68,7 @@ export async function login(
   const pass = await credential(password, u?.credential.split(":")[0]);
   if (
     !u ||
+    u.credential.startsWith("setup-") ||
     !timingSafeEqual(Buffer.from(pass), Buffer.from(u.credential)) ||
     (!u.otp &&
       !local() &&
@@ -117,6 +124,61 @@ export async function logout(r: NextRequest) {
   await db().execute("DELETE FROM sessions WHERE digest=?", [
     hash(r.cookies.get(cookie)?.value || ""),
   ]);
+  const response = NextResponse.json({ ok: true });
+  response.cookies.delete(cookie);
+  return response;
+}
+
+export async function changePassword(
+  r: NextRequest,
+  current: string,
+  next: string,
+  setup?: string,
+) {
+  const user = setup ? null : await staff(r);
+  await throttle(r, "password:" + (user?.id ?? "setup"), 8);
+  if (!validPassword(next) || current === next) fail(422, "password");
+  const [account] = await rows<
+    Staff & { credential: string; otp: string | null }
+  >(
+    user
+      ? "SELECT * FROM staff WHERE id=? AND active=1"
+      : "SELECT * FROM staff WHERE username=? AND active=1",
+    [user?.id ?? "erka-admin"],
+  );
+  if (!account) fail(403, "password");
+  const [salt] = account.credential.split(":");
+  if (setup) {
+    if (
+      account.username !== "erka-admin" ||
+      account.role !== "admin" ||
+      account.otp !== null ||
+      !/^setup-\d+$/.test(salt) ||
+      Number(salt.slice(6)) <= Date.now()
+    )
+      fail(403, "password");
+  } else if (salt.startsWith("setup-")) fail(403, "password");
+  const expected = await credential(
+    setup ? setup + ":" + current : current,
+    salt,
+  );
+  if (!timingSafeEqual(Buffer.from(expected), Buffer.from(account.credential)))
+    fail(403, "password");
+  const value = await credential(next);
+  await transaction(async (c) => {
+    const [result] = await c.execute<import("mysql2").ResultSetHeader>(
+      "UPDATE staff SET credential=? WHERE id=? AND active=1 AND role=? AND BINARY credential=?",
+      [value, account.id, account.role, account.credential],
+    );
+    if (!result.affectedRows) fail(403, "password");
+    await c.execute("DELETE FROM sessions WHERE staff_id=?", [account.id]);
+    await audit(
+      c,
+      account.id,
+      setup ? "password_setup" : "password_changed",
+      account.username,
+    );
+  });
   const response = NextResponse.json({ ok: true });
   response.cookies.delete(cookie);
   return response;

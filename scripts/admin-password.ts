@@ -1,20 +1,25 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { audit, credential } from "../src/server/auth";
+import { randomBytes } from "node:crypto";
+import { audit, credential, validPassword } from "../src/server/auth";
 import { db, rows, transaction } from "../src/server/db";
 import type { ResultSetHeader } from "mysql2";
 
 export async function setAdminPassword(password: string) {
-  if (
-    Array.from(password).length < 15 ||
-    Array.from(password).length > 128 ||
-    !password.trim() ||
-    /[\r\n\0]/.test(password)
-  ) {
+  if (!validPassword(password)) {
     throw Error("Geçerli bir parola girin (15–128 karakter).");
   }
+  await save(await credential(password));
+}
+export async function setupLink() {
+  const token = randomBytes(32).toString("hex");
+  await save(
+    await credential(token + ":123456", "setup-" + (Date.now() + 15 * 60_000)),
+  );
+  return token;
+}
+async function save(value: string) {
   const name = "erka-admin";
-  const value = await credential(password);
   await transaction(async (c) => {
     const [user] = await rows<{
       id: number;
@@ -48,7 +53,11 @@ export async function setAdminPassword(password: string) {
     await audit(
       c,
       id,
-      user ? "password_reset_no_otp" : "admin_created_no_otp",
+      value.startsWith("setup-")
+        ? "setup_link_created"
+        : user
+          ? "password_reset_no_otp"
+          : "admin_created_no_otp",
       name,
     );
   });
@@ -57,9 +66,19 @@ if (
   process.argv[1] &&
   resolve(process.argv[1]) === resolve("scripts/admin-password.ts")
 ) {
-  setAdminPassword(readFileSync(0, "utf8"))
-    .then(() => {
-      console.log("erka-admin hazır. Yeni parolanızla giriş yapabilirsiniz.");
+  (process.argv[2] === "--setup"
+    ? setupLink()
+    : setAdminPassword(readFileSync(0, "utf8"))
+  )
+    .then((token) => {
+      console.log(
+        token
+          ? "15 dakika geçerli özel bağlantı\n" +
+              process.env.APP_ORIGIN +
+              "/admin/#setup=" +
+              token
+          : "erka-admin hazır. Yeni parolanızla giriş yapabilirsiniz.",
+      );
     })
     .catch((e) => {
       console.error("ERKA:", e.code || e.message);

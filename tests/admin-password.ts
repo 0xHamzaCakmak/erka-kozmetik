@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs";
 import mysql from "mysql2/promise";
 import { NextRequest } from "next/server";
 import { Secret } from "otpauth";
-import { login, otp } from "../src/server/auth";
+import { login, otp, changePassword } from "../src/server/auth";
 import { config, rows } from "../src/server/db";
-import { setAdminPassword } from "../scripts/admin-password";
+import { setAdminPassword, setupLink } from "../scripts/admin-password";
 import { migrate } from "../scripts/schema-migrations";
 
 async function test() {
@@ -39,6 +39,30 @@ async function test() {
     const signIn = (pass: string, code = "", user = name) =>
       login(req, user, pass, code);
     await assert.rejects(setAdminPassword("short"));
+    const token = await setupLink();
+    await assert.rejects(signIn("123456"), { status: 401 });
+    await assert.rejects(changePassword(req, "123456", pw, "a".repeat(64)), {
+      status: 403,
+    });
+    await assert.rejects(changePassword(req, "wrong", pw, token), {
+      status: 403,
+    });
+    await changePassword(req, "123456", pw, token);
+    await assert.rejects(changePassword(req, "123456", next, token), {
+      status: 403,
+    });
+    const session = await signIn(pw);
+    const signed = new NextRequest(req.url, {
+      headers: { cookie: session.headers.get("set-cookie")!.split(";")[0] },
+    });
+    await assert.rejects(changePassword(signed, "wrong", next), {
+      status: 403,
+    });
+    await changePassword(signed, pw, next);
+    await assert.rejects(changePassword(signed, next, pw), { status: 401 });
+    await assert.rejects(signIn(pw), { status: 401 });
+    await signIn(next);
+    process.env.RATE_SECRET = randomBytes(32).toString("hex");
     await setAdminPassword(pw);
     assert.equal((await signIn(pw)).status, 200);
     const secret = new Secret().base32;

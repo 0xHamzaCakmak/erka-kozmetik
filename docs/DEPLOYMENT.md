@@ -6,6 +6,12 @@ Paylaşımlı sunucuda otomatik kurulum ve HTTPS için [VPS kılavuzunu](VPS.md)
 
 VPS'de proje dizininde güncel sürümü dağıttıktan sonra `bash admin-password.sh` çalıştırın. 15–128 karakterlik benzersiz parolayı iki kez girin. Komut hesabı oluşturur veya etkin erka-admin yöneticisinin parolasını değiştirir, ikinci faktörünü kaldırır ve açık oturumlarını kapatır. Bu seçenekle aşağıdaki iki faktörlü ilk yönetici oluşturma adımını atlayın. Diğer kullanıcıların giriş koşulları değişmez.
 
+### Profil üzerinden ilk şifreyi belirleme
+
+Alternatif olarak dağıtım sonrasında proje dizininde `bash admin-password.sh --setup` çalıştırın. Bu komut erka-admin hesabını oluşturur veya mevcut şifresini hemen geçersiz kılar, iki aşamalı doğrulamayı kaldırır ve tüm oturumlarını kapatır. Terminaldeki özel bağlantıyı paylaşmayın. 15 dakika içinde bağlantıyı açıp geçici şifre olarak `123456` girin ve yeni şifrenizi kaydedin. Geçici şifre normal girişte kullanılamaz. Bağlantının süresi dolarsa komutu yeniden çalıştırın.
+
+Sonraki değişiklikler için yönetim panelinde Profil sekmesini açın. Mevcut şifrenizi ve yeni şifrenizi girin. Kaydettiğinizde tüm oturumlar kapanır.
+
 ## Günlük kullanım
 
 ERKA tek Next.js projesidir. Arayüz ve API aynı sürümle yayınlanır. HTTP uçları src/app/api, sunucu kuralları src/server, modeller database/schema.ts, uzun süren görevler scripts/worker.ts içindedir. PM2 web uygulamasını ve kuyruk işçisini ayrı süreçlerde çalıştırır.

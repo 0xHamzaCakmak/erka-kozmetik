@@ -66,6 +66,7 @@ const labels: Record<string, string> = {
 const date = (s: string) =>
   new Date(s).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
 export default function Admin() {
+  const [setup, setSetup] = useState("");
   const [data, set] = useState<{
     user: User;
     items: unknown[];
@@ -98,6 +99,11 @@ export default function Admin() {
     set(json);
   }
   useEffect(() => {
+    const match = /^#setup=([a-f0-9]{64})$/.exec(location.hash);
+    if (match) {
+      setSetup(match[1]);
+      return;
+    }
     refresh().catch(() => {
       msg("Bağlantı kurulamadı.");
       set(null);
@@ -114,6 +120,16 @@ export default function Admin() {
       });
       if (!r.ok) {
         if (r.status === 401) set(null);
+        if (action === "password" && (r.status === 403 || r.status === 422)) {
+          msg(
+            r.status === 422
+              ? "Yeni şifrenizi kontrol edin."
+              : setup
+                ? "Geçici şifre hatalı veya bağlantı geçersiz."
+                : "Mevcut şifre yanlış.",
+          );
+          return;
+        }
         msg(
           r.status === 409
             ? "Kayıt değişti. Yenileyin."
@@ -125,7 +141,12 @@ export default function Admin() {
         );
         return;
       }
-      if (action === "logout") {
+      if (action === "logout" || action === "password") {
+        if (action === "password") {
+          setSetup("");
+          history.replaceState(null, "", location.pathname);
+          msg("Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.");
+        }
         select("sales");
         filter("");
         number(0);
@@ -158,7 +179,14 @@ export default function Admin() {
           )}
         </div>
         {notice && <p role="status">{notice}</p>}
-        {data === undefined ? (
+        {setup ? (
+          <Profile
+            user={{ username: "erka-admin", role: "admin", id: 0 }}
+            initial
+            busy={busy}
+            submit={(values) => save("password", { ...values, setup })}
+          />
+        ) : data === undefined ? (
           <p>Yükleniyor…</p>
         ) : !data ? (
           <form
@@ -205,9 +233,11 @@ export default function Admin() {
                 sales: "Talepler",
                 content: "İçerik ve markalar",
                 audit: "İşlem geçmişi",
+                profile: "Profil",
               })
                 .filter(
                   ([v]) =>
+                    v === "profile" ||
                     data.user.role === "admin" ||
                     (data.user.role === "editor"
                       ? v === "content"
@@ -223,7 +253,13 @@ export default function Admin() {
                   </button>
                 ))}
             </div>
-            {view === "sales" ? (
+            {view === "profile" ? (
+              <Profile
+                user={data.user}
+                busy={busy}
+                submit={(values) => save("password", values)}
+              />
+            ) : view === "sales" ? (
               <>
                 <div className="between">
                   <h1>Satış talepleri</h1>
@@ -498,5 +534,104 @@ export default function Admin() {
         )}
       </div>
     </main>
+  );
+}
+
+function Profile({
+  user,
+  initial = false,
+  busy,
+  submit,
+}: {
+  user: User;
+  initial?: boolean;
+  busy: boolean;
+  submit: (values: { current: string; next: string }) => void;
+}) {
+  const [error, setError] = useState("");
+  const [visible, toggle] = useState(false);
+  return (
+    <section className="profile">
+      <h1>Profil</h1>
+      <div className="profile-grid">
+        <aside>
+          <strong>{user.username}</strong>
+          <span>
+            {{ admin: "Yönetici", sales: "Satış", editor: "Editör" }[user.role]}
+          </span>
+          <p>
+            {initial
+              ? "İlk giriş için kalıcı şifrenizi belirleyin. Bu bağlantı 15 dakika geçerlidir."
+              : "Şifrenizi değiştirdiğinizde tüm cihazlardaki oturumlarınız kapanır."}
+          </p>
+        </aside>
+        <form
+          method="post"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fields = new FormData(e.currentTarget);
+            const current = String(fields.get("current")),
+              next = String(fields.get("next"));
+            if (next !== fields.get("repeat"))
+              return setError("Yeni şifreler eşleşmiyor.");
+            if (next === current)
+              return setError(
+                "Yeni şifreniz mevcut şifrenizden farklı olmalı.",
+              );
+            if (
+              Array.from(next).length < 15 ||
+              Array.from(next).length > 128 ||
+              !next.trim()
+            )
+              return setError("15–128 karakterlik bir şifre seçin.");
+            setError("");
+            submit({ current, next });
+          }}
+        >
+          <h2>{initial ? "Şifre belirle" : "Şifre değiştir"}</h2>
+          <input type="hidden" autoComplete="username" value={user.username} />
+          <label>
+            {initial ? "Geçici şifre" : "Mevcut şifre"}
+            <input
+              type={visible ? "text" : "password"}
+              name="current"
+              required
+              autoComplete="current-password"
+            />
+          </label>
+          <label>
+            Yeni şifre
+            <input
+              type={visible ? "text" : "password"}
+              name="next"
+              required
+              autoComplete="new-password"
+            />
+            <small>15–128 karakter kullanın.</small>
+          </label>
+          <label>
+            Yeni şifreyi tekrarlayın
+            <input
+              type={visible ? "text" : "password"}
+              name="repeat"
+              required
+              autoComplete="new-password"
+            />
+          </label>
+          <label className="reveal">
+            <input
+              type="checkbox"
+              checked={visible}
+              onChange={(e) => toggle(e.target.checked)}
+            />{" "}
+            Şifreleri göster
+          </label>
+          {error && <p role="alert">{error}</p>}
+          <button disabled={busy} className="btn">
+            {busy ? "Kaydediliyor…" : "Şifreyi kaydet"}
+          </button>
+        </form>
+      </div>
+    </section>
   );
 }

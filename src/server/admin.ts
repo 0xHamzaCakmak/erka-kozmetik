@@ -2,12 +2,13 @@ import { NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { rows, transaction } from "./db";
-import { staff, login, logout, audit } from "./auth";
+import { staff, login, logout, audit, changePassword } from "./auth";
 import { fail, json, origin } from "./http";
 import { pages } from "../content.json";
 export async function dashboard(r: NextRequest) {
   const user = await staff(r);
   const view = r.nextUrl.searchParams.get("view");
+  if (view === "profile") return json({ user, items: [] });
   if (view === "audit") {
     if (user.role !== "admin") fail(403, "role");
     return json({
@@ -61,6 +62,15 @@ const action = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("logout") }),
   z.object({
+    action: z.literal("password"),
+    current: z.string().min(1).max(256),
+    next: z.string().max(256),
+    setup: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
+  }),
+  z.object({
     action: z.literal("restore"),
     code: z.string().length(3),
     revision: z.number().int(),
@@ -110,6 +120,8 @@ export async function mutate(r: NextRequest) {
   if (data.action === "login")
     return login(r, data.username, data.password, data.code);
   if (data.action === "logout") return logout(r);
+  if (data.action === "password")
+    return changePassword(r, data.current, data.next, data.setup);
   const user = await staff(r);
   await transaction(async (c) => {
     if (data.action === "update") {
