@@ -31,9 +31,7 @@ fi
 
 for cmd in flock curl tar pm2; do require "$cmd"; done
 export ERKA_HOME="${ERKA_HOME:-$HOME/.local/share/erka}"
-export ERKA_PORT="${ERKA_PORT:-3124}"
 [[ $ERKA_HOME == /* && $ERKA_HOME != / ]] || die 'Use an absolute ERKA_HOME'
-[[ $ERKA_PORT =~ ^[1-9][0-9]{0,4}$ && $ERKA_PORT -le 65535 ]] || die 'Invalid port'
 shared=$ERKA_HOME/shared
 current=$ERKA_HOME/current
 mkdir -p "$shared" "$ERKA_HOME/releases" "$ERKA_HOME/backups"
@@ -46,6 +44,15 @@ if ((pull)); then
 fi
 runtime=$shared/runtime.env
 migrator=$shared/migration.env
+require ss
+pm2 ping 9>&- >/dev/null
+ERKA_PORT=$(node scripts/port.cjs 9>&-)
+export ERKA_PORT
+echo "ERKA port: $ERKA_PORT"
+if [[ -n ${ERKA_VPS_SOURCE:-} ]]; then
+  [[ $mode == deploy ]] || die 'VPS setup requires normal deploy mode'
+  node scripts/vps-db.cjs "$shared" "$ERKA_VPS_SOURCE"
+fi
 [[ -s $migrator ]] || die "Set DB_USERNAME and DB_PASSWORD in $migrator first"
 node scripts/live-env.cjs "$runtime" "$mode"
 chmod 600 "$runtime" "$migrator"
@@ -88,12 +95,14 @@ restart(){
 }
 healthy(){
   for attempt in {1..30}; do
-    if curl -fsS --max-time 3 "http://127.0.0.1:$ERKA_PORT/api/health/" 2>/dev/null | grep -q '"ok":true' &&
+    if node scripts/port.cjs --verify 9>&- 2>/dev/null &&
+       curl -fsS --max-time 3 "http://127.0.0.1:$ERKA_PORT/api/health/" 2>/dev/null | grep -q '"ok":true' &&
        curl -fsS --max-time 5 "http://127.0.0.1:$ERKA_PORT/tr/" -o /dev/null; then return 0; fi
     sleep 2
   done
   return 1
 }
+[[ $(node scripts/port.cjs 9>&-) == "$ERKA_PORT" ]] || die 'Port changed during build'
 switch_release "$release"
 if ! restart || ! healthy; then
   if [[ -n $previous && -d $previous ]]; then

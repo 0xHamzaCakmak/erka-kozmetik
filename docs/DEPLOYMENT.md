@@ -1,5 +1,7 @@
 # ERKA • Code First ve Ubuntu dağıtımı
 
+Paylaşımlı sunucuda otomatik kurulum ve HTTPS için [VPS kılavuzunu](VPS.md) izleyin.
+
 ## Günlük kullanım
 
 ERKA tek Next.js projesidir. Arayüz ve API aynı sürümle yayınlanır. HTTP uçları src/app/api, sunucu kuralları src/server, modeller database/schema.ts, uzun süren görevler scripts/worker.ts içindedir. PM2 web uygulamasını ve kuyruk işçisini ayrı süreçlerde çalıştırır.
@@ -31,7 +33,7 @@ db:local ve test:migrations yalnızca aynı makinedeki kardeş projenin yerel My
 
 ## İlk kurulum • aynı VPS üzerinde MySQL
 
-Ubuntu üzerinde Bash, Node.js 22.23 veya uyumlu daha yeni bir sürüm, npm, PM2, MySQL 8 ve mysqldump, curl, tar, flock ve HTTPS sonlandıran Nginx gerekir. Ayrı bir dağıtım kullanıcısı kullanın. Varsayılan çalışma kökü $HOME/.local/share/erka, port 3124. ERKA_HOME ve ERKA_PORT değişkenlerini tüm dağıtımlarda aynı tutun.
+Ubuntu üzerinde Bash, Node.js 22.23 veya uyumlu daha yeni bir sürüm, npm, PM2, MySQL 8 ve mysqldump, curl, tar, flock ve HTTPS sonlandıran Nginx gerekir. Ayrı bir dağıtım kullanıcısı kullanın. Varsayılan çalışma kökü $HOME/.local/share/erka, ilk port adayı 3124. Seçim shared/port dosyasına kaydedilir. ss komutu gereklidir. ERKA_HOME ve ERKA_PORT değişkenlerini tüm dağıtımlarda aynı tutun.
 
 ```bash
 export ERKA_HOME="$HOME/.local/share/erka"
@@ -72,8 +74,8 @@ shared/migration.env yalnızca ayrı DB_USERNAME ve DB_PASSWORD değerlerini iç
 - MySQL DDL otomatik commit yapabilir. Kesinti durumunda yarım kalan kayıt yeniden çalıştırmayı engeller. Önce schema_history, ilgili SQL ve mevcut tablo tanımlarını karşılaştırın. Yedeği ayrı bir ortamda doğrulayın. İncelemeden geçmiş kaydını silmeyin veya tamamlanmış işaretlemeyin.
 - Next.js derlemesi MySQL verisi okuduğu için migration derlemeden önce çalışır. Mevcut sürümle uyumlu, eklemeli değişiklikler yapın. Alan kaldırmayı eski uygulama artık kullanmadığında ayrı yayına bırakın.
 - Derleme geçince current bağlantısı yeni sürüme çevrilir. PM2 erka-web ve erka-worker süreçlerini yeniden başlatır. /api/health/ MySQL erişimini ve tamamlanmamış migration durumunu, /tr/ ise sayfa yanıtını kontrol eder. Sağlık kontrolü başarısız olursa önceki sürüm varsa uygulama geri alınır. Veritabanı otomatik geri sarılmaz.
-- Nginx 127.0.0.1:3124 adresine yönlendirmeli, gerçek Host ve X-Real-IP başlıklarını kendisi ayarlamalı, dosya sınırını 11m tutmalıdır. HTTPS ve DNS yapılandırması sunucuda ayrıca yapılır. İşçi her turdan sonra bir dakika bekler. Ayrı cron görevi kurmayın. [SMTP ve ClamAV ayarları](BACKEND.md) tamamlanmadan teslimatlar ve dosya taraması beklemede kalır.
+- Nginx shared/port dosyasındaki port üzerinden 127.0.0.1 adresine yönlendirmeli, gerçek Host ve X-Real-IP başlıklarını kendisi ayarlamalı, dosya sınırını 11m tutmalıdır. HTTPS ve DNS yapılandırması sunucuda ayrıca yapılır. İşçi her turdan sonra bir dakika bekler. Ayrı cron görevi kurmayın. [SMTP ve ClamAV ayarları](BACKEND.md) tamamlanmadan teslimatlar ve dosya taraması beklemede kalır.
 
 ## Doğrulama
 
-`bash deploy.sh --check` mevcut bağımlılıklarla model, TypeScript ve iş kuralı testlerini çalıştırır. Veritabanını değiştirmez. Yayın sonrasında `curl -fsS http://127.0.0.1:3124/api/health/` ve `pm2 status` ile sonucu kontrol edin. Sistem durumu için current dizininde `node --env-file="$ERKA_HOME/shared/runtime.env" --import tsx scripts/migrate.ts --status` kullanın.
+`bash deploy.sh --check` mevcut bağımlılıklarla model, TypeScript ve iş kuralı testlerini çalıştırır. Veritabanını değiştirmez. Yayın sonrasında `curl -fsS "http://127.0.0.1:$(cat "$ERKA_HOME/shared/port")/api/health/"` ve `pm2 status` ile sonucu kontrol edin. Sistem durumu için current dizininde `node --env-file="$ERKA_HOME/shared/runtime.env" --import tsx scripts/migrate.ts --status` kullanın.
