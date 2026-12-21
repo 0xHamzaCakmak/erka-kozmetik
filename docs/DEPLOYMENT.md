@@ -2,6 +2,10 @@
 
 Paylaşımlı sunucuda otomatik kurulum ve HTTPS için [VPS kılavuzunu](VPS.md) izleyin.
 
+## erka-admin için yalnızca parolayla giriş
+
+VPS'de proje dizininde güncel sürümü dağıttıktan sonra `bash admin-password.sh` çalıştırın. 15–128 karakterlik benzersiz parolayı iki kez girin. Komut hesabı oluşturur veya etkin erka-admin yöneticisinin parolasını değiştirir, ikinci faktörünü kaldırır ve açık oturumlarını kapatır. Bu seçenekle aşağıdaki iki faktörlü ilk yönetici oluşturma adımını atlayın. Diğer kullanıcıların giriş koşulları değişmez.
+
 ## Günlük kullanım
 
 ERKA tek Next.js projesidir. Arayüz ve API aynı sürümle yayınlanır. HTTP uçları src/app/api, sunucu kuralları src/server, modeller database/schema.ts, uzun süren görevler scripts/worker.ts içindedir. PM2 web uygulamasını ve kuyruk işçisini ayrı süreçlerde çalıştırır.

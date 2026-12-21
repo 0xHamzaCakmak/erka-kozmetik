@@ -183,14 +183,17 @@ export default function Admin() {
                 autoComplete="current-password"
               />
             </label>
-            <label>
-              Doğrulama kodu (etkinse)
-              <input
-                name="code"
-                autoComplete="one-time-code"
-                inputMode="numeric"
-              />
-            </label>
+            <details>
+              <summary>İki aşamalı doğrulama kullananlar</summary>
+              <label>
+                Doğrulama kodu
+                <input
+                  name="code"
+                  autoComplete="one-time-code"
+                  inputMode="numeric"
+                />
+              </label>
+            </details>
             <button disabled={busy} className="btn">
               Giriş yap
             </button>

@@ -57,7 +57,7 @@ const action = z.discriminatedUnion("action", [
     action: z.literal("login"),
     username: z.string().max(120),
     password: z.string().max(256),
-    code: z.string().max(8),
+    code: z.string().max(8).default(""),
   }),
   z.object({ action: z.literal("logout") }),
   z.object({
