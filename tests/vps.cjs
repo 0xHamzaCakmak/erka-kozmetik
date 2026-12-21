@@ -6,7 +6,39 @@ const path = require("node:path");
 const os = require("node:os");
 const { parseEnv } = require("node:util");
 const { select } = require("../scripts/port.cjs");
-const { prepare, endpoint } = require("../scripts/vps-db.cjs");
+const { prepare, endpoint, findSource } = require("../scripts/vps-db.cjs");
+test("discover a single nested database env without printing credentials", (t) => {
+  const root = dir(t);
+  assert.throws(() => findSource(root), /Found: none/);
+  fs.mkdirSync(path.join(root, "apps", "api"), { recursive: true });
+  const file = path.join(root, "apps", "api", ".env.production");
+  fs.writeFileSync(file, "DB_HOST=localhost\nDB_PASSWORD=hidden");
+  fs.writeFileSync(path.join(root, ".env"), "PUBLIC_URL=example");
+  assert.equal(findSource(root), file);
+  fs.writeFileSync(
+    path.join(root, ".env"),
+    "DATABASE_URL=mysql://user:hidden@localhost/test",
+  );
+  assert.throws(
+    () => findSource(root),
+    (e) => e.message.includes("MASAMQR_ENV") && !e.message.includes("hidden"),
+  );
+});
+test("explicit socket mode discovers MySQL port without source env", (t) => {
+  const root = dir(t);
+  prepare(root, "socket", (sql) =>
+    sql === "SELECT @@port;" ? "3308" : "3308\t0\t0\t0",
+  );
+  assert.equal(
+    parseEnv(fs.readFileSync(path.join(root, "runtime.env"), "utf8")).DB_PORT,
+    "3308",
+  );
+  fs.unlinkSync(path.join(root, "migration.env"));
+  assert.throws(
+    () => prepare(root, "auto"),
+    (e) => e.code === "ENOENT" && e.path.endsWith("migration.env"),
+  );
+});
 function dir(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "erka-test-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));

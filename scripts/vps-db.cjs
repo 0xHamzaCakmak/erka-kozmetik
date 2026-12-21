@@ -1,5 +1,5 @@
 const fs = require("node:fs");
-const { join } = require("node:path");
+const { join, resolve } = require("node:path");
 const { parseEnv } = require("node:util");
 const { randomBytes } = require("node:crypto");
 const { spawnSync } = require("node:child_process");
@@ -37,6 +37,47 @@ function sql(input) {
     );
   return r.stdout.trim();
 }
+function findSource(root) {
+  const candidates = [];
+  function visit(dir, depth) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (entry.name.startsWith(".") && !entry.name.startsWith(".env"))
+        continue;
+      const file = join(dir, entry.name);
+      if (
+        entry.isDirectory() &&
+        depth &&
+        !["node_modules", "vendor", "dist", "build", "backups"].includes(
+          entry.name,
+        )
+      ) {
+        visit(file, depth - 1);
+      } else if (
+        entry.isFile() &&
+        [
+          ".env",
+          ".env.production",
+          ".env.prod",
+          ".env.production.local",
+        ].includes(entry.name)
+      ) {
+        const env = parseEnv(fs.readFileSync(file, "utf8"));
+        if (env.DB_HOST || env.DATABASE_URL) candidates.push(file);
+      }
+    }
+  }
+  if (fs.existsSync(root)) visit(root, 3);
+  if (candidates.length !== 1) {
+    throw Error(
+      "Expected one MySQL env file under " +
+        root +
+        ". Found: " +
+        (candidates.join(", ") || "none") +
+        ". Set MASAMQR_ENV=/absolute/path/.env or use MASAMQR_ENV=socket for local MySQL.",
+    );
+  }
+  return candidates[0];
+}
 function prepare(shared, source, query = sql) {
   const runtime = join(shared, "runtime.env"),
     migration = join(shared, "migration.env");
@@ -57,7 +98,14 @@ function prepare(shared, source, query = sql) {
       throw Error("Existing ERKA settings differ. No overwrite.");
     return;
   }
-  const port = endpoint(read(source));
+  if (source === "auto") source = findSource(resolve("../masamqr"));
+  const port =
+    source === "socket"
+      ? endpoint({
+          DB_HOST: "127.0.0.1",
+          DB_PORT: query("SELECT @@port;") || "invalid",
+        })
+      : endpoint(read(source));
   const status = query(
     "SELECT @@port, (SELECT COUNT(*) FROM information_schema.schemata WHERE schema_name='erka'), (SELECT COUNT(*) FROM mysql.user WHERE User IN ('erka_app','erka_migrator')), @@skip_name_resolve;",
   );
@@ -123,12 +171,17 @@ function prepare(shared, source, query = sql) {
   }
   fs.rmdirSync(pending);
 }
-module.exports = { prepare, endpoint };
+module.exports = { prepare, endpoint, findSource };
 if (require.main === module) {
   try {
     prepare(...process.argv.slice(2));
   } catch (e) {
-    console.error(e.code || e.message);
+    console.error(
+      "ERKA MySQL:",
+      e.code
+        ? [e.code, e.syscall, e.path].filter(Boolean).join(" ")
+        : e.message,
+    );
     process.exitCode = 1;
   }
 }

@@ -18,7 +18,9 @@ bash vps.sh --install
 
 Daha önce klonladıysanız klonlama yerine depo içinde `git pull --ff-only` çalıştırın. MySQL oturum açamıyorsa yetkili yerel erişimi yapılandırmadan devam etmeyin. Parolayı komuta eklemeyin.
 
-Betik sırayla ../masamqr/backend/.env ve ../masamqr/.env yollarını arar. Dosya başka yerdeyse `MASAMQR_ENV=/tam/yol/.env bash vps.sh --install` kullanın. Dosya kabuk komutu olarak çalıştırılmaz. DB_HOST ve DB_PORT veya mysql bağlantı adresi DATABASE_URL üzerinden yalnızca localhost ya da 127.0.0.1 kabul edilir. Yerel MySQL soketindeki port eşleşmelidir. Diğer uygulamanın parolası kopyalanmaz.
+Betik ../masamqr altında üç dizin derinliğine kadar .env, .env.production, .env.prod ve .env.production.local dosyalarında DB_HOST veya DATABASE_URL arar. Tek aday varsa kullanır. Birden fazla aday varsa yalnızca yollarını gösterir. Dosya başka yerdeyse `MASAMQR_ENV=/tam/yol/.env bash vps.sh --install` kullanın. Dosya kabuk komutu olarak çalıştırılmaz. DB_HOST ve DB_PORT veya mysql bağlantı adresi DATABASE_URL üzerinden yalnızca localhost ya da 127.0.0.1 kabul edilir. Yerel MySQL soketindeki port eşleşmelidir. Diğer uygulamanın parolası kopyalanmaz.
+
+MasamQR dosyası yoksa ve hedef veritabanı sunucusu VPS üzerinde varsayılan MySQL soketine bağlıysa önce yukarıdaki SELECT ile sürüm ve portu doğrulayın. Ardından `MASAMQR_ENV=socket bash vps.sh --install` komutuyla portu doğrudan o sunucudan okuyabilirsiniz. Bu seçenek MasamQR ayarlarını okumaz. Mevcut ERKA ayarlarından biri eksikse hata iletisindeki dosya yolunu kontrol edin ve eksik dosyayı yedekten geri yükleyin.
 
 İlk kurulum erka veritabanını açar. erka_app veri işlemlerini, erka_migrator şema değişikliklerini yürütür. Rastgele oluşturulan parolalar depo dışındaki ~/.local/share/erka/shared dizininde runtime.env ve migration.env dosyalarına 600 izniyle yazılır. Sonraki dağıtımlarda kaynak .env gerekmez. SQL kurulumu yarıda kalırsa shared/pending altındaki dosyaları koruyun. MySQL DDL işlemleri kısmen uygulanmış olabilir. Hesap ve yetkileri incelemeden yeniden kurmayın.
 

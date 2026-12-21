@@ -23,9 +23,7 @@ if [[ -e $conf ]]; then
 fi
 if [[ $action == --install ]]; then
   for cmd in mysql mysqldump; do command -v "$cmd" >/dev/null || fail "Missing $cmd"; done
-  source_env=../masamqr/backend/.env
-  [[ -f $source_env ]] || source_env=../masamqr/.env
-  export ERKA_VPS_SOURCE="${MASAMQR_ENV:-$source_env}"
+  export ERKA_VPS_SOURCE="${MASAMQR_ENV:-auto}"
   bash deploy.sh 8>&-
   install -d -m 755 "$web"
 else
