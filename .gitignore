@@ -1,0 +1,16 @@
+node_modules/
+.next/
+tmp/
+*.tsbuildinfo
+.env*
+next-env.d.ts
+
+!.env.example
+.private/
+ERKA_Web_Projesi.pdf
+runtime.env
+migration.env
+backups/
+*.sql.part
+*.log
+

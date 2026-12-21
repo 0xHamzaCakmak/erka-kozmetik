@@ -1,0 +1,1390 @@
+{
+  "pages": [
+    {
+      "id": "P01",
+      "url": ["/tr/", "/en/"],
+      "name": ["Ana sayfa", "Home"],
+      "rows": [
+        [
+          "H1",
+          "Türkiye’den markalı FMCG ürünleri tedariki",
+          "Branded FMCG sourcing from Türkiye"
+        ],
+        [
+          "Alt başlık",
+          "Listeniz tek yerde. Tedarikiniz İstanbul’dan.",
+          "One list. Sourced from Istanbul."
+        ],
+        [
+          "Metin",
+          "Kişisel bakım, ev bakımı ve gıda ürünlerini tek listede paylaşın. Markaları, ambalajları ve sevkiyat seçeneklerini birlikte netleştirelim.",
+          "Send one list for personal care, household products and groceries. We’ll review brands, pack sizes and shipping options with you."
+        ]
+      ]
+    },
+    {
+      "id": "P02",
+      "url": ["/tr/kurumsal/", "/en/about/"],
+      "name": ["Hakkımızda", "About ERKA"],
+      "rows": [
+        [
+          "H1",
+          "İstanbul’dan dünyaya FMCG tedariki",
+          "FMCG sourcing from Istanbul"
+        ],
+        [
+          "Giriş",
+          "ERKA’yı 2019 yılında İstanbul’da kurduk. Bugün Türkiye’deki ve yurt dışındaki market zincirlerine, toptancılara ve ticaret şirketlerine kozmetik, kişisel bakım, ev bakımı, gıda ve içecek ürünleri tedarik ediyoruz.",
+          "We founded ERKA in Istanbul in 2019. Today we supply retail chains, wholesalers and trading companies in Türkiye and abroad with cosmetics, personal care, household products, food and beverages."
+        ],
+        [
+          "H2",
+          "Her liste farklı bir rafı anlatır",
+          "Every buying list reflects a different market"
+        ],
+        [
+          "Metin",
+          "Aynı markanın ambalajı, dili ve koli düzeni pazara göre değişebilir. Bu yüzden önce hangi ürünü, hangi ölçüde ve nereye istediğinizi sorarız. Tedarik seçeneklerini bu bilgilerle karşılaştırır, fiyatı ve teslim koşullarını teklifimizde ayrı ayrı gösteririz.",
+          "Pack sizes, label languages and case configurations can vary across markets. We start by asking which item you need, in what size and where it is going. We compare sourcing options and set out pricing and delivery terms separately in your quote."
+        ]
+      ]
+    },
+    {
+      "id": "P03",
+      "url": ["/tr/kurumsal/misyon-vizyon/", "/en/about/mission-vision/"],
+      "name": ["Misyon ve vizyon", "Mission and vision"],
+      "rows": [
+        ["H1", "Misyonumuz ve vizyonumuz", "Our mission and vision"],
+        [
+          "Giriş",
+          "Satın alma kararını kolaylaştırmak için ürün, ambalaj ve sevkiyat bilgilerini aynı görüşmede bir araya getiriyoruz.",
+          "We bring product details, packaging requirements and shipping options into one conversation so buyers can make informed decisions."
+        ],
+        ["H2", "Misyonumuz", "Our mission"],
+        [
+          "Metin",
+          "Market zincirlerinin ve toptancıların ihtiyaç duyduğu gıda, kozmetik ve hijyen ürünlerini rekabetçi koşullarla tedarik etmek ve ihraç etmek için çalışıyoruz. Her pazarda alıcının ürün şartlarını, etiket beklentisini ve gereken belgeleri siparişin başında netleştirmeyi görevimiz sayıyoruz.",
+          "Our mission is to source and export food, cosmetics and hygiene products on competitive terms for retailers and wholesalers. We work with buyers to establish product specifications, labelling requirements and documentation needs at the start of each order."
+        ],
+        ["H3", "Günlük karşılığı", "What this means for buyers"],
+        [
+          "Metin",
+          "Talebinizi hızla ele alır, teyit bekleyen noktaları açıkça bildiririz. Ürün değişikliği gerektiğinde seçimi sizinle birlikte yaparız.",
+          "We review your enquiry promptly and flag any details awaiting confirmation. If a substitution is needed, we discuss it with you first."
+        ],
+        ["H2", "Vizyonumuz", "Our vision"],
+        [
+          "Metin",
+          "Yeni pazarlarda kalıcı ticaret ilişkileri geliştirmek ve dünyanın farklı bölgelerindeki alıcıların düzenli olarak başvurduğu bir tedarik ortağı olmak istiyoruz. Büyümemizi, tekrar eden siparişlerde gösterdiğimiz tutarlılık ve değişen ihtiyaçlara uyum yeteneğimizle ölçmeyi hedefliyoruz.",
+          "We aim to build lasting relationships in new markets and become a regular sourcing partner for buyers across regions. We want to measure our growth by consistency across repeat orders and our ability to respond as buying needs change."
+        ]
+      ]
+    },
+    {
+      "id": "P04",
+      "url": ["/tr/kurumsal/degerler/", "/en/about/values/"],
+      "name": ["Değerlerimiz", "Our values"],
+      "rows": [
+        [
+          "H1",
+          "Bir siparişte önem verdiğimiz ilkeler",
+          "The principles behind each order"
+        ],
+        [
+          "Giriş",
+          "Güven, bir sonraki adımı iki tarafın da bilmesiyle başlar. İlk tekliften sevkiyat hazırlığına kadar bu anlayışla hareket ederiz.",
+          "Trust starts when both sides know what comes next. That guides our work from the first quote to shipment preparation."
+        ],
+        ["H2", "Açık iletişim", "Clarity"],
+        [
+          "Metin",
+          "Fiyatı, ambalajı ve teslim koşullarını ayrı gösterir, henüz teyit edilmemiş bir bilgiyi kesinleştiğinde paylaşırız.",
+          "We separate price, pack details and delivery terms. We flag open questions and follow up once information is confirmed."
+        ],
+        ["H2", "Hız ve sorumluluk", "Prompt, accountable service"],
+        [
+          "Metin",
+          "Talepte eksik bilgi varsa doğru ürüne ulaşmak için gereken ayrıntıları sorarız.",
+          "If we need more information, we ask for the details that identify the right product."
+        ],
+        ["H2", "Ürün doğruluğu", "Product accuracy"],
+        [
+          "Metin",
+          "Ürün adının yanında gramajı, varyantı ve varsa barkodu karşılaştırırız. Farklı seçenekleri onayınıza sunarız.",
+          "We compare product names, sizes, variants and barcodes where available. You decide whether an alternative works for you."
+        ],
+        ["H3", "Uzun vadeli iş birliği", "Long-term cooperation"],
+        [
+          "Metin",
+          "Tekrar siparişlerde önceki gereksinimleri gözden geçirir, değişen ambalaj ve teslimat koşullarını yeniden netleştiririz.",
+          "For repeat orders, we review your earlier requirements and reconfirm any changes to packaging or delivery."
+        ]
+      ]
+    },
+    {
+      "id": "P05",
+      "url": ["/tr/kurumsal/kalite/", "/en/about/quality/"],
+      "name": ["Kalite ve belgeler", "Quality and documents"],
+      "rows": [
+        [
+          "H1",
+          "Kalite politikamız ve belgeler",
+          "Our quality policy and documentation"
+        ],
+        [
+          "Giriş",
+          "Kalite yaklaşımımız, teklif ettiğimiz ürünle teslimat için hazırlanan ürünün aynı özellikleri taşımasını sağlamaya dayanır.",
+          "Our quality policy centres on matching the goods prepared for dispatch to the specifications agreed in your quote."
+        ],
+        ["H2", "Ürün ve ambalaj kontrolü", "Product and packaging checks"],
+        [
+          "Metin",
+          "Ürünün adı, varyantı, gramajı, ambalaj dili ve koli bilgisini talebinizle karşılaştırırız. Bir fark tespit ettiğimizde sevkiyat planını ilerletmeden önce sizinle görüşürüz.",
+          "We compare the item, variant, size, label language and case details with your request. If we identify a difference, we discuss it with you before moving forward."
+        ],
+        [
+          "H2",
+          "Gereken belgeyi birlikte belirleyelim",
+          "Tell us which document you need"
+        ],
+        [
+          "Metin",
+          "Belgenin kapsamı ürün, tesis, faaliyet ve varış ülkesine göre değişebilir. Ürün adıyla birlikte istediğiniz belgeyi ve pazarı bildirin. Mevcut sürümü, geçerlilik kapsamını ve paylaşım koşullarını inceleyelim.",
+          "Requirements may depend on the product, facility, activity and destination. Send us the product name, document requested and target market. We’ll check the current version, scope and conditions for disclosure."
+        ],
+        ["H3", "Bir fark bildirmek için", "Report a discrepancy"],
+        [
+          "Metin",
+          "Teklif veya sipariş referansını ve ilgili ambalaj bilgisini ekibimize iletin. Konuyu kayıtla eşleştirip izlenecek adımları paylaşalım.",
+          "Send your quote or order reference and the relevant pack details. We’ll match them to the record and explain the next steps."
+        ]
+      ]
+    },
+    {
+      "id": "P06",
+      "url": ["/tr/kategoriler/", "/en/categories/"],
+      "name": ["Kategoriler", "Categories"],
+      "rows": [
+        ["H1", "Ürün kategorileri", "Product categories"],
+        [
+          "Giriş",
+          "17 kategori içinde arama yapın veya ilgilendiğiniz ürün grubunu seçin.",
+          "Search across 17 categories or select a product group."
+        ],
+        ["H2", "Güzellik ve kişisel bakım", "Beauty and personal care"],
+        [
+          "Metin",
+          "Kozmetikten saç, cilt, ağız ve erkek bakımına, deodorant ve kokulara kadar aradığınız ürün biçimini seçin.",
+          "Explore cosmetics, hair, skin, oral and men’s care, deodorants and fragrances by product format."
+        ],
+        ["H2", "Bebek ve hijyen", "Baby care and hygiene"],
+        [
+          "Metin",
+          "Bez, mendil ve kadın hijyeni ürünlerinde beden ve paket adedini belirtin.",
+          "Specify size and pack count for diapers, wipes and feminine hygiene products."
+        ],
+        ["H2", "Ev bakımı", "Home care"],
+        [
+          "Metin",
+          "Temizlik, çamaşır, bulaşık ve ortam kokularında ürün tipini ve ambalajı karşılaştırın.",
+          "Compare formats and packs for cleaning, laundry, dishwashing and air care."
+        ],
+        ["H2", "Gıda ve içecek", "Food and beverages"],
+        [
+          "Metin",
+          "Gıda, şekerleme ve içecek taleplerinde net miktarı ve ambalaj dilini paylaşın.",
+          "For groceries, confectionery and drinks, share the net quantity and label language."
+        ],
+        [
+          "H3",
+          "Profesyonel ve kurumsal ürünler",
+          "Professional and institutional products"
+        ],
+        [
+          "Metin",
+          "Kullanım alanını, dolum tipini ve kurumsal ambalaj ölçüsünü iletin.",
+          "Tell us the setting, refill format and commercial pack size."
+        ]
+      ]
+    },
+    {
+      "id": "P07",
+      "url": ["/tr/markalar/", "/en/brands/"],
+      "name": ["Markalar", "Brands"],
+      "rows": [
+        ["H1", "Tedarik için marka seçin", "Find a brand to source"],
+        [
+          "Giriş",
+          "Aradığınız markayı seçin ve ürünü ambalaj ölçüsüyle tarif edin.",
+          "Select a brand and describe the item and pack size."
+        ],
+        ["H2", "Marka dizini", "Brand directory"],
+        [
+          "Metin",
+          "İsme göre arayın veya ilgilendiğiniz kategoriyi seçin. Ürünün bulunabilirliğini ve gönderim koşullarını varış ülkenize göre kontrol ederiz.",
+          "Search by name or filter by category. We’ll check product availability and shipping options for your destination."
+        ],
+        ["H3", "Aradığınız marka listede yok mu?", "Can’t find a brand?"],
+        [
+          "Metin",
+          "Ürün adını ve varsa barkodunu teklif formuna yazın. Elinizde bir liste varsa doğrudan yükleyin.",
+          "Enter the product name and barcode, if known, in the quote form. You can also upload a list."
+        ],
+        [
+          "Dipnot",
+          "Markalar ilgili hak sahiplerine aittir. Dizinde yer alan isimler tedarik taleplerini kolaylaştırmak amacıyla gösterilir. Resmî distribütörlük veya münhasır yetki anlamına gelmez.",
+          "Brand names belong to their respective owners. They are listed to help buyers identify products. A listing does not imply official or exclusive distribution rights."
+        ]
+      ]
+    },
+    {
+      "id": "P08",
+      "url": ["/tr/ic-ticaret/", "/en/wholesale-turkiye/"],
+      "name": ["İç ticaret", "Wholesale in Türkiye"],
+      "rows": [
+        [
+          "H1",
+          "Türkiye’de toptan FMCG tedariki",
+          "Wholesale FMCG supply in Türkiye"
+        ],
+        [
+          "Giriş",
+          "Ulusal zincirlere ve yerel marketlere, toptancılara, bayilere, e-ticaret şirketlerine ve Türkiye’de alım yapan ihracatçılara markalı hızlı tüketim ürünleri sağlıyoruz.",
+          "We supply branded consumer goods to national chains, local supermarkets, wholesalers, dealers, e- commerce companies and exporters purchasing in Türkiye."
+        ],
+        [
+          "H2",
+          "Raf ve depo ihtiyacınızı birlikte değerlendirelim",
+          "Plan for your shelves and warehouse"
+        ],
+        [
+          "Metin",
+          "Bir şube için belirli bir ürüne veya birden fazla teslimat noktası için farklı kategorilere ihtiyaç duyabilirsiniz. Marka, tam ürün adı, ambalaj ölçüsü ve miktarı paylaşın. Birden fazla adres varsa şehir bazında dağılımı belirtin.",
+          "You may need one specific item for a store or several categories for multiple delivery locations. Share the brand, exact item, pack size and quantity. For multiple destinations, include the breakdown by city."
+        ],
+        ["H2", "Bir paletten başlayan alımlar", "Orders from one pallet"],
+        [
+          "Metin",
+          "Asgari sipariş bir palettir. Peşin ödeme ile çalışıyoruz. Stok durumunu, koli düzenini ve sevk seçeneklerini talebinize göre değerlendirip ürün bazında fiyatlandırıyoruz.",
+          "Our minimum order is one pallet. Payment is in advance. We check availability, case configuration and dispatch options for your enquiry, then quote by item."
+        ],
+        ["H3", "Düzenli tedarik", "Recurring purchases"],
+        [
+          "Metin",
+          "Tekrar eden alımlarda sevk sıklığını ve planlanan ilk teslim tarihini ekleyin. Alternatif ürün değerlendirebiliyorsanız bunu listenizde belirtin.",
+          "For repeat orders, include delivery frequency and the preferred first delivery date. Mark any items for which you would consider alternatives."
+        ]
+      ]
+    },
+    {
+      "id": "P09",
+      "url": ["/tr/ihracat/", "/en/exports/"],
+      "name": ["İhracat", "Export services"],
+      "rows": [
+        ["H1", "Türkiye’den FMCG ihracatı", "FMCG exports from Türkiye"],
+        [
+          "Giriş",
+          "Market zincirleri, ithalatçılar ve toptancılar için kişisel bakım, temizlik, gıda ve içecek ürünleri tedarik ediyoruz. Farklı markalar için taleplerinizi İstanbul’daki ekibimize tek listede gönderebilirsiniz.",
+          "We source personal care, cleaning products, food and beverages for retail chains, importers and wholesalers. Send our Istanbul team one list covering all the brands you need."
+        ],
+        [
+          "H2",
+          "Teklifinizi pazara göre hazırlayalım",
+          "A quote tailored to your market"
+        ],
+        [
+          "Metin",
+          "Ürün adı, gramaj, istediğiniz miktar, etiket dili ve varış noktasını birlikte inceleyelim. Varsa zorunlu belgeleri, kabul edeceğiniz asgari raf ömrünü ve hedef yükleme tarihini de paylaşın.",
+          "Tell us the item, size, quantity, label language and destination. Include any required documents, minimum remaining shelf life and preferred loading date."
+        ],
+        [
+          "H2",
+          "Markaları aynı yüklemede birleştirme",
+          "Bringing brands together in one shipment"
+        ],
+        [
+          "Metin",
+          "Taşıma koşulları birbiriyle uyumlu ürünleri tek konteynerde birleştirebiliriz. Kara, deniz, hava ve demir yolu seçeneklerini yük türü ve rotaya göre değerlendiririz.",
+          "Where transport requirements are compatible, we can consolidate different brands in one container. We assess road, sea, air and rail options based on the cargo and route."
+        ],
+        ["H3", "Ticari koşullar", "Commercial terms"],
+        [
+          "Metin",
+          "Bir paletten başlayan siparişlerde peşin ödeme ile çalışıyoruz. Teslim şekli, teslim yeri ve navlun kapsamı teklif aşamasında ayrıca belirlenir.",
+          "Orders start at one pallet, with payment in advance. The delivery term, named place and freight coverage are agreed at quotation stage."
+        ]
+      ]
+    },
+    {
+      "id": "P10",
+      "url": ["/tr/tedarik-lojistik/", "/en/sourcing-logistics/"],
+      "name": ["Tedarik ve lojistik", "Sourcing and logistics"],
+      "rows": [
+        [
+          "H1",
+          "Ürün tedariki ve sevkiyat planı",
+          "Product sourcing and shipment planning"
+        ],
+        [
+          "Giriş",
+          "Farklı markaları aynı satın alma listesinde birleştirebilirsiniz. Ürünleri, ambalaj koşullarını ve taşıma seçeneklerini birlikte ele alırız.",
+          "Combine brands in one buying list. We review the products, packaging requirements and transport options together."
+        ],
+        ["H2", "01 Aradığınız ürünü belirliyoruz", "01 Identify the product"],
+        [
+          "Metin",
+          "Tedarik kanallarımızdan ürün adını, varyantını ve hacmini kontrol ederiz. Bir barkod veya tam ambalaj adı eşleştirmeyi kolaylaştırır.",
+          "We check the name, variant and size with our supply channels. A barcode or exact pack name helps us identify the right item."
+        ],
+        ["H2", "02 Ambalajı planlıyoruz", "02 Plan the packaging"],
+        [
+          "Metin",
+          "Talebe göre etiketleme, yabancı dilde etiket uygulama ve yeniden ambalajlama seçeneklerini inceleriz. Uygulama öncesi metni ve yöntemi teyit ederiz.",
+          "We assess labelling, translated labels and repacking on request. We confirm the wording and process before work begins."
+        ],
+        ["H2", "03 Koşulları paylaşıyoruz", "03 Confirm terms"],
+        [
+          "Metin",
+          "Miktarları, fiyatları, teslim şeklini ve taşımaya dahil kalemleri teklif üzerinde ayrı ayrı değerlendirirsiniz.",
+          "Review quantities, prices, delivery terms and freight coverage as separate items in the quote."
+        ],
+        ["H3", "04 Sevkiyatı koordine ediyoruz", "04 Coordinate dispatch"],
+        [
+          "Metin",
+          "Sipariş onayı ve peşin ödeme sonrasında ihracat evraklarını hazırlıyor, gümrükleme ve nakliyeyi organize ediyoruz. Parsiyel, komple tır ve konteyner seçeneklerini yükünüze göre planlıyoruz.",
+          "Following order approval and advance payment, we prepare export documents and coordinate customs clearance and transport. We plan partial, full truck or container loads to suit your shipment."
+        ]
+      ]
+    },
+    {
+      "id": "P11",
+      "url": ["/tr/pazarlar/", "/en/markets/"],
+      "name": ["Pazarlar", "Markets served"],
+      "rows": [
+        ["H1", "İhracat pazarlarımız", "Our export markets"],
+        [
+          "Giriş",
+          "İstanbul’dan sevkiyat yaptığımız pazarlardan bir seçki.",
+          "A selection of markets we have supplied from Istanbul."
+        ],
+        ["H2", "Bölgeye göre inceleyin", "Browse by region"],
+        [
+          "Metin",
+          "Avrupa, Avrasya, Orta Doğu, Kuzey Afrika ve Amerika. Ülkeleri görmek için bir bölge seçin.",
+          "Europe, Eurasia, the Middle East, North Africa and the Americas. Choose a region to see destinations."
+        ],
+        [
+          "H3",
+          "Teslimat noktanız listede yok mu?",
+          "Is your destination missing?"
+        ],
+        [
+          "Metin",
+          "Ürün listenizi ve teslim etmek istediğiniz şehri veya limanı gönderin. Güncel sevkiyat imkânlarını ürün ve rota bazında kontrol edelim.",
+          "Send your product list and delivery city or port. We’ll check current shipping options for the goods and route."
+        ],
+        [
+          "Dipnot",
+          "Geçmiş teslimatlar gösterilmiştir. Yeni siparişler güncel ticaret koşullarına göre değerlendirilir.",
+          "Destinations reflect previous shipments. New orders are assessed under current trading conditions."
+        ]
+      ]
+    },
+    {
+      "id": "P12",
+      "url": ["/tr/sss/", "/en/faq/"],
+      "name": ["Sık sorulan sorular", "FAQ"],
+      "rows": [
+        [
+          "H1",
+          "Satın alma hakkında sık sorulanlar",
+          "Frequently asked questions"
+        ],
+        [
+          "Giriş",
+          "İlk talebiniz için ürün adını, miktarı ve varış noktasını hazırlayın.",
+          "Have the item, quantity and destination ready for your first enquiry."
+        ],
+        ["H2", "Sipariş ve ödeme", "Orders and payment"],
+        ["H3", "Minimum sipariş nedir?", "What is the minimum order?"],
+        [
+          "Yanıt",
+          "Bir palet. Ürüne göre koli ve palet düzenini teklif aşamasında doğrularız.",
+          "One pallet. We confirm the case and pallet configuration when quoting."
+        ],
+        [
+          "H3",
+          "Fiyat ve ödeme nasıl belirlenir?",
+          "How are prices and payment handled?"
+        ],
+        [
+          "Yanıt",
+          "Ürün, miktar ve teslimata göre fiyat veririz. Ödeme peşindir.",
+          "We quote by item, quantity and destination. Payment is in advance."
+        ],
+        ["H2", "Ürün ve taşıma", "Products and shipping"],
+        [
+          "H3",
+          "Markaları aynı konteynerde alabilir miyim?",
+          "Can I combine brands in one container?"
+        ],
+        [
+          "Yanıt",
+          "Evet, ürünlerin taşıma ve ambalaj koşulları uygunsa birleştirebiliriz.",
+          "Yes, where packaging and transport requirements are compatible."
+        ],
+        ["H3", "Ürün listemi nasıl gönderirim?", "How do I send my list?"],
+        [
+          "Yanıt",
+          "Teklif formuna bir PDF veya XLSX dosyası ekleyip talebi gönderin. Tek ürün için adını, ambalajını ve miktarını belirtebilirsiniz.",
+          "Attach a PDF or XLSX to the quote form and submit your request. For one item, specify its name, pack size and quantity."
+        ],
+        ["H3", "Ne zaman yanıt alırım?", "When will I hear back?"],
+        [
+          "Yanıt",
+          "Nihai teklif süresi ürün ve taşıma teyidine bağlıdır.",
+          "Final pricing depends on product and freight checks."
+        ]
+      ]
+    },
+    {
+      "id": "P13",
+      "url": ["/tr/iletisim/", "/en/contact/"],
+      "name": ["İletişim", "Contact"],
+      "rows": [
+        ["H1", "ERKA ile iletişime geçin", "Contact ERKA"],
+        [
+          "Giriş",
+          "Satın alma listenizi hazır ettiyseniz doğrudan teklif isteyin. Ürün gruplarını karşılaştırıyorsanız katalog talebiyle başlayabilirsiniz.",
+          "If your buying list is ready, request a quote. If you’re comparing ranges, start with a catalogue request."
+        ],
+        ["H2", "Satış ekibimiz", "Our sales team"],
+        [
+          "Metin",
+          "İstanbul, Türkiye. Yazışmanızda firma adını, ilgilendiğiniz ürünü ve ülkeyi belirtin.",
+          "Istanbul, Türkiye. Include your company name, product and destination country."
+        ],
+        ["H3", "Hangi konuda yardım istersiniz?", "How can we help?"],
+        [
+          "Metin",
+          "İhracat ve ürün fiyatları için teklif alın. Türkiye içi alımlar için toptan satış ekibimize ulaşın.",
+          "Request a quote for export orders and product pricing. Contact our domestic team for wholesale orders in Türkiye."
+        ]
+      ]
+    },
+    {
+      "id": "P14",
+      "url": ["/tr/teklif/", "/en/quote/"],
+      "name": ["Teklif al", "Request a quote"],
+      "rows": [
+        ["H1", "Ürün bazında teklif alın", "Request a product quote"],
+        [
+          "Giriş",
+          "Talebinizi ERKA’ya iletin veya taslak olarak cihazınıza indirin.",
+          "Submit your enquiry to ERKA or download a draft to your device."
+        ],
+        ["H2", "01 Firmanız ve teslimat", "01 Company and destination"],
+        [
+          "Metin",
+          "Firmanızın bulunduğu ülkeyle ürünün teslim edileceği ülke farklı olabilir. Lütfen ikisini de belirtin.",
+          "Your company and delivery destination may be in different countries. Please tell us both."
+        ],
+        ["H2", "02 Ürün bilgileri", "02 Product details"],
+        [
+          "Metin",
+          "Barkod varsa ekleyin. Birden fazla ürün için Excel veya PDF kullanın. Dosyanıza kimlik, banka veya müşteri bilgisi eklemeyin.",
+          "Include a barcode if available. Use Excel or PDF for multiple products. Keep identity, bank and customer information out of the file."
+        ],
+        ["H3", "03 Göndermeden önce", "03 Before sending"],
+        [
+          "Metin",
+          "Minimum sipariş bir palettir. Ödeme peşindir. Talebiniz bir sipariş oluşturmaz. Teslim koşulları teklifinizde belirtilir.",
+          "Minimum order is one pallet. Payment is in advance. Your request does not place an order. We confirm delivery terms in your quote."
+        ]
+      ]
+    },
+    {
+      "id": "P15",
+      "url": ["/tr/toptan-basvuru/", "/en/wholesale-enquiry/"],
+      "name": ["Toptan satış başvurusu", "Wholesale enquiry"],
+      "rows": [
+        ["H1", "Toptan satış başvurusu", "Wholesale enquiry for Türkiye"],
+        [
+          "Giriş",
+          "Talebinizi ERKA’ya iletin veya taslak olarak cihazınıza indirin.",
+          "Submit your enquiry to ERKA or download a draft to your device."
+        ],
+        ["H2", "Satış kanalınız", "Your sales channel"],
+        [
+          "Metin",
+          "Satış yaptığınız kanalı, teslim şehrini ve ilk alım için tahmini miktarı paylaşın. İsterseniz ürün listenizi de ekleyin.",
+          "Share your sales channel, delivery city and estimated first order volume. You can attach a product list."
+        ],
+        ["H3", "Düzenli alım planlıyor musunuz?", "Planning repeat orders?"],
+        [
+          "Metin",
+          "Alım sıklığını ve varsa dağıtım noktalarını ekleyebilirsiniz. Başvurunuz üzerine yurt içi satış ekibimiz tedarik seçeneklerini sizinle görüşür.",
+          "Include purchasing frequency and delivery locations if available. Our domestic sales team will contact you to discuss supply options."
+        ],
+        [
+          "Not",
+          "Başvuru toptan alım içindir. Bayilik veya bölgesel satış hakkı vermez.",
+          "This enquiry concerns wholesale purchases and does not grant dealership or territorial rights."
+        ]
+      ]
+    },
+    {
+      "id": "P16",
+      "url": ["/tr/katalog/", "/en/catalogue/"],
+      "name": ["Katalog talebi", "Request a catalogue"],
+      "rows": [
+        ["H1", "Kategori kataloğu isteyin", "Request a category catalogue"],
+        [
+          "Giriş",
+          "Talebinizi ERKA’ya iletin veya taslak olarak cihazınıza indirin.",
+          "Submit your enquiry to ERKA or download a draft to your device."
+        ],
+        [
+          "H2",
+          "Hangi ürünleri inceliyorsunuz?",
+          "Which ranges are you reviewing?"
+        ],
+        [
+          "Metin",
+          "Birden fazla kategori seçebilirsiniz. Belirli bir marka arıyorsanız adını ekleyin. Katalog dilini de belirtin.",
+          "Select one or more categories. Include any brand you have in mind and choose your preferred catalogue language."
+        ],
+        ["H3", "Fiyat almak için", "For pricing"],
+        [
+          "Metin",
+          "Katalog ürün gruplarını tanıtır. Güncel fiyat ve sevk koşulları için ürün adı, miktar ve varış noktasını teklif formuna yazın.",
+          "The catalogue introduces the ranges. For current prices and shipping terms, submit the item, quantity and destination in the quote form."
+        ]
+      ]
+    },
+    {
+      "id": "P17",
+      "url": ["/tr/aydinlatma/", "/en/data-notice/"],
+      "name": ["KVKK aydınlatması", "Data protection notice"],
+      "rows": [
+        [
+          "H1",
+          "Başvuru sahipleri için KVKK aydınlatması",
+          "Data protection notice for enquirers"
+        ],
+        [
+          "Giriş",
+          "Veri sorumlusu ERKA KOZMETİK GIDA SANAYİ VE DIŞ TİCARET LİMİTED ŞİRKETİ.",
+          "The data controller is ERKA KOZMETİK GIDA SANAYİ VE DIŞ TİCARET LİMİTED ŞİRKETİ."
+        ],
+        [
+          "H2",
+          "Hangi veriler hangi amaçla alınır?",
+          "What data do we collect and why?"
+        ],
+        [
+          "Metin",
+          "İletişim ve firma bilgileriniz, ürün talebiniz, teslimat bilgileriniz ve eklerseniz dosyanız başvurunuzu değerlendirmek, size dönmek ve teklif hazırlamak için işlenir.",
+          "We process contact and company details, product requests, delivery information and any file you attach to review your enquiry, respond and prepare a quote."
+        ],
+        [
+          "H2",
+          "Toplama, hukuki sebep ve aktarım",
+          "Collection, legal grounds and transfers"
+        ],
+        [
+          "Metin",
+          "Bilgiler web formları ve seçtiğiniz iletişim kanalı üzerinden elektronik olarak alınır.",
+          "Information is collected electronically through our forms and your chosen channel."
+        ],
+        ["H3", "Haklarınız ve başvuru", "Your rights and requests"],
+        [
+          "Metin",
+          "6698 sayılı Kanun’un 11.",
+          "For information, correction, deletion and other rights under Article 11 of Law No."
+        ]
+      ]
+    },
+    {
+      "id": "P18",
+      "url": ["/tr/gizlilik/", "/en/privacy/"],
+      "name": ["Gizlilik", "Privacy"],
+      "rows": [
+        ["H1", "Gizlilik politikası", "Privacy policy"],
+        [
+          "Giriş",
+          "Bu politika internet sitemizi ziyaret ettiğinizde, teklif istediğinizde veya ekibimizle iletişime geçtiğinizde alınan bilgilere ilişkindir.",
+          "This policy covers information received when you visit our website, request a quotation or contact our team."
+        ],
+        ["H2", "Satın alma dosyaları", "Purchasing files"],
+        [
+          "Metin",
+          "Listenizde yalnızca talebiniz için gerekli ticari bilgilere yer verin. Dosyalar yetkili ekip tarafından incelenir. Kimlik belgesi, ödeme kartı ve üçüncü kişilere ait verileri göndermeyin.",
+          "Include only the commercial details needed for your enquiry. Authorised staff review submitted files. Do not send identity documents, payment card details or other people’s data."
+        ],
+        ["H2", "Harici hizmetler", "External services"],
+        [
+          "Metin",
+          "Ayrıntılar yayın onayı bekliyor.",
+          "Details are pending approval."
+        ],
+        ["H3", "Saklama ve iletişim", "Retention and contact"],
+        [
+          "Metin",
+          "Ayrıntılar yayın onayı bekliyor.",
+          "Details are pending approval."
+        ]
+      ]
+    },
+    {
+      "id": "P19",
+      "url": ["/tr/cerezler/", "/en/cookies/"],
+      "name": ["Çerezler", "Cookies"],
+      "rows": [
+        [
+          "H1",
+          "Çerez politikası ve tercihler",
+          "Cookie policy and preferences"
+        ],
+        [
+          "Giriş",
+          "Sitenin çalışması için gerekli teknolojiler ile isteğe bağlı ölçüm araçlarını bu sayfadan inceleyebilirsiniz.",
+          "Review the technologies needed to operate the site and any optional measurement tools here."
+        ],
+        ["H2", "Gerekli teknolojiler", "Necessary technologies"],
+        [
+          "Metin",
+          "Dil seçiminiz bir yıl boyunca language çerezinde tutulur. Dil değiştirirken taslak alanları aynı sekmede geçici olarak saklanır.",
+          "The language cookie remembers your language for one year. Draft fields are temporarily stored in the current tab when switching languages."
+        ],
+        ["H2", "Analiz", "Analytics"],
+        [
+          "Metin",
+          "Bu sürümde isteğe bağlı çerez veya analiz aracı kullanılmaz.",
+          "This version uses no optional cookies or analytics."
+        ]
+      ]
+    },
+    {
+      "id": "P20",
+      "url": ["/tr/kullanim/", "/en/terms/"],
+      "name": ["Kullanım koşulları", "Terms of use"],
+      "rows": [
+        ["H1", "Web sitesi kullanım koşulları", "Website terms of use"],
+        [
+          "Giriş",
+          "Bu site kurumsal alıcıların ürün gruplarını incelemesi ve ERKA’ya ticari talep iletmesi için hazırlanmıştır.",
+          "This website helps business buyers explore product categories and send commercial enquiries to ERKA."
+        ],
+        ["H2", "Talepler ve teklifler", "Enquiries and quotations"],
+        [
+          "Metin",
+          "Formu göndermek ürün ayırmaz ve siparişi kesinleştirmez. Fiyat, stok, ambalaj ve teslim koşulları yazılı teklifte belirtilir. Sipariş kabulü ilgili ticari anlaşmaya bağlıdır.",
+          "Submitting a form does not reserve stock or confirm an order. Pricing, availability, packaging and delivery terms are specified in a written quotation. Order acceptance is subject to the commercial agreement."
+        ],
+        ["H2", "Markalar ve içerikler", "Brands and content"],
+        [
+          "Metin",
+          "Üçüncü kişilerin işaretleri ilgili hak sahiplerine aittir. Marka adları ürünlerin tanınmasına yardımcı olur. İçerik ve görsellerin yeniden kullanımı için ilgili hakları kontrol edin.",
+          "Third-party marks belong to their owners. Brand names help identify products. Please check applicable rights before reusing content or images."
+        ],
+        ["H3", "Dosya paylaşımı", "Sharing files"],
+        [
+          "Metin",
+          "Yalnızca paylaşma yetkiniz olan satın alma belgelerini yükleyin.",
+          "Only upload purchasing documents that you are authorised to share."
+        ]
+      ]
+    },
+    {
+      "id": "P21",
+      "url": ["/tr/404/", "/en/404/"],
+      "name": ["Sayfa bulunamadı", "Page not found"],
+      "rows": [
+        ["H1", "Aradığınız sayfayı bulamadık", "We couldn’t find that page"],
+        [
+          "Giriş",
+          "Bağlantı değişmiş olabilir. Bir kategori seçebilir veya aradığınız ürünü bize doğrudan yazabilirsiniz.",
+          "The link may have changed. Choose a category or tell us what you’re trying to source."
+        ],
+        ["H2", "Ürün veya marka arayın", "Find a product category or brand"],
+        [
+          "Metin",
+          "Kategori ve marka dizininde arama yapın. Ürünün barkodu varsa teklif formuna ekleyin.",
+          "Search our categories and brands. If you have a barcode, include it in your quote request."
+        ],
+        ["H3", "Listeniz hazır mı?", "Already have a list?"],
+        [
+          "Metin",
+          "Excel veya PDF listenizi yükleyin. Ekibimiz ürünleri ve teslimat koşullarını sizinle değerlendirsin.",
+          "Upload your Excel or PDF list and our team will review the items and delivery options with you."
+        ]
+      ]
+    },
+    {
+      "id": "K01",
+      "name": ["Kozmetik ve güzellik", "Cosmetics & Beauty"],
+      "url": [
+        "/tr/kategoriler/kozmetik-guzellik/",
+        "/en/categories/cosmetics-beauty/"
+      ],
+      "rows": [
+        ["H1", "Kozmetik ve güzellik", "Cosmetics & Beauty"],
+        [
+          "Giriş",
+          "Renk serilerinde her tonun kodunu ve adedini ayrı yazın. Set ve tekli ürün taleplerini aynı listede belirtebilirsiniz.",
+          "For colour ranges, specify the shade code and quantity on each line. Include sets and single items in the same request."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Yüz makyajı, göz, dudak, makyaj temizleme",
+          "Face makeup, eyes, lips, makeup removers"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Ton kodu, seri, tekli veya set",
+          "Shade code, range, single or set"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K02",
+      "name": ["Kişisel bakım", "Personal Care"],
+      "url": [
+        "/tr/kategoriler/kisisel-bakim/",
+        "/en/categories/personal-care/"
+      ],
+      "rows": [
+        ["H1", "Kişisel bakım", "Personal Care"],
+        [
+          "Giriş",
+          "Aynı seride kalıp, pompalı şişe veya yedek dolum seçeneklerini ayrı tanımlayın. Çoklu paketlerde tek ürün gramajını da paylaşın.",
+          "Distinguish bars, pump bottles and refills within the same range. For multipacks, specify the size of each unit."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Duş jeli, sıvı sabun, katı temizleyici, vücut bakımı",
+          "Shower gel, hand wash, cleansing bars, body care"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Ürün formu, gramaj, paket adedi",
+          "Format, unit size, pack count"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K03",
+      "name": ["Saç bakımı", "Hair Care"],
+      "url": ["/tr/kategoriler/sac-bakimi/", "/en/categories/hair-care/"],
+      "rows": [
+        ["H1", "Saç bakımı", "Hair Care"],
+        [
+          "Giriş",
+          "Birlikte sergilenecek şampuan ve saç kremlerini aynı seri adıyla belirtin. Her hacim ve çeşidi ayrı satıra yazın.",
+          "For shampoo and conditioner sold together, include the matching range name. Give each size and variant its own line."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Şampuan, saç kremi, maske, şekillendirici",
+          "Shampoo, conditioner, masks, styling"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Seri, ürün türü, ml", "Range, product type, ml"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K04",
+      "name": ["Cilt bakımı", "Skin Care"],
+      "url": ["/tr/kategoriler/cilt-bakimi/", "/en/categories/skin-care/"],
+      "rows": [
+        ["H1", "Cilt bakımı", "Skin Care"],
+        [
+          "Giriş",
+          "Krem, serum ve temizleme ürünlerinde tam seri adını, ambalaj türünü ve net hacmi belirtin. Hedef pazarda aranan etiket dilini ekleyin.",
+          "For creams, serums and cleansers, provide the full range, package type and volume. Include the label language required in your market."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Yüz temizleme, krem, serum, güneş bakım ürünleri",
+          "Facial cleansers, creams, serums, sun care"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Kavanoz veya tüp, hacim, seri",
+          "Jar or tube, volume, range"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K05",
+      "name": ["Ağız bakımı", "Oral Care"],
+      "url": ["/tr/kategoriler/agiz-bakimi/", "/en/categories/oral-care/"],
+      "rows": [
+        ["H1", "Ağız bakımı", "Oral Care"],
+        [
+          "Giriş",
+          "Diş macunlarında tüp hacmini, fırçalarda model ve paket adedini belirtin. Aile paketlerini tekli ürünlerden ayrı listeleyin.",
+          "Specify tube size for toothpaste and model and pack count for brushes. List family packs separately from single units."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Diş macunu, diş fırçası, ağız bakım suyu, diş ipi",
+          "Toothpaste, toothbrushes, mouthwash, floss"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Model, tüp boyu, paket tipi", "Model, tube size, pack type"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K06",
+      "name": ["Erkek bakımı", "Men’s Grooming"],
+      "url": ["/tr/kategoriler/erkek-bakimi/", "/en/categories/mens-grooming/"],
+      "rows": [
+        ["H1", "Erkek bakımı", "Men’s Grooming"],
+        [
+          "Giriş",
+          "Tıraş ürünlerinde makine modelini ve uyumlu yedek başlığın seri adını iletin. Kutudaki başlık adedini yazın.",
+          "For shaving products, include the handle model and compatible cartridge range. Specify the number of cartridges per pack."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Tıraş bıçağı, yedek başlık, tıraş jeli, sakal bakımı",
+          "Razors, cartridges, shaving gel, beard care"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Sistem, seri, başlık sayısı",
+          "System, range, cartridge count"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K07",
+      "name": ["Deodorant ve parfüm", "Deodorants & Fragrances"],
+      "url": [
+        "/tr/kategoriler/deodorant-parfum/",
+        "/en/categories/deodorants-fragrances/"
+      ],
+      "rows": [
+        ["H1", "Deodorant ve parfüm", "Deodorants & Fragrances"],
+        [
+          "Giriş",
+          "Koku adıyla birlikte sprey, roll-on veya stick seçimini belirtin. Aerosol içeren taleplerde taşıma koşullarını ayrıca inceleriz.",
+          "Include the scent and choose spray, roll-on or stick. We review transport conditions separately for requests involving aerosols."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Sprey, roll-on, stick, parfüm",
+          "Spray, roll-on, stick, fragrance"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Koku, form, hacim", "Scent, format, volume"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K08",
+      "name": ["Bebek bakımı", "Baby Care"],
+      "url": ["/tr/kategoriler/bebek-bakimi/", "/en/categories/baby-care/"],
+      "rows": [
+        ["H1", "Bebek bakımı", "Baby Care"],
+        [
+          "Giriş",
+          "Her beden için paket içi adet ve istediğiniz paket sayısını belirtin. Mendillerde yaprak adedi ve kapak tipini ekleyin.",
+          "List pack count and units per pack for each size. For wipes, specify the number of sheets and the lid type."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Bebek bezi, külot bez, mendil, banyo ürünleri",
+          "Diapers, pants, wipes, bath products"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Beden, paket adedi, kapak tipi",
+          "Size, pack count, closure type"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K09",
+      "name": ["Kadın hijyeni", "Feminine Hygiene"],
+      "url": [
+        "/tr/kategoriler/kadin-hijyeni/",
+        "/en/categories/feminine-hygiene/"
+      ],
+      "rows": [
+        ["H1", "Kadın hijyeni", "Feminine Hygiene"],
+        [
+          "Giriş",
+          "Seri numarası, uzunluk ve paket içi adedi paylaşın. Günlük ve gece kullanımına göre ayrılan çeşitleri ayrı satırlara yazın.",
+          "Provide the range number, length and units per pack. List liners and overnight formats on separate lines."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Günlük ped, hijyenik ped, gece tipi, çoklu paket",
+          "Liners, sanitary pads, overnight formats, multipacks"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Seri, uzunluk, adet", "Range, length, unit count"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K10",
+      "name": ["Ev temizliği", "Household Cleaning"],
+      "url": [
+        "/tr/kategoriler/ev-temizligi/",
+        "/en/categories/household-cleaning/"
+      ],
+      "rows": [
+        ["H1", "Ev temizliği", "Household Cleaning"],
+        [
+          "Giriş",
+          "Hangi yüzey için hangi formu aradığınızı belirtin. Özel belge veya taşıma gereksinimi olan ürünleri listede işaretleyin.",
+          "Specify the surface and product format. Flag products requiring particular documentation or transport conditions."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Yüzey, mutfak, banyo, tuvalet temizliği",
+          "Surface, kitchen, bathroom, toilet cleaning"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Kullanım alanı, form, litre", "Application, format, litres"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K11",
+      "name": ["Çamaşır bakımı", "Laundry Care"],
+      "url": [
+        "/tr/kategoriler/camasir-bakimi/",
+        "/en/categories/laundry-care/"
+      ],
+      "rows": [
+        ["H1", "Çamaşır bakımı", "Laundry Care"],
+        [
+          "Giriş",
+          "Deterjanın formatı ile net kilosunu veya litresini belirtin. Ambalajda yıkama sayısı yazıyorsa bu bilgiyi de ekleyin.",
+          "State the detergent format and net weight or volume. Include the wash count if printed on the pack."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Toz, sıvı, kapsül, yumuşatıcı, leke çıkarıcı",
+          "Powder, liquid, capsules, softener, stain remover"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Form, kg veya litre, yıkama sayısı",
+          "Format, kg or litres, wash count"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K12",
+      "name": ["Bulaşık ürünleri", "Dishwashing"],
+      "url": [
+        "/tr/kategoriler/bulasik-urunleri/",
+        "/en/categories/dishwashing/"
+      ],
+      "rows": [
+        ["H1", "Bulaşık ürünleri", "Dishwashing"],
+        [
+          "Giriş",
+          "Elde yıkama ve makine ürünlerini ayrı belirtin. Tabletlerde kutu içi adedi, sıvı ürünlerde şişe hacmini yazın.",
+          "Separate hand dishwashing from machine products. Give the tablet count per pack or bottle volume for liquids."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Elde yıkama, tablet, parlatıcı, makine tuzu",
+          "Hand dishwashing, tablets, rinse aid, dishwasher salt"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Yöntem, tablet adedi, ml", "Method, tablet count, ml"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K13",
+      "name": ["Ortam kokuları", "Air Care"],
+      "url": ["/tr/kategoriler/ortam-kokulari/", "/en/categories/air-care/"],
+      "rows": [
+        ["H1", "Ortam kokuları", "Air Care"],
+        [
+          "Giriş",
+          "Başlangıç seti ile yedek dolumları ayırın. Cihaz modeli ve koku adını göndererek uygun seçenekleri birlikte inceleyelim.",
+          "Distinguish starter kits from refills. Send the device model and fragrance so we can review compatible options."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Sprey, otomatik cihaz, yedek, çubuklu koku",
+          "Sprays, automatic devices, refills, reed diffusers"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Cihaz, uyum, koku", "Device, compatibility, fragrance"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K14",
+      "name": ["Gıda ve temel tüketim", "Food & Grocery"],
+      "url": [
+        "/tr/kategoriler/gida-temel-tuketim/",
+        "/en/categories/food-grocery/"
+      ],
+      "rows": [
+        ["H1", "Gıda ve temel tüketim", "Food & Grocery"],
+        [
+          "Giriş",
+          "Net miktarı, ambalaj dilini ve teslimde beklediğiniz asgari kalan raf ömrünü belirtin. Tercih ettiğiniz paket tipini ekleyin.",
+          "Specify net quantity, label language and the minimum remaining shelf life at delivery. Add your preferred pack format."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Kahvaltılık, kahve, paketli gıda, atıştırmalık",
+          "Breakfast spreads, coffee, packaged groceries, snacks"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Net miktar, dil, ambalaj",
+          "Net quantity, language, packaging"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K15",
+      "name": ["Çikolata ve şekerleme", "Chocolate & Confectionery"],
+      "url": [
+        "/tr/kategoriler/cikolata-sekerleme/",
+        "/en/categories/chocolate-confectionery/"
+      ],
+      "rows": [
+        ["H1", "Çikolata ve şekerleme", "Chocolate & Confectionery"],
+        [
+          "Giriş",
+          "Tekli bar, teşhir kutusu ve çoklu paketleri ayrı yazın. Teslim dönemini paylaşın, sıcaklığa duyarlı yüklerin taşıma koşullarını planlayalım.",
+          "Distinguish single bars, display trays and multipacks. Share the delivery window so we can review transport needs for temperature- sensitive goods."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Tablet, bar, pralin, gofret, şekerleme",
+          "Chocolate tablets, bars, pralines, wafers, sweets"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Gramaj, paket, teslim dönemi",
+          "Weight, pack, delivery window"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K16",
+      "name": ["İçecekler", "Beverages"],
+      "url": ["/tr/kategoriler/icecekler/", "/en/categories/beverages/"],
+      "rows": [
+        ["H1", "İçecekler", "Beverages"],
+        [
+          "Giriş",
+          "Kutu veya şişe tercihinizi, birim hacmi ve koli içi adedi ekleyin. Hedef ülkenin ambalaj ve etiket beklentisini bildirin.",
+          "Specify can or bottle, unit volume and units per case. Include the packaging and labelling requirements of the destination market."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Gazlı içecek, enerji içeceği, soğuk çay, kahve",
+          "Soft drinks, energy drinks, iced tea, coffee"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        ["Seçim", "Ambalaj, ml, koli adedi", "Container, ml, case count"],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    },
+    {
+      "id": "K17",
+      "name": [
+        "Profesyonel ve kurumsal ürünler",
+        "Professional & Institutional Products"
+      ],
+      "url": [
+        "/tr/kategoriler/profesyonel-urunler/",
+        "/en/categories/professional-institutional/"
+      ],
+      "rows": [
+        [
+          "H1",
+          "Profesyonel ve kurumsal ürünler",
+          "Professional & Institutional Products"
+        ],
+        [
+          "Giriş",
+          "Otel, ofis veya tesis için kullanım alanını ve aylık ihtiyacı belirtin. Dispenserle çalışıyorsanız model ve dolum ölçüsünü ekleyin.",
+          "Specify the hotel, office or facility application and monthly requirements. Include dispenser model and refill size where relevant."
+        ],
+        ["H2", "Ürün grupları", "Product groups"],
+        [
+          "Alt türler",
+          "Toplu temizlik, kurumsal hijyen, dispenser dolumu",
+          "Bulk cleaning, institutional hygiene, dispenser refills"
+        ],
+        ["H3", "Teklif için belirtin", "Include in your request"],
+        [
+          "Seçim",
+          "Uygulama, litre, dolum tipi",
+          "Application, litres, refill type"
+        ],
+        [
+          "Son çağrı",
+          "Bu kategoride fiyat iste",
+          "Request pricing for this category"
+        ]
+      ]
+    }
+  ],
+  "brands": [
+    "Dove",
+    "Nivea",
+    "Rexona",
+    "Axe",
+    "Old Spice",
+    "Head & Shoulders",
+    "Pantene",
+    "Gillette",
+    "Oral-B",
+    "Colgate",
+    "Sensodyne",
+    "L’Oréal Paris",
+    "Garnier",
+    "Elidor",
+    "Clear",
+    "Palmolive",
+    "Johnson’s",
+    "Cif",
+    "Domestos",
+    "Fairy",
+    "Ariel",
+    "Persil",
+    "Finish",
+    "Vanish",
+    "Air Wick",
+    "Dettol",
+    "Pril",
+    "Omo",
+    "Lenor",
+    "Harpic",
+    "Always",
+    "Pampers",
+    "Huggies",
+    "Nestlé",
+    "Nescafé",
+    "Nutella",
+    "Kinder",
+    "Ferrero",
+    "Ülker",
+    "ETİ",
+    "Snickers",
+    "Mars",
+    "Twix",
+    "Bounty",
+    "Milka",
+    "Oreo",
+    "Pringles",
+    "Lipton",
+    "Jacobs",
+    "Tchibo",
+    "Coca-Cola",
+    "Pepsi",
+    "Red Bull",
+    "Monster"
+  ],
+  "home": [
+    [
+      ["Satın alacağınız ürün grubunu seçin", "Choose a product category"],
+      ["17 kategori, tek talep", "17 categories, one enquiry"],
+      [
+        "Şampuandan çamaşır deterjanına, çikolatadan içeceğe kadar aradığınız grubu açın. İstediğiniz ambalajı teklifinize ekleyin.",
+        "From shampoo and laundry care to chocolate and beverages, open a category and tell us the pack size you need."
+      ]
+    ],
+    [
+      ["Aradığınız marka hangisi?", "Which brand are you sourcing?"],
+      ["Markaya göre arayın", "Search by brand"],
+      [
+        "Markayı seçin, ürünün tam adını ve istediğiniz miktarı yazın. Listede göremediğiniz bir ürünü de sorabilirsiniz.",
+        "Select a brand, then tell us the exact item and quantity. You can also ask about products outside the directory."
+      ]
+    ],
+    [
+      ["Teslimatınız nereye yapılacak?", "Where should your shipment go?"],
+      ["Türkiye içi ve uluslararası alım", "Domestic and export orders"],
+      [
+        "Türkiye’deki teslimatlar için şehri, ihracat taleplerinde varış ülkesini ve varsa limanı bildirin.",
+        "For delivery in Türkiye, share the city. For exports, include the destination country and port if known."
+      ]
+    ],
+    [
+      ["Listenizden yüklemeye dört adım", "Four steps from list to loading"],
+      [
+        "Ürün, ambalaj ve teslimat birlikte planlanır",
+        "Product, packaging and delivery planning"
+      ],
+      [
+        "Listenizi inceler, ürün ve ambalajı doğrular, teklif koşullarını paylaşırız. Onayınızdan sonra yüklemeyi koordine ederiz.",
+        "We review your list, confirm product and pack details, and send our terms. Once you approve, we coordinate loading."
+      ]
+    ],
+    [
+      ["Rakamlarla ERKA", "ERKA in numbers"],
+      ["2019’dan bu yana İstanbul’da", "Based in Istanbul since 2019"],
+      [
+        "50’den fazla ülkeye ihracat. 200’den fazla aktif marka. 1.000’den fazla ürün çeşidi. 20.000 m² depo alanı.",
+        "Exports to over 50 countries. More than 200 active brands. Over 1,000 products. A 20,000 m² warehouse."
+      ]
+    ],
+    [
+      [
+        "İstanbul’dan hangi pazarlara ulaştık?",
+        "Where have we shipped from Istanbul?"
+      ],
+      ["İhracat yaptığımız pazarlardan seçmeler", "Selected export markets"],
+      [
+        "Geçmiş sevkiyatlarımızdan bazılarını inceleyin. Yeni siparişinizin koşullarını ürün ve varış noktasına göre değerlendirelim.",
+        "Explore selected destinations from previous shipments. We’ll check the options for your product and destination."
+      ]
+    ],
+    [
+      ["İstanbul’daki ekibimiz", "Our team in Istanbul"],
+      [
+        "Satın alma listeniz için tek temas noktası",
+        "One contact for your buying list"
+      ],
+      [
+        "2019’dan bu yana zincir marketler, toptancılar ve ticaret şirketleri için farklı markaları aynı tedarik planında buluşturuyoruz.",
+        "Since 2019, we’ve helped retail chains, wholesalers and trading companies source several brands through one purchasing plan."
+      ]
+    ],
+    [
+      [
+        "Pazarınız için hangi belge gerekiyor?",
+        "Which documents does your market require?"
+      ],
+      ["Ürün ve ülke bazında kontrol", "Checks by product and destination"],
+      [
+        "İhtiyacınız olan belgeyi ürün adı ve varış ülkesiyle birlikte bildirin. İlgili kapsamı ve paylaşım koşullarını kontrol edelim.",
+        "Tell us the document you need, the product and its destination. We’ll check the scope and whether we can share it."
+      ]
+    ],
+    [
+      ["Satın alma listeniz hazır mı?", "Is your buying list ready?"],
+      ["Excel veya PDF ile başlayın", "Start with Excel or PDF"],
+      [
+        "Listenizi gönderin ya da ilgilendiğiniz kategoriler için katalog isteyin. Teklifinizde ürün adı, miktar ve varış noktası yer alsın.",
+        "Upload your list or request a catalogue for the categories you’re reviewing. For a quote, include item names, quantities and destination."
+      ]
+    ],
+    [
+      ["Satın alma ekibinizle görüşelim", "Let’s talk about your requirements"],
+      ["İstanbul, Türkiye", "Istanbul, Türkiye"],
+      [
+        "Ürün ve teslimat sorularınız için ekibimize ulaşın. İlk yanıtımızı iki mesai saati içinde veririz.",
+        "Contact our team about products and delivery. We respond within two business hours."
+      ]
+    ]
+  ]
+}

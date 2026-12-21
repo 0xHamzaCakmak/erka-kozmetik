@@ -1,0 +1,74 @@
+.console {
+  background: #f4f7fa;
+  min-height: 100dvh;
+  padding: 32px 0 72px;
+}
+.console .wrap {
+  max-width: 1040px;
+}
+.console h1 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin: 0;
+}
+.console .access,
+.console details {
+  padding: clamp(14px, 3vw, 32px);
+  background: white;
+  border: 1px solid #dae2ec;
+  border-radius: 10px;
+}
+.console .access {
+  max-width: 480px;
+  grid-template-columns: 1fr;
+  margin: 8vh auto;
+}
+.console .tabs {
+  margin: 32px 0;
+}
+.console details {
+  margin-top: 12px;
+  padding-block: 8px;
+}
+.console summary {
+  border: 0;
+}
+.console small {
+  display: block;
+  font:
+    400 14px/1.6 "Inter Variable",
+    sans-serif;
+  color: #496177;
+}
+.console .between select {
+  max-width: 240px;
+}
+.console .record {
+  display: grid;
+  gap: 24px;
+  margin: 16px 0;
+}
+.console dl div {
+  padding: 10px 0;
+  border-bottom: 1px solid #e3e9ef;
+}
+.console dt {
+  font-size: 14px;
+  color: #496177;
+}
+.console form {
+  padding-block: 18px;
+  grid-template-columns: 1fr;
+}
+.console textarea {
+  min-height: 140px;
+}
+.console [role="status"] {
+  background: white;
+  border-left: 4px solid #145e86;
+  padding: 12px;
+}
+@media (min-width: 760px) {
+  .console .record {
+    grid-template-columns: 1fr 1fr;
+  }
+}

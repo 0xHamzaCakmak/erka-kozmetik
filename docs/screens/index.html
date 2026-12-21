@@ -1,0 +1,19 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ERKA • Görsel inceleme</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#10263f;background:#f4f7fa;font:16px system-ui}header{padding:18px 4vw;background:#10263f;color:white;display:flex;flex-wrap:wrap;gap:14px;align-items:center}strong{margin-right:auto}select{font:inherit;padding:10px;max-width:100%}main{display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;padding:2vw;gap:2vw}figure{margin:0;max-width:100%}img{display:block;width:100%;height:auto;box-shadow:0 4px 16px #10263f14}figcaption{padding:12px 0;font-weight:600}
+</style>
+<header><strong>ERKA / Responsive inceleme</strong>
+<select id="lang" aria-label="Dil"><option value="tr">Türkçe</option><option value="en">English</option></select>
+<select id="page" aria-label="Sayfa"><option value="P01">Ana sayfa</option><option value="P06">Kategoriler</option><option value="P07">Markalar</option><option value="P02">Hakkımızda</option><option value="P13">İletişim</option><option value="P14">Teklif</option></select>
+<select id="size" aria-label="Genişlik"><option value="">Üç ekran</option><option>320</option><option>768</option><option>1440</option></select></header>
+<main></main>
+<script>
+function render(){
+ const [lang,page,size]=Array.from(document.querySelectorAll('select'),s=>s.value)
+ document.querySelector('main').innerHTML=(size?[+size]:[320,768,1440]).map((w,i)=>{
+ const file=lang+'-'+page+'-'+w+'.webp'
+ return '<figure style="width:'+(size?w+'px':['16vw','29vw','46vw'][i])+';min-width:min(100%,220px)"><figcaption>'+w+' px</figcaption><a href="'+file+'"><img alt="'+lang+' '+page+' '+w+'" src="'+file+'"></a></figure>'
+ }).join('')
+}
+document.addEventListener('change',render);render()
+</script></html>
