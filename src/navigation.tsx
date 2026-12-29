@@ -19,13 +19,25 @@ export function Navigation({
   const [mode, set] = useState("");
   const search = t("Ara", "Search"),
     menu = t("Menü", "Menu");
-  const sections: [string, number[]][] = [
-    [name(5), [5]],
-    [name(6), []],
-    [t("Ticaret", "Trade"), [7, 8, 9, 10]],
-    [t("Kurumsal", "Company"), [1, 2, 3, 4, 11]],
-    [name(12), []],
+  const sections: { title: string; page: number; children?: number[] }[] = [
+    { title: t("Anasayfa", "Home"), page: 0 },
+    { title: t("Hakkımızda", "About us"), page: 1 },
+    { title: t("Ürünler", "Products"), page: -1 },
+    { title: name(6), page: 6 },
+    { title: name(5), page: 5, children: [5] },
+    { title: t("Ticaret", "Trade"), page: 7, children: [7, 8, 9, 10] },
+    { title: t("Kurumsal", "Company"), page: 2, children: [2, 3, 4, 11] },
+    { title: name(12), page: 12 },
   ];
+  const direct = (page: number, title: string) => (
+    <a
+      key={title}
+      href={page === -1 ? productUrls[l] : url(page)}
+      aria-current={id === page ? "page" : undefined}
+    >
+      {title}
+    </a>
+  );
   function show(s: string) {
     set(s);
     dialog.current?.showModal();
@@ -57,23 +69,15 @@ export function Navigation({
             alt="ERKA"
           />
         </a>
-        <nav>
-          <a
-            href={productUrls[l]}
-            aria-current={id === -1 ? "page" : undefined}
-          >
-            {t("Ürünler", "Products")}
-          </a>
-          {sections.map(([title, ids], i) =>
-            ids.length ? (
+        <nav aria-label={menu}>
+          {sections.map(({ title, page, children }) =>
+            children ? (
               <button key={title} onClick={() => show(title)}>
                 {title}
                 <ChevronDown size={15} />
               </button>
             ) : (
-              <a key={title} href={url(i === 1 ? 6 : 12)}>
-                {title}
-              </a>
+              direct(page, title)
             ),
           )}
         </nav>
@@ -127,20 +131,12 @@ export function Navigation({
           </div>
           {mode === menu ? (
             <>
-              {quote}
-              <a href={productUrls[l]}>
-                {t("Ürünler", "Products")} <ArrowRight />
-              </a>
-              <button onClick={() => show(search)}>
-                <Search />
-                {search}
-              </button>
-              {sections.map(([title, ids], i) =>
-                ids.length ? (
+              {sections.map(({ title, page, children }) =>
+                children ? (
                   <details key={title}>
                     <summary>{title}</summary>
-                    {list(ids)}
-                    {!i &&
+                    {list(children)}
+                    {page === 5 &&
                       groups.map(([tr, en], j) => (
                         <a href={url(5) + "?group=" + j} key={tr}>
                           {t(tr, en)}
@@ -148,11 +144,14 @@ export function Navigation({
                       ))}
                   </details>
                 ) : (
-                  <a key={title} href={url(i === 1 ? 6 : 12)}>
-                    {title}
-                  </a>
+                  direct(page, title)
                 ),
               )}
+              <button onClick={() => show(search)}>
+                <Search />
+                {search}
+              </button>
+              {quote}
             </>
           ) : mode === search ? (
             <Directory names={names} l={l} kind="all" />
@@ -169,7 +168,7 @@ export function Navigation({
               </div>
             </>
           ) : (
-            list(sections.find((a) => a[0] === mode)?.[1] || [])
+            list(sections.find((a) => a.title === mode)?.children || [])
           )}
         </div>
       </dialog>

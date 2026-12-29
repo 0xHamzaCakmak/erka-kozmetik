@@ -84,10 +84,11 @@ async function worker() {
   });
   while (queue.length) {
     const { url, i } = queue.shift();
+    // Let lazy images load without mutating server HTML during hydration.
+    await page.setViewportSize({ width: 1280, height: 12000 });
     const response = await page.goto(base + url);
     if (!response.ok()) errors.push(url + response.status());
     await page.evaluate(async () => {
-      document.querySelectorAll("img").forEach((x) => (x.loading = "eager"));
       await Promise.all([...document.images].map((x) => x.decode()));
       await document.fonts.ready;
     });
@@ -97,6 +98,21 @@ async function worker() {
       const [width, height] = size.split("x").map(Number);
       await page.setViewportSize({ width, height });
       const issues = await page.evaluate(inspect);
+      if (i === 1 && (width === 320 || width === 1200)) {
+        const mobile = width === 320;
+        if (mobile) await page.locator(".hamb").click();
+        const links = page.locator(
+          mobile ? "header dialog[open] .panel > a" : "header nav > a",
+        );
+        const lang = url.startsWith("/tr/") ? 0 : 1;
+        for (const n of [0, 1]) {
+          if ((await links.nth(n).getAttribute("href")) !== pages[n].url[lang])
+            issues.push("header order");
+        }
+        if (mobile) await page.keyboard.press("Escape");
+        if ((await page.locator(".company-work li").count()) !== 4)
+          issues.push("workflow");
+      }
       results.push({ url, size, issues });
       if (
         shots.includes(i) &&

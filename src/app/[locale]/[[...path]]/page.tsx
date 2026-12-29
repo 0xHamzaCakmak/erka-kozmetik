@@ -104,6 +104,7 @@ export default async function Page(props: Props) {
         id={id}
         rows={content}
         names={brands.map((b) => b.name)}
+        catalogueSize={brands.reduce((total, b) => total + Number(b.total), 0)}
         products={products}
         categoryTypes={categoryItems.map((p) => p.product_type)}
       />

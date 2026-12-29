@@ -5,6 +5,7 @@ import { strict as assert } from "node:assert";
 import mysql from "mysql2/promise";
 import { config } from "../src/server/db";
 import { migrate, journal } from "../scripts/schema-migrations";
+import { pages } from "../src/content.json";
 async function test() {
   const settings = parseEnv(
     readFileSync("../culinary-architect/backend/.env", "utf8"),
@@ -36,6 +37,10 @@ async function test() {
       categories: 17,
       steps: journal().length,
     });
+    const [about] = await c.query<mysql.RowDataPacket[]>(
+      "SELECT content FROM pages WHERE code='P02'",
+    );
+    assert.deepEqual(about[0].content, pages[1].rows);
     const [catalogue] = await c.query<mysql.RowDataPacket[]>(
       "SELECT COUNT(*) products,COUNT(DISTINCT p.brand_id) brands,COUNT(DISTINCT p.product_type) types,COUNT(p.barcode) barcodes,COUNT(p.image) images FROM products p JOIN brands b ON p.brand_id=b.id WHERE p.published AND b.published AND p.name_tr<>'' AND p.name_en<>''",
     );

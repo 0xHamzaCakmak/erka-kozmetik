@@ -14,6 +14,7 @@ import { Navigation } from "./navigation";
 import Directory from "./directory";
 import Draft from "./draft";
 import ProductBrowser from "./product-browser";
+import About from "./about";
 import type { Product } from "./server/products";
 import { types } from "./product-meta.json";
 
@@ -56,6 +57,7 @@ export default function Site({
   names,
   products,
   categoryTypes,
+  catalogueSize,
 }: {
   l: Lang;
   id: number;
@@ -63,6 +65,7 @@ export default function Site({
   names: string[];
   products: Product[];
   categoryTypes: string[];
+  catalogueSize: number;
 }) {
   const { t, url, name } = locale(l),
     txt = (i: number) => rows[i][l + 1];
@@ -152,6 +155,13 @@ export default function Site({
       <main id="main">
         {id === -1 ? (
           <ProductBrowser l={l} products={products} />
+        ) : id === 1 ? (
+          <About
+            l={l}
+            rows={rows}
+            brands={names.length}
+            products={catalogueSize}
+          />
         ) : !id ? (
           <>
             <section className="hero">
@@ -291,7 +301,7 @@ export default function Site({
                 </div>
                 <div
                   className={
-                    id >= 21 || [1, 12, 7, 8, 9].includes(id) ? "split" : ""
+                    id >= 21 || [12, 7, 8, 9].includes(id) ? "split" : ""
                   }
                 >
                   <div>
@@ -314,7 +324,7 @@ export default function Site({
                   </div>
                   {id >= 21
                     ? image(photo(id))
-                    : id === 1 || id === 12
+                    : id === 12
                       ? office
                       : [7, 8, 9].includes(id)
                         ? image(5)
@@ -410,13 +420,7 @@ export default function Site({
                   )}
                   {!legal &&
                     actions(
-                      ...(id === 12
-                        ? [14, 11]
-                        : id === 1
-                          ? [9, 3]
-                          : id === 7
-                            ? [14, 5]
-                            : [13, 5]),
+                      ...(id === 12 ? [14, 11] : id === 7 ? [14, 5] : [13, 5]),
                     )}
                 </article>
               )}

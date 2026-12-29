@@ -671,7 +671,21 @@ aside h2 {
   }
   nav {
     display: flex;
-    gap: 22px;
+    gap: clamp(14px, calc(5vw - 46px), 22px);
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+  .bar nav button {
+    gap: 4px;
+  }
+  .bar {
+    gap: 14px;
+  }
+  .bar .tools {
+    gap: 8px;
+  }
+  .bar .btn {
+    padding-inline: 16px;
   }
   .hamb {
     display: none;

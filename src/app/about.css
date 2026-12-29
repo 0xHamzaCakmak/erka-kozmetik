@@ -1,0 +1,241 @@
+.company-cover {
+  background: #0c233c;
+  color: white;
+  position: relative;
+  isolation: isolate;
+}
+.company-cover:before {
+  content: "";
+  display: block;
+  background:
+    linear-gradient(to top, #0c233c, transparent 25%),
+    url(/erka-logistics.webp) center 48% / cover;
+  aspect-ratio: 1.9;
+}
+.company-cover .wrap {
+  padding-block: 20px 44px;
+}
+.company-cover h1 {
+  font-size: clamp(34px, 4vw, 60px);
+  max-width: 17ch;
+  line-height: 1.08;
+}
+.company-cover p {
+  color: #e1eaf3;
+  line-height: 1.65;
+  margin: 20px 0 28px;
+}
+.company-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 18px;
+}
+.company-tag:before {
+  content: "";
+  width: 36px;
+  height: 2px;
+  background: currentColor;
+}
+.company-cover .company-tag {
+  color: #aadffb;
+}
+.company-cover .btn {
+  background: white;
+  color: var(--navy);
+  border-color: white;
+}
+.company-cover .btn:hover {
+  background: #d9eefb;
+}
+.company-services,
+.company-story,
+.company-numbers dl,
+.company-work ol {
+  display: grid;
+  gap: 32px;
+}
+.company-services {
+  padding-block: 40px;
+}
+.company-services a {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0;
+}
+.company-services a div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  color: var(--blue);
+}
+.company-services a div span {
+  font:
+    700 15px/1 "Manrope Variable",
+    sans-serif;
+  color: #64849c;
+}
+.company-services h2,
+.company-work h3 {
+  font-size: 21px;
+  letter-spacing: -0.025em;
+  margin-top: 18px;
+}
+.company-services p,
+.company-work p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 10px 0 12px;
+}
+.company-services a > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  color: var(--blue);
+  font-size: 15px;
+  margin-top: auto;
+}
+.company-services a:hover > span {
+  text-decoration: underline;
+}
+.company-story {
+  align-items: center;
+}
+.company-story p {
+  line-height: 1.65;
+}
+.company-story img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.company-values h2 {
+  font-size: clamp(22px, 2vw, 28px);
+}
+.company-values p {
+  margin: 8px 0 20px;
+}
+.company-values img {
+  order: -1;
+}
+.company-numbers {
+  background: #102b46;
+  color: white;
+  padding-block: 44px;
+}
+.company-numbers dl {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 8px;
+  text-align: center;
+}
+.company-numbers dl div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: end;
+  gap: 8px;
+}
+.company-numbers dd {
+  font:
+    700 clamp(34px, 4vw, 52px)/1.1 "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.company-numbers dt {
+  font-size: 15px;
+  color: #cfe3f6;
+}
+.company-work ol {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.company-work li {
+  border: none;
+  padding: 0;
+  font-weight: 400;
+}
+.company-work li span {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-weight: 700;
+  color: var(--blue);
+  font-size: 22px;
+}
+.company-work li span:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #b3c8da;
+}
+.company-cta {
+  text-align: center;
+}
+.company-cta p {
+  margin: 16px auto 28px;
+}
+.company-cta .actions {
+  justify-content: center;
+}
+@media (min-width: 600px) {
+  .company-work ol,
+  .company-services {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 800px) {
+  .company-cover:before {
+    position: absolute;
+    inset: 0 0 0 36%;
+    z-index: -1;
+    aspect-ratio: auto;
+    background-image:
+      linear-gradient(90deg, #0c233c 0%, #0c233cdd 12%, transparent 48%),
+      url(/erka-logistics.webp);
+  }
+  .company-cover .wrap {
+    padding-block: clamp(60px, 6vw, 100px);
+  }
+  .company-cover h1,
+  .company-cover p {
+    width: 48%;
+  }
+  .company-story {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(32px, 5vw, 88px);
+  }
+  .company-values img {
+    order: 0;
+  }
+  .company-numbers dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .company-numbers dl div + div {
+    border-left: 1px solid #ffffff38;
+  }
+}
+@media (min-width: 1024px) {
+  .company-work ol,
+  .company-services {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .company-services {
+    gap: 0;
+    padding-block: 48px;
+  }
+  .company-services a:not(:first-child) {
+    border-left: 1px solid #d9e1eb;
+    padding-left: clamp(18px, 2.3vw, 36px);
+  }
+  .company-services a:not(:last-child) {
+    padding-right: clamp(18px, 2.3vw, 36px);
+  }
+}

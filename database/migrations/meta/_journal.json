@@ -43,6 +43,13 @@
       "when": 1798558573236,
       "tag": "0005_food_brands",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1798577386803,
+      "tag": "0006_about_erka",
+      "breakpoints": true
     }
   ]
 }
