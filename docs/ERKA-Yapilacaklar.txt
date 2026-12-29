@@ -1,0 +1,254 @@
+ERKA | Kurumsal B2B web sitesi geliştirme kontrol listesi
+22 Aralık 2026
+
+Hedef
+Uluslararası alıcı, ERKA'nın hangi ürünleri tedarik ettiğini anlayabilmeli,
+ürün seçerek veya kendi listesini yükleyerek teklif isteyebilmeli.
+ERKA Admin, sitedeki tüm kurumsal ve ticari bilgileri panelden güncelleyebilmeli.
+
+Takip yöntemi
+[ ] Bekliyor    [~] Devam ediyor    [x] Doğrulandı    [!] Engel var
+Maddeleri sırayla ele al. Her aşamanın sonundaki kabul senaryosunu çalıştır.
+Tamamlanan maddeye tarih ve test kaydı, engel varsa nedeni ve gereken girdiyi ekle.
+Mevcut özelliklerde önce çalışan akışı doğrula, ardından eksikleri tamamla.
+Her aşamada 15. bölümdeki ilgili kontrolleri uygula.
+Karşılaştırma ve ekran görüntüleri aynı klasördeki ERKA-Vision-Trade.html dosyasında.
+
+01 | Süper Admin paneli ve yetki ayrımı
+
+[ ] 01.01 Süper Admin panelini oluştur. ERKA Admin'in tüm işlemlerine ve aşağıdaki
+           ek yönetim araçlarına erişim ver. Ek yetkileri uygulama öncesi kesinleştir.
+[ ] 01.02 ERKA Admin'e tüm web içeriğini, görselleri, ürünleri, iletişim bilgilerini,
+           SEO alanlarını ve yayın durumunu yönetme yetkisi ver.
+[ ] 01.03 Süper Admin'e kullanıcı daveti, rol atama, hesap kapatma, parola kurtarma
+           ve oturum sonlandırma yetkilerini ekle. Son etkin Süper Admin'i koru.
+[ ] 01.04 Süper Admin'e sistem sağlığı, yedekleme durumu, entegrasyon ayarları,
+           bildirim hataları ve tüm işlem kayıtlarını inceleme ekranları tasarla.
+[ ] 01.05 Satış, editör, ERKA Admin ve Süper Admin için görüntüleme, düzenleme,
+           yayınlama, dışa aktarma ve silme izinlerini modül bazında tanımla.
+[ ] 01.06 Mevcut hesapları ve rolleri koruyan Code First migration hazırla.
+           İlk Süper Admin'i yetkili kurulum işlemiyle oluştur.
+[ ] 01.07 Yetkileri menü, sayfa ve API düzeyinde denetle. Rol değişikliklerini,
+           kritik ayarları ve yayın işlemlerini kullanıcı ve zaman bilgisiyle kaydet.
+[ ] 01.08 Kabul testi — ERKA Admin içerik yayımlayabilsin. Doğrudan API isteğiyle
+           kendi rolünü yükseltme girişimi reddedilsin. Süper Admin rol atayabilsin.
+
+02 | Yönetim paneli ve profil
+
+[ ] 02.01 Mobil menü, masaüstü kenar çubuğu, arama, filtre ve sayfalama tasarla.
+           Uzun tablolar için mobilde kart görünümü veya satır ayrıntısı sun.
+[ ] 02.02 Ana ekranda yeni ve bekleyen talepleri, müşterileri, ülkeleri, en çok
+           istenen ürünleri ve zamanı yaklaşan yanıtları tarih aralığıyla göster.
+[ ] 02.03 Profilde kullanıcı adı, rol, parola değiştirme ve oturum kapatma
+           akışlarını doğrula. Parola kurtarma ve hesap bazlı doğrulama ayarlarını ekle.
+[ ] 02.04 Kaydedilmemiş değişiklik, eşzamanlı düzenleme, boş liste, yüklenme,
+           başarılı kayıt ve hata durumları için tutarlı geri bildirim hazırla.
+[ ] 02.05 Kabul testi — Telefonda talep bulma, masaüstünde içerik düzenleme ve
+           parola değişikliğinden sonra eski oturumun kapanması doğrulansın.
+
+03 | Panelden yönetilen site içeriği ve medya
+
+[ ] 03.01 Her sayfadaki başlık, açıklama, düğme, bağlantı, görsel ve bilgi alanını
+           ilgili panel ekranıyla eşleştir. Kodda sabit kalan içerikleri listele.
+[ ] 03.02 Ortak içerikleri tek kaynaktan yönet. Logo, favicon, şirket unvanı,
+           üst bilgi alanı, menüler, alt bilgi alanı ve sosyal bağlantıları kapsa.
+[ ] 03.03 Ana sayfa bölümlerini açma, gizleme, sıralama ve zamanlı yayınlama ekle.
+           Tanıtım görsellerini, düğmeleri ve öne çıkan içerikleri panelden seçtir.
+[ ] 03.04 Hakkımızda, misyon, vizyon, değerler, kalite, hizmetler, pazarlar,
+           SSS, iletişim ve bilgilendirme metinlerini iki dilde düzenlenebilir yap.
+[ ] 03.05 Form etiketleri, seçenekler, yardım metinleri ve yanıt mesajları için
+           dil bazlı düzenleme sun. Zorunlu veri kurallarını sunucuda doğrula.
+[ ] 03.06 Taslak, mobil ve masaüstü önizleme, yayın, yayından kaldırma, sürüm
+           karşılaştırma ve geri yükleme işlemlerini ortaklaştır.
+[ ] 03.07 Medya kütüphanesine görsel yükleme, galeri, kırpma odağı, alternatif
+           metin, kullanım izni ve görselin bağlı olduğu sayfaları ekle.
+[ ] 03.08 Yüklenen dosyaları sürüm dizini dışında kalıcı depola. Özel müşteri
+           ekleriyle yayın görsellerinin erişim kurallarını ayrı uygula.
+[ ] 03.09 Kabul testi — ERKA Admin telefon, ana görsel ve ürün açıklamasını
+           değiştirsin. Yayın sonrası doğru dilde, ilgili tüm sayfalarda yeni
+           içerik görünsün. Önceki sürüme dönüş ve yeniden dağıtım test edilsin.
+
+04 | Kurumsal kimlik ve global tasarım
+
+[ ] 04.01 ERKA logosunun oranlarını, güvenli boşluğunu, lacivert, mavi ve beyaz
+           renkleri, yazı ölçeğini, ikonları ve boşluk ölçülerini standartlaştır.
+[ ] 04.02 Başlıklar, kartlar, menüler, tablolar, filtreler, formlar ve düğmeler
+           için ortak bileşenler oluştur. Odak, hata ve pasif durumlarını kontrol et.
+[ ] 04.03 Onaylı ürün, ekip, ofis, depo ve sevkiyat fotoğraflarını topla.
+           Ana görselde ERKA'nın çok markalı tedarik hizmetini göster.
+[ ] 04.04 Geniş ekranlarda satır uzunluğu ve içerik genişliğini sınırla. Küçük
+           ekranlarda teklif ve ürün arama işlemlerini kolay erişilir tut.
+[ ] 04.05 Hareketli bölümlere klavye ve dokunma desteği ekle. Hareketi azaltma
+           tercihini uygula. Görseller yüklenirken sayfa kaymasını önle.
+[ ] 04.06 Kabul testi — Ana sayfa, kategori, ürün, teklif, panel ve teklif PDF'i
+           aynı kurumsal kimliği taşısın. TR ve EN metinler yerleşime sığsın.
+
+05 | İletişim, güven ve arama motorlarına hazırlık
+
+[ ] 05.01 Satış ve ihracat birimlerinin telefon, kurumsal e-posta, WhatsApp
+           Business, açık adres, harita, çalışma saati ve sosyal hesaplarını doğrula.
+[ ] 05.02 İletişim sayfasına kısa form ve doğrudan arama, e-posta, yol tarifi
+           seçenekleri ekle. Yurt içi ve ihracat başvurularını doğru ekibe yönlendir.
+[ ] 05.03 Kuruluş yılı, geçmiş sevkiyat ülkeleri, marka ve kategori sayılarını
+           şirketle teyit et. Güncel hizmet kapsamını geçmiş sevkiyatlardan ayır.
+[ ] 05.04 Marka ilişkileri, sertifikalar, teslimat ve yanıt süreleri için
+           doğrulanmış ifadeler kullan. İlgili belge ve tarihleri panelden yönet.
+[ ] 05.05 Aydınlatma, gizlilik, çerez ve kullanım metinlerinin TR ve EN sürümlerini
+           onaylat. Yayın tarihi ve sürüm geçmişini kaydet.
+[ ] 05.06 Genel noindex ayarını sayfa bazında yönet. Onaylı sayfaları indekslemeye
+           aç. Yönetim, özel içerik ve taslaklarda erişim ve indeks kurallarını denetle.
+[ ] 05.07 Otomatik sitemap.xml ve robots.txt oluştur. Canonical, hreflang, dile
+           özgü adresler, eski adres yönlendirmeleri ve gerçek 404 yanıtlarını denetle.
+[ ] 05.08 SEO başlıkları, açıklamalar, sosyal paylaşım görselleri, Organization,
+           Product ve BreadcrumbList verilerini yayınlanan içerikle eşleştir.
+[ ] 05.09 Search Console doğrulaması ve site haritası gönderimini tamamla.
+[ ] 05.10 Kabul testi — Örnek TR ve EN sayfaların kaynak kodunu, dil eşleşmesini,
+           site haritasını ve iletişim bağlantılarını canlı adreslerde doğrula.
+
+06 | Ürün, kategori ve marka yönetimi
+
+[ ] 06.01 Mevcut 17 kategoriyi ve 54 marka kaydını kontrol et. Alt kategori,
+           marka ilişkisi, sıralama, görünürlük ve arşivleme işlemlerini ekle.
+[ ] 06.02 Ürün, varyant, çeviri, görsel ve ambalaj kayıtlarını Code First ile
+           modelle. Benzersiz SKU ve barkod doğrulaması ekle.
+[ ] 06.03 Panelde ürün oluşturma, düzenleme, çoğaltma, toplu güncelleme, önizleme
+           ve yayından kaldırma işlemlerini geliştir.
+[ ] 06.04 Ürün adı, marka, kategori, açıklama, varyant, gramaj, menşei, raf ömrü,
+           ambalaj dili, minimum sipariş, birim ve son teyit tarihini yönet.
+[ ] 06.05 Koli içi adet, palet başına koli ve ürün, net ve brüt ağırlık,
+           koli ölçüleri ve hacim alanlarına birim ve tutarlılık kontrolü ekle.
+[ ] 06.06 Bilinmeyen ölçüleri boş tut. Müşteriye gerektiğinde “Teklifte teyit edilir”
+           göster. Eksik bilgilerle hatalı lojistik hesabı yapılmasını önle.
+[ ] 06.07 Kabul testi — Satışın en çok teklif verdiği 20–30 doğrulanmış ürünle
+           pilot katalog hazırla. Her ürünün iki dildeki içeriğini ve ambalajını incele.
+
+07 | Excel ile toplu ürün yönetimi
+
+[ ] 07.01 Örnek satırlar, zorunlu sütunlar ve ölçü birimleri içeren XLSX şablonu hazırla.
+[ ] 07.02 Sütun eşleştirme, barkod başındaki sıfırları koruma, marka ve kategori
+           eşleştirme, görsel ilişkilendirme ve satır bazlı hata raporu ekle.
+[ ] 07.03 Yeni, değişen, yinelenen ve hatalı satırları önizle. Onaydan sonra
+           içe aktar. İşlem geçmişi, ilerleme, yeniden deneme ve dışa aktarma ekle.
+[ ] 07.04 Kabul testi — Aynı dosya ikinci kez yüklendiğinde ürünler çoğalmasın.
+           Hatalı dosya mevcut kayıtları bozmasın. Sonuç sayıları raporla eşleşsin.
+
+08 | Müşteriye açık katalog ve ürün detayları
+
+[ ] 08.01 Ürün listesine kategori, marka, ambalaj ve varyant filtreleri, sıralama,
+           sayfalama ve mobil filtre paneli ekle. Filtreleri bağlantıda koru.
+[ ] 08.02 Ürün adı, marka, SKU ve barkod araması ekle. Sonuç bulunamadığında
+           aranan ürünü serbest teklif talebine aktar.
+[ ] 08.03 Marka kartlarında izinli logo, ad ve yayındaki ürün sayısını göster.
+           Her marka için iki dilde ürün listesi ve doğrudan teklif yolu sun.
+[ ] 08.04 Detay sayfasına ürün galerisi, varyant seçimi, ambalaj ve lojistik
+           tablosu, miktar, birim, ilgili ürünler ve aynı markanın diğer ürünlerini ekle.
+[ ] 08.05 Fiyatlandırmayı teklif üzerinden yürüt. Paylaşılabilir ürün adresini
+           ve seçili varyantı teklif listesine taşı.
+[ ] 08.06 Kabul testi — Barkodla bulunan ürün doğru varyantla listeye eklensin.
+           Geri dönünce filtreler ve dil değiştirince seçili ürün korunsun.
+
+09 | Üyeliksiz teklif listesi ve hızlı başvuru
+
+[ ] 09.01 Ürün seçimi, PDF/XLSX yükleme ve serbest talep için üç giriş yolu sun.
+           Yurt içi toptan satış, ihracat ve katalog taleplerini doğru kuyruğa aktar.
+[ ] 09.02 Teklif listesinde farklı marka ve ürünleri birleştir. Miktar ve birim
+           düzenleme, satır silme, taslak kaydetme ve kaldığı yerden devam etme ekle.
+[ ] 09.03 Dosya yükleyen müşteriye ürün ve miktar alanlarını tekrar doldurtma.
+           Form ve sunucu kurallarını eşleştir. Geçersiz dosyada açıklayıcı hata göster.
+[ ] 09.04 Müşteri Excel'indeki barkodları ürünlerle eşleştir. Bulunamayan satırları
+           koru. Gönderim öncesi müşteriye düzeltme ve onay imkânı ver.
+[ ] 09.05 Listeyi PDF/XLSX indirme, WhatsApp ile paylaşma ve panelden takip etme
+           seçeneklerini ekle. Mobil işlem çubuğunu klavye açıkken gizle.
+[ ] 09.06 Bir talebin ürün satırlarını tek referans altında sakla. Yinelenen
+           gönderimi önle. Ürün adı, ambalaj ve miktarın talep anındaki halini koru.
+[ ] 09.07 Dosya boyutu, türü, zararlı yazılım taraması ve yetkili indirmeyi doğrula.
+           SMTP bildirimleri, başarısız teslimat ve yeniden deneme akışını test et.
+[ ] 09.08 Kabul testi — İki markalı liste, yalnız dosya ve serbest talep ayrı ayrı
+           gönderilsin. Panelde her biri doğru satırlarla tek kayıt olarak görünsün.
+
+10 | Ana sayfa ve ihracat anlatımı
+
+[ ] 10.01 Üst iletişim alanı, dil seçimi, ürün arama, navigasyon ve teklif listesi
+           sayacını bir arada tasarla. İlk ekrana “Listemi yükle” ve “Ürünleri incele” ekle.
+[ ] 10.02 Doğrulanmış istatistikleri, marka logolarını, kategorileri ve öne çıkan
+           ürünleri yayın verilerinden getir. İstatistikleri tek kaynaktan güncelle.
+[ ] 10.03 “Neden ERKA?” bölümünde tedarik, karma yükleme, ambalaj kontrolü,
+           lojistik ve ihracat belgelerini doğrulanmış hizmetlerle açıkla.
+[ ] 10.04 Etkileşimli dünya haritasına bölge ve geçmiş sevkiyat ülkelerini ekle.
+           Klavye ve ekran okuyucu kullanıcıları için eşdeğer ülke listesi sun.
+[ ] 10.05 Sipariş sürecini, depo ve sevkiyat galerisini, rehberleri, hızlı teklif
+           formunu ve kurumsal alt bilgi alanını ana sayfaya bağla.
+[ ] 10.06 Kabul testi — Ziyaretçi ilk ekrandan liste yükleyebilsin. Panelde bir
+           bölümün sırası değiştirildiğinde iki dilde ve mobilde doğru yere taşınsın.
+
+11 | Müşteri yönetimi ve ticari teklif hazırlama
+
+[ ] 11.01 Firma, ülke, yetkili, satış temsilcisi, iletişim ve talep geçmişini ilişkilendir.
+[ ] 11.02 Satış ekibine atama, durum, iç not, yanıt tarihi ve takip hatırlatması ekle.
+[ ] 11.03 Talepten ticari teklif oluştur. Satır fiyatı, miktar, iskonto, USD/EUR/TRY,
+           teslim şekli, varış noktası, ödeme koşulları ve geçerlilik tarihini yönet.
+[ ] 11.04 Teklif sürümlerini, toplamları ve kurumsal logolu TR/EN PDF çıktısını
+           doğrula. Gönderim öncesi önizleme ve alıcı onayı ekle.
+[ ] 11.05 Kabul testi — Çok ürünlü talep fiyatlandırılsın. Revizyon öncesi teklif
+           geçmişte açılsın. Paneldeki toplam ve PDF tutarı birebir eşleşsin.
+
+12 | Dinamik katalog ve lojistik hesaplama
+
+[ ] 12.01 Alıcının seçtiği marka, kategori, dil ve ürünlerle tarihli PDF katalog üret.
+           Uzun ürün adlarını, görselleri ve çok sayfalı çıktıları kontrol et.
+[ ] 12.02 Toplam koli, net ve brüt ağırlık, metreküp, tahmini palet sayısı ve
+           konteyner doluluğunu doğrulanmış ölçüler ve yük sınırlarıyla hesapla.
+[ ] 12.03 Eksik ölçüleri ve hesap varsayımlarını göster. Karma yüklemeyi tahmin
+           olarak etiketle. Kesin yükleme planını operasyon ekibine doğrulat.
+[ ] 12.04 Kabul testi — Örnek sevkiyatların elle hesaplanan sonuçlarıyla karşılaştır.
+           Eksik verili ürünlerin etkisi kullanıcıya açıkça bildirilsin.
+
+13 | Rehberler, uluslararası içerik ve yeni diller
+
+[ ] 13.01 Blog ve rehberler için yazar, tarih, görsel, kategori, çeviri, SEO,
+           ilgili ürünler ve yayın planını panelden yönet.
+[ ] 13.02 Karma sipariş hazırlama, örnek satın alma listesi, ihracat belgeleri ve
+           sevkiyat planlaması rehberlerini satış ve operasyon ekipleriyle hazırla.
+[ ] 13.03 Her dil için doğal başlıklar, adresler, ölçüler, tarih ve sayı biçimleri
+           kullan. Dil değişiminde form, filtre ve teklif taslağını koru.
+[ ] 13.04 Talep verilerine göre Arapça, Rusça, Fransızca ve Almancayı sırala.
+           Arapça için sağdan sola arayüzü, formları ve PDF çıktılarını test et.
+[ ] 13.05 Kabul testi — Yeni dilde menüden teklife kadar eksik metinleri raporla.
+           Tamamlanan çeviriler panelden bağımsız olarak yayımlanabilsin.
+
+14 | Raporlama ve iyileştirme
+
+[ ] 14.01 Ürün görüntüleme, sonuçsuz arama, listeye ekleme, form başlangıcı ve
+           başarılı gönderim sayılarını başvuru yöntemi, dil ve cihaz bazında ölç.
+[ ] 14.02 Ülke, ürün, marka, yanıt süresi, teklif ve kazanılan müşteri raporları ekle.
+           Kişisel bilgileri ve müşteri dosyalarını analiz olaylarından hariç tut.
+[ ] 14.03 İlk iki haftanın değerlerini kaydet. Başvuru tamamlama oranı ve satışın
+           ek bilgi istemeden fiyatlayabildiği talep oranını sonraki dönemle karşılaştır.
+[ ] 14.04 Kabul testi — Test kayıtlarıyla panel sayaçlarını ve tarih filtrelerini
+           doğrula. Tekrar gönderimler ölçümleri şişirmesin.
+
+15 | Her aşamada kalite kontrol ve yayın
+
+[ ] 15.01 Next.js, MySQL ve Drizzle Code First yapısında mevcut tabloları incele.
+           Gerekli şema değişikliklerini sürümlü migration ile uygula. Boş kurulum,
+           eski veriden yükseltme ve ikinci çalıştırma senaryolarını test et.
+[ ] 15.02 Her yeni içerik alanını ERKA Admin üzerinden oluştur, değiştir, yayımla
+           ve geri al. Rol sınırlarını API üzerinden de kontrol et.
+[ ] 15.03 Playwright ile TR/EN sayfa şablonlarını ve yönetim ekranlarını 320–3840 px
+           aralığında tara. Örnek genişlikler 320, 360, 390, 430, 568, 768, 820,
+           1024, 1280, 1440, 1920, 2560 ve 3840 px. Ara kırılımları da kontrol et.
+[ ] 15.04 Mobil, tablet ve masaüstünde ekran görüntülerini görsel olarak incele.
+           Yatay taşma, çakışma, boşluk, hizalama, okunabilirlik, görsel kırpma,
+           logo oranı, buton, menü, alt bilgi ve sabit öğeleri kontrol et.
+[ ] 15.05 Dikey ve yatay yön, mobil klavye, dokunma, yakınlaştırma, klavye odağı,
+           renk kontrastı, ekran okuyucu etiketleri ve hata mesajlarını test et.
+[ ] 15.06 Sorunları önem sırasıyla kaydet. Taşmanın kaynağını düzelt. Her düzeltme
+           sonrası ilgili boyutları ve karşı cihaz grubunu yeniden test et.
+[ ] 15.07 Görsel boyutları, yükleme süresi, sayfa kayması, etkileşim gecikmesi,
+           gereksiz API istekleri, veri tabanı sorguları ve önbelleği ölç.
+[ ] 15.08 TypeScript, şema, iş kuralları, entegrasyon ve production build kontrollerini
+           çalıştır. Test ortamında yedeği geri yükle ve sürüm geri dönüşünü prova et.
+[ ] 15.09 Yayın öncesi yedek ile kalıcı medyayı doğrula. Yetkili dağıtım sonrası
+           HTTPS, alan adı, port, PM2, sağlık yanıtı, giriş ve teklif akışını kontrol et.
+[ ] 15.10 Kabul testi — Sürüm, ortam, cihaz, dil, ölçü ve kanıtı kaydet. Geçen,
+           başarısız ve denenmemiş senaryoları ayrı raporla.

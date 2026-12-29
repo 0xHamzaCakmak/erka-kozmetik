@@ -32,9 +32,19 @@ async function test() {
     );
     assert.deepEqual(counts[0], {
       pages: 38,
-      brands: 54,
+      brands: 126,
       categories: 17,
       steps: journal().length,
+    });
+    const [catalogue] = await c.query<mysql.RowDataPacket[]>(
+      "SELECT COUNT(*) products,COUNT(DISTINCT p.brand_id) brands,COUNT(DISTINCT p.product_type) types,COUNT(p.barcode) barcodes,COUNT(p.image) images FROM products p JOIN brands b ON p.brand_id=b.id WHERE p.published AND b.published AND p.name_tr<>'' AND p.name_en<>''",
+    );
+    assert.deepEqual(catalogue[0], {
+      products: 464,
+      brands: 99,
+      types: 47,
+      barcodes: 406,
+      images: 422,
     });
     await c.query(
       "UPDATE schema_history SET digest=REPEAT('x',64) WHERE seq=0",

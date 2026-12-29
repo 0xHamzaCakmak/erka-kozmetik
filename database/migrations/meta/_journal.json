@@ -15,6 +15,34 @@
       "when": 1797871385943,
       "tag": "0001_queue_timeline",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1798556042178,
+      "tag": "0002_product_catalogue",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1798557278927,
+      "tag": "0003_brand_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1798558094347,
+      "tag": "0004_catalogue_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1798558573236,
+      "tag": "0005_food_brands",
+      "breakpoints": true
     }
   ]
 }

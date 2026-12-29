@@ -2,7 +2,7 @@
 import { useCategories } from "./catalogue";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Menu, Search, X, Globe2, ChevronDown } from "lucide-react";
-import { groups, links, locale, Lang } from "./model";
+import { groups, links, locale, Lang, productUrls } from "./model";
 import Directory from "./directory";
 export function Navigation({
   l,
@@ -58,6 +58,12 @@ export function Navigation({
           />
         </a>
         <nav>
+          <a
+            href={productUrls[l]}
+            aria-current={id === -1 ? "page" : undefined}
+          >
+            {t("Ürünler", "Products")}
+          </a>
           {sections.map(([title, ids], i) =>
             ids.length ? (
               <button key={title} onClick={() => show(title)}>
@@ -81,7 +87,8 @@ export function Navigation({
           </button>
           <a
             className="language"
-            href={links[id].url[1 - l]}
+            title={t("İngilizceye geç", "Switch to Turkish")}
+            href={id === -1 ? productUrls[1 - l] : links[id].url[1 - l]}
             onClick={(e) => {
               document.cookie =
                 "language=" +
@@ -92,7 +99,7 @@ export function Navigation({
             }}
           >
             <Globe2 size={18} />
-            {t("EN", "TR")}
+            {t("TR", "EN")}
           </a>
           <div className="wide">{quote}</div>
           <button className="hamb" aria-label={menu} onClick={() => show(menu)}>
@@ -121,6 +128,9 @@ export function Navigation({
           {mode === menu ? (
             <>
               {quote}
+              <a href={productUrls[l]}>
+                {t("Ürünler", "Products")} <ArrowRight />
+              </a>
               <button onClick={() => show(search)}>
                 <Search />
                 {search}

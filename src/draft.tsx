@@ -3,7 +3,25 @@ import { useCategories } from "./catalogue";
 import { useEffect, useState, useRef } from "react";
 import { Lang, locale } from "./model";
 import { Download } from "lucide-react";
-export default function Draft({ id, l }: { id: number; l: Lang }) {
+import { useList, QuoteRows, productName, unitNames } from "./quote-list";
+import type { Product } from "./server/products";
+export default function Draft({
+  id,
+  l,
+  products,
+}: {
+  id: number;
+  l: Lang;
+  products: Product[];
+}) {
+  const list = useList(products);
+  const [fromList, selectList] = useState(false);
+  const batch = fromList && list.lines.length > 0;
+  useEffect(() => {
+    request.current = "";
+    setReady(false);
+    setError("");
+  }, [list.lines]);
   const cats = useCategories();
   const { t, name, url } = locale(l);
   const [file, setFile] = useState(""),
@@ -28,6 +46,7 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
       data.set("kind", quote ? "quote" : cat ? "catalogue" : "wholesale");
       data.set("locale", l ? "en" : "tr");
       if (!file) data.delete("list");
+      if (batch) data.set("products", JSON.stringify(list.lines));
       const res = await fetch("/api/enquiries/", {
         method: "POST",
         headers: { "Idempotency-Key": request.current },
@@ -35,6 +54,7 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
       });
       const body = await res.json();
       if (res.ok && body.ref) {
+        if (batch) list.clear();
         setRef(body.ref);
         sessionStorage.removeItem("draft-" + id);
         return;
@@ -45,20 +65,25 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
               "Çok sayıda deneme. Birkaç dakika sonra tekrar deneyin.",
               "Too many requests. Try again later.",
             )
-          : body.error === "file" || res.status === 413
+          : body.error === "products"
             ? t(
-                "Şifresiz bir PDF veya XLSX seçin. En fazla 10 MB.",
-                "Choose an unencrypted PDF or XLSX up to 10 MB.",
+                "Listeyi kontrol edin. Bir ürün artık yayında olmayabilir.",
+                "Check your list. A product may no longer be available.",
               )
-            : res.status === 422
+            : body.error === "file" || res.status === 413
               ? t(
-                  "Zorunlu alanları ve miktarı kontrol edin.",
-                  "Check required fields and quantity.",
+                  "Şifresiz bir PDF veya XLSX seçin. En fazla 10 MB.",
+                  "Choose an unencrypted PDF or XLSX up to 10 MB.",
                 )
-              : t(
-                  "Kayıt doğrulanamadı. Tekrar deneyin.",
-                  "Could not confirm receipt. Please retry.",
-                ),
+              : res.status === 422
+                ? t(
+                    "Zorunlu alanları ve miktarı kontrol edin.",
+                    "Check required fields and quantity.",
+                  )
+                : t(
+                    "Kayıt doğrulanamadı. Tekrar deneyin.",
+                    "Could not confirm receipt. Please retry.",
+                  ),
       );
     } catch {
       setError(
@@ -77,6 +102,7 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
   useEffect(() => {
     if (ref) return;
     const p = new URLSearchParams(location.search);
+    selectList(id === 13 && p.get("list") === "1");
     const form = document.querySelector("form")!;
     for (const key of ["brand", "category", "item"]) {
       const field = form.elements.namedItem(key) as HTMLInputElement;
@@ -225,6 +251,19 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
           }
           const lines = [
             name(id),
+            ...(batch
+              ? list.lines.map(({ sku, quantity, unit }) => {
+                  const p = products.find((x) => x.sku === sku)!;
+                  return [
+                    sku,
+                    p.barcode,
+                    productName(p, l),
+                    quantity + " " + unitNames[unit][l],
+                  ]
+                    .filter(Boolean)
+                    .join(" · ");
+                })
+              : []),
             ...Array.from(e.currentTarget.querySelectorAll("label")).map(
               (label) => {
                 const el = label.querySelector<
@@ -252,6 +291,37 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
           setReady(true);
         }}
       >
+        {quote && (
+          <div className="full">
+            {batch && (
+              <>
+                <h2>
+                  {t("Teklif listem", "Quote list")} ({list.lines.length})
+                </h2>
+                <fieldset disabled={sending}>
+                  <QuoteRows l={l} products={products} list={list} />
+                </fieldset>
+              </>
+            )}
+            {list.missing && (
+              <p role="alert">
+                {t(
+                  "Bazı seçimler yüklenemedi. Lütfen listeyi kontrol edin.",
+                  "Some items could not be loaded. Please check your list.",
+                )}
+              </p>
+            )}
+            {!batch && !!list.lines.length && (
+              <a className="link" href={url(13) + "?list=1"}>
+                {t("Teklif listemi kullan", "Use my quote list")} (
+                {list.lines.length})
+              </a>
+            )}
+            <a className="link" href={locale(l).products}>
+              {t("Katalogdan ürün seç", "Choose products from the catalogue")}
+            </a>
+          </div>
+        )}
         {field("company", t("Firma", "Company"))}
         {field("contact", t("Ad soyad", "Full name"))}
         {field("email", t("İş e-postası", "Business email"), true, "email")}
@@ -308,19 +378,23 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
             {field("frequency", t("Alım sıklığı", "Frequency"), false)}
           </>
         )}
-        <label>
-          {name(5)}
-          {!quote ? " *" : ""}
-          <select name="category" required={!quote}>
-            <option value="">{t("Seçin", "Select")}</option>
-            {cats.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name[l]}
-              </option>
-            ))}
-          </select>
-        </label>
-        {field("brand", t("Marka", "Brand"), false)}
+        {!batch && (
+          <>
+            <label>
+              {name(5)}
+              {!quote ? " *" : ""}
+              <select name="category" required={!quote}>
+                <option value="">{t("Seçin", "Select")}</option>
+                {cats.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name[l]}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {field("brand", t("Marka", "Brand"), false)}
+          </>
+        )}
         {cat ? (
           <label>
             {t("Katalog dili", "Catalogue language")} *
@@ -332,8 +406,9 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
           </label>
         ) : (
           <>
-            {quote && field("barcode", t("Barkod", "Barcode"), false)}
+            {quote && !batch && field("barcode", t("Barkod", "Barcode"), false)}
             {quote &&
+              !batch &&
               field("item", t("Ürün ve ambalaj", "Item and pack size"), !file)}
             {!quote && (
               <label className="discuss">
@@ -348,13 +423,14 @@ export default function Draft({ id, l }: { id: number; l: Lang }) {
               </label>
             )}
             {!discuss &&
+              !batch &&
               field(
                 "quantity",
                 quote ? t("Miktar", "Quantity") : t("Palet sayısı", "Pallets"),
                 quote ? !file : true,
                 "number",
               )}
-            {quote && (
+            {quote && !batch && (
               <label>
                 {t("Birim", "Unit")}
                 <select name="unit">

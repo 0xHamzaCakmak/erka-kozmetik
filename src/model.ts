@@ -16,8 +16,16 @@ export const photo = (id: number) =>
   (({ 22: 0, 28: 1, 30: 2, 34: 3, 37: 4 }) as Record<number, number>)[id] ?? id;
 
 export type Lang = 0 | 1;
+export const productUrls = ["/tr/urunler/", "/en/products/"];
+export const fold = (s: string) =>
+  s
+    .normalize("NFD")
+    .toLowerCase()
+    .replaceAll("ı", "i")
+    .replace(/[^a-z0-9]/g, "");
 export function locale(l: Lang) {
   return {
+    products: productUrls[l],
     t: (tr: string, en: string) => (l ? en : tr),
     url: (id: number) => links[id].url[l],
     name: (id: number) => links[id].name[l],

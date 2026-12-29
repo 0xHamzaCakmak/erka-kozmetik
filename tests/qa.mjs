@@ -146,7 +146,11 @@ for (const l of ["tr", "en"])
         return { input, left: j * (width + 4), top: 0 };
       }),
     );
-    const height = (await sharp(tiles[0].input).metadata()).height;
+    const height = Math.max(
+      ...(await Promise.all(
+        tiles.map(async ({ input }) => (await sharp(input).metadata()).height),
+      )),
+    );
     await sharp({
       create: {
         width: (width + 4) * 6,

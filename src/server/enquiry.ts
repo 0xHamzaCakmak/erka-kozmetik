@@ -3,7 +3,51 @@ import { randomBytes } from "node:crypto";
 import { rows, transaction } from "./db";
 import { inspect } from "./files";
 import { deadlines } from "./calendar";
+import { publishedProducts } from "./products";
 import { fail, hash, json, origin, throttle } from "./http";
+const linesSchema = z
+  .array(
+    z
+      .object({
+        sku: z.string().min(1).max(40),
+        quantity: z.number().int().min(1).max(99999),
+        unit: z.number().int().min(0).max(2),
+      })
+      .strict(),
+  )
+  .min(1)
+  .max(500);
+
+export async function quoteProducts(raw: string) {
+  let input: unknown;
+  try {
+    input = JSON.parse(raw);
+  } catch {
+    fail(422, "products");
+  }
+  const result = linesSchema.safeParse(input);
+  if (!result.success) fail(422, "products");
+  const items = result.data;
+  const skus = items.map((x) => x.sku);
+  if (new Set(skus).size !== items.length) fail(422, "products");
+  const catalog = new Map(
+    (await publishedProducts(skus)).map((p) => [p.sku, p]),
+  );
+  return items.map(({ sku, quantity, unit }) => {
+    const p = catalog.get(sku);
+    if (!p) fail(422, "products");
+    return {
+      sku,
+      quantity,
+      unit,
+      barcode: p.barcode,
+      name_tr: p.name_tr,
+      name_en: p.name_en,
+      brand: p.brand,
+      units_per_case: p.units_per_case,
+    };
+  });
+}
 const text = (max: number) => z.string().trim().min(2).max(max);
 const optional = (max: number) => z.string().trim().max(max).default("");
 const schema = z
@@ -28,6 +72,7 @@ const schema = z
     barcode: optional(32),
     frequency: optional(80),
     discuss: optional(3),
+    products: optional(64000),
   })
   .strict();
 export const domestic = (s: string) =>
@@ -45,7 +90,9 @@ export async function submit(r: Request) {
   form.delete("list");
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) fail(422, "invalid");
-  const { kind, locale, ...info } = parsed.data;
+  const { kind, locale, products, ...info } = parsed.data;
+  if (products && (kind !== "quote" || info.item || info.quantity || info.unit))
+    fail(422, "products");
   const f = files[0];
   const hasFile = f instanceof File && !!f.name;
   const category = info.category ? Number(info.category) : null;
@@ -90,10 +137,11 @@ export async function submit(r: Request) {
   } else {
     if (
       info.destination.length < 2 ||
-      !["0", "1", "2", "3", "4"].includes(info.unit)
+      (!products && !["0", "1", "2", "3", "4"].includes(info.unit))
     )
       fail(422, "invalid");
     if (
+      !products &&
       (!hasFile || info.item || info.quantity) &&
       (!quantity || info.item.length < 2)
     )
@@ -107,7 +155,9 @@ export async function submit(r: Request) {
       : domestic(info.destination)
         ? "domestic"
         : "export";
-  const payload = JSON.stringify(info);
+  const payload = JSON.stringify(
+    products ? { ...info, products: await quoteProducts(products) } : info,
+  );
   const fingerprint = hash(
     JSON.stringify([
       kind,

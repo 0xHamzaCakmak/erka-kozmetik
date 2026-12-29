@@ -1,13 +1,25 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { links } from "../../model";
+import Inventory, { type Stock } from "./inventory";
 type User = { username: string; id: number; role: string };
 type RecordRow = {
   ref: string;
+  locale: "tr" | "en";
   kind: string;
   queue: string;
   state: string;
   details: Record<string, string>;
+  events: {
+    id: number;
+    username: string;
+    at_time: string;
+    details: {
+      state: keyof typeof states;
+      owner: number | null;
+      note?: string;
+    };
+  }[];
   created_at: string;
   owner_id: number | null;
   revision: number;
@@ -18,7 +30,7 @@ type RecordRow = {
   first_reply: string;
 };
 type Page = { code: string; revision: number; content: string[][] };
-type Brand = { name: string; published: number };
+const initialFilters = { state: "", owner: "", kind: "", search: "" };
 type Log = {
   id: number;
   username: string;
@@ -43,7 +55,13 @@ const queues = {
   export: "İhracat",
   catalogue: "Katalog",
 };
+const requestNames: Record<string, string> = {
+  quote: "Teklif",
+  wholesale: "Toptan satış",
+  catalogue: "Katalog",
+};
 const labels: Record<string, string> = {
+  products: "Teklif listesi",
   company: "Firma",
   contact: "Yetkili",
   email: "E-posta",
@@ -67,24 +85,44 @@ const date = (s: string) =>
   new Date(s).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" });
 export default function Admin() {
   const [setup, setSetup] = useState("");
-  const [data, set] = useState<{
-    user: User;
-    items: unknown[];
-    owners: User[];
-    more: boolean;
-    brands: Brand[];
-    versions: { code: string; revision: number; created_at: string }[];
-  } | null>();
+  const [data, set] = useState<
+    | (Stock & {
+        user: User;
+        items: unknown[];
+        owners: User[];
+        more: boolean;
+        summary: { total: number; fresh: number; quotes: number };
+        versions: { code: string; revision: number; created_at: string }[];
+      })
+    | null
+  >();
   const [view, select] = useState("sales"),
     [q, filter] = useState(""),
     [page, number] = useState(0);
   const [notice, msg] = useState(""),
     [busy, lock] = useState(false);
-  async function refresh(next = view, queue = q, index = page) {
+  const [criteria, apply] = useState(initialFilters);
+  const sequence = useRef(0);
+  const [checked, checkTime] = useState("");
+  async function refresh(
+    next = view,
+    queue = q,
+    index = page,
+    params = criteria,
+    automatic = false,
+  ): Promise<void> {
+    const id = ++sequence.current;
     const r = await fetch(
-      "/api/admin/?view=" + next + "&queue=" + queue + "&page=" + index,
+      "/api/admin/?" +
+        new URLSearchParams({
+          view: next,
+          queue,
+          page: String(index),
+          ...params,
+        }),
       { cache: "no-store" },
     );
+    if (id !== sequence.current) return;
     if (r.status === 401) {
       set(null);
       return;
@@ -93,6 +131,13 @@ export default function Admin() {
     const json = await r.json();
     if (json.user.role === "editor" && next === "sales")
       return refresh("content");
+    if (
+      id !== sequence.current ||
+      (automatic && document.querySelector(".sales-record[open]"))
+    )
+      return;
+    apply(params);
+    checkTime(new Date().toLocaleTimeString("tr-TR"));
     select(next);
     filter(queue);
     number(index);
@@ -109,7 +154,26 @@ export default function Admin() {
       set(null);
     });
   }, []);
+  useEffect(() => {
+    if (!data || view !== "sales" || busy) return;
+    const tick = () => {
+      if (
+        document.visibilityState === "visible" &&
+        !document.querySelector(".sales-record[open]")
+      )
+        refresh(view, q, page, criteria, true).catch(() =>
+          msg("Otomatik yenileme başarısız. Yeniden deneyin."),
+        );
+    };
+    const timer = setInterval(tick, 30000);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [data, view, q, page, criteria, busy]);
   async function save(action: string, values: object = {}) {
+    sequence.current++;
     lock(true);
     msg("");
     try {
@@ -148,6 +212,7 @@ export default function Admin() {
           msg("Şifreniz değiştirildi. Yeni şifrenizle giriş yapın.");
         }
         select("sales");
+        apply(initialFilters);
         filter("");
         number(0);
         set(null);
@@ -164,6 +229,10 @@ export default function Admin() {
   function show(v: string, q = "", p = 0) {
     msg("");
     refresh(v, q, p).catch(() => msg("Yenileme başarısız."));
+  }
+  function filterSales(params = initialFilters, queue = "") {
+    msg("");
+    refresh("sales", queue, 0, params).catch(() => msg("Talepler alınamadı."));
   }
   return (
     <main className="console">
@@ -231,7 +300,8 @@ export default function Admin() {
             <div className="actions tabs">
               {Object.entries({
                 sales: "Talepler",
-                content: "İçerik ve markalar",
+                inventory: "Markalar ve ürünler",
+                content: "Sayfa içerikleri",
                 audit: "İşlem geçmişi",
                 profile: "Profil",
               })
@@ -240,7 +310,7 @@ export default function Admin() {
                     v === "profile" ||
                     data.user.role === "admin" ||
                     (data.user.role === "editor"
-                      ? v === "content"
+                      ? v === "content" || v === "inventory"
                       : v === "sales"),
                 )
                 .map(([v, title]) => (
@@ -253,7 +323,9 @@ export default function Admin() {
                   </button>
                 ))}
             </div>
-            {view === "profile" ? (
+            {view === "inventory" ? (
+              <Inventory data={data} reload={() => refresh("inventory")} />
+            ) : view === "profile" ? (
               <Profile
                 user={data.user}
                 busy={busy}
@@ -263,11 +335,64 @@ export default function Admin() {
               <>
                 <div className="between">
                   <h1>Satış talepleri</h1>
-                  <select
-                    aria-label="Kuyruk"
-                    value={q}
-                    onChange={(e) => show(view, e.target.value)}
+                  <button className="link" onClick={() => show(view, q, page)}>
+                    Yenile
+                  </button>
+                </div>
+                <small>
+                  Son kontrol {checked} · Talep ayrıntıları kapalıyken 30
+                  saniyede bir yenilenir.
+                </small>
+                <div className="sales-totals">
+                  <button onClick={() => filterSales()}>
+                    {data.summary.total} toplam talep
+                  </button>
+                  <button
+                    onClick={() =>
+                      filterSales({ ...initialFilters, state: "new" })
+                    }
                   >
+                    {data.summary.fresh} yeni talep
+                  </button>
+                  <button
+                    onClick={() =>
+                      filterSales({
+                        ...initialFilters,
+                        state: "new",
+                        kind: "quote",
+                      })
+                    }
+                  >
+                    {data.summary.quotes} yeni teklif talebi
+                  </button>
+                </div>
+                <form
+                  className="sales-filters"
+                  key={JSON.stringify([q, criteria])}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const values = new FormData(e.currentTarget);
+                    const val = (k: string) => String(values.get(k) || "");
+                    filterSales(
+                      {
+                        search: val("search"),
+                        state: val("state"),
+                        kind: val("kind"),
+                        owner: val("owner"),
+                      },
+                      val("queue"),
+                    );
+                  }}
+                >
+                  <input
+                    type="search"
+                    name="search"
+                    placeholder="Firma, ürün, e-posta veya referans"
+                    aria-label="Talep ara"
+                    maxLength={120}
+                    defaultValue={criteria.search}
+                  />
+                  <select name="queue" aria-label="Kuyruk" defaultValue={q}>
                     <option value="">Tüm kuyruklar</option>
                     {Object.entries(queues).map(([k, v]) => (
                       <option key={k} value={k}>
@@ -275,17 +400,65 @@ export default function Admin() {
                       </option>
                     ))}
                   </select>
-                </div>
-                {!data.items.length && <p>Bu kuyrukta talep bulunmuyor.</p>}
+                  <select
+                    name="kind"
+                    aria-label="Talep türü"
+                    defaultValue={criteria.kind}
+                  >
+                    <option value="">Tüm talepler</option>
+                    <option value="quote">Teklif</option>
+                    <option value="catalogue">Katalog</option>
+                    <option value="wholesale">Toptan satış</option>
+                  </select>
+                  <select
+                    name="state"
+                    aria-label="Durum filtresi"
+                    defaultValue={criteria.state}
+                  >
+                    <option value="">Tüm durumlar</option>
+                    {Object.entries(states).map(([k, v]) => (
+                      <option key={k} value={k}>
+                        {v}
+                      </option>
+                    ))}
+                  </select>
+                  <select
+                    name="owner"
+                    aria-label="Sorumlu filtresi"
+                    defaultValue={criteria.owner}
+                  >
+                    <option value="">Tüm sorumlular</option>
+                    <option value="none">Atanmadı</option>
+                    {data.owners.map((o) => (
+                      <option key={o.id} value={o.id}>
+                        {o.username}
+                      </option>
+                    ))}
+                  </select>
+                  <button className="btn">Filtrele</button>
+                  <button
+                    type="button"
+                    className="link"
+                    onClick={(e) => {
+                      e.currentTarget.form?.reset();
+                      filterSales();
+                    }}
+                  >
+                    Temizle
+                  </button>
+                </form>
+                {!data.items.length && <p>Bu filtrelerle eşleşen talep yok.</p>}
                 {(data.items as RecordRow[]).map((x) => (
-                  <details key={x.ref + "-" + x.revision}>
+                  <details className="sales-record" key={x.ref}>
                     <summary>
                       <span>
-                        {x.details.company} ·{" "}
+                        {x.details.company} · {requestNames[x.kind]} ·{" "}
                         {queues[x.queue as keyof typeof queues]} ·{" "}
                         {states[x.state as keyof typeof states]}
                         <small>
-                          {x.ref} · {date(x.created_at)}
+                          {x.ref} · {date(x.created_at)} ·{" "}
+                          {data.owners.find((o) => o.id === x.owner_id)
+                            ?.username || "Atanmadı"}
                         </small>
                       </span>
                     </summary>
@@ -297,29 +470,49 @@ export default function Admin() {
                             <div key={k}>
                               <dt>{labels[k]}</dt>
                               <dd>
-                                {k === "category"
-                                  ? links[+v]?.name[0]
-                                  : k === "unit"
-                                    ? [
-                                        "Koli",
-                                        "Adet",
-                                        "Palet",
-                                        "Tır",
-                                        "Konteyner",
-                                      ][+v]
-                                    : v}
+                                {k === "products" && Array.isArray(v)
+                                  ? v.map(
+                                      (line: {
+                                        sku: string;
+                                        name_tr: string;
+                                        quantity: number;
+                                        unit: number;
+                                        barcode: string | null;
+                                      }) => (
+                                        <div key={line.sku}>
+                                          {line.name_tr} · SKU {line.sku}{" "}
+                                          {line.barcode && " · " + line.barcode}{" "}
+                                          ·{" "}
+                                          <strong>
+                                            {line.quantity}{" "}
+                                            {
+                                              ["koli", "adet", "palet"][
+                                                line.unit
+                                              ]
+                                            }
+                                          </strong>
+                                        </div>
+                                      ),
+                                    )
+                                  : k === "category"
+                                    ? links[+v]?.name[0]
+                                    : k === "unit"
+                                      ? [
+                                          "Koli",
+                                          "Adet",
+                                          "Palet",
+                                          "Tır",
+                                          "Konteyner",
+                                        ][+v]
+                                      : v}
                               </dd>
                             </div>
                           ))}
                       </dl>
                       <div>
                         <p>
-                          {x.kind === "quote"
-                            ? "Teklif"
-                            : x.kind === "wholesale"
-                              ? "Toptan satış"
-                              : "Katalog"}{" "}
-                          · Bekleyen bildirim {x.pending}
+                          {requestNames[x.kind]} · {x.locale.toUpperCase()} ·
+                          Bekleyen bildirim {x.pending}
                         </p>
                         {x.first_reply ? (
                           <p>İlk yanıt {date(x.first_reply)}</p>
@@ -343,11 +536,13 @@ export default function Admin() {
                             </p>
                           ))}
                         <form
+                          key={x.revision}
                           onSubmit={(e) => {
                             e.preventDefault();
                             const f = new FormData(e.currentTarget);
                             save("update", {
                               ref: x.ref,
+                              note: f.get("note"),
                               state: f.get("state"),
                               owner: Number(f.get("owner")) || null,
                               revision: x.revision,
@@ -383,10 +578,36 @@ export default function Admin() {
                               ))}
                             </select>
                           </label>
+                          <label>
+                            Ekip içi not
+                            <textarea
+                              name="note"
+                              maxLength={2000}
+                              placeholder="Görüşme, fiyat değerlendirmesi veya sonraki adım"
+                            />
+                          </label>
                           <button disabled={busy} className="btn">
                             Güncelle
                           </button>
                         </form>
+                        <h3>Talep geçmişi</h3>
+                        {x.events.map((event) => (
+                          <div className="sales-event" key={event.id}>
+                            <strong>
+                              {states[event.details.state]} ·{" "}
+                              {event.details.owner
+                                ? data.owners.find(
+                                    (o) => o.id === event.details.owner,
+                                  )?.username || "#" + event.details.owner
+                                : "Atanmadı"}
+                            </strong>
+                            <small>
+                              {date(event.at_time)} · {event.username}
+                            </small>
+                            {event.details.note && <p>{event.details.note}</p>}
+                          </div>
+                        ))}
+                        <small>{date(x.created_at)} · Talep alındı</small>
                       </div>
                     </div>
                   </details>
@@ -407,42 +628,6 @@ export default function Admin() {
             ) : view === "content" ? (
               <>
                 <h1>İçerik yönetimi</h1>
-                <details>
-                  <summary>Markalar</summary>
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      save("brand", {
-                        name: new FormData(e.currentTarget).get("name"),
-                        published: true,
-                      });
-                    }}
-                  >
-                    <label>
-                      Yeni marka
-                      <input required name="name" maxLength={120} />
-                    </label>
-                    <button disabled={busy} className="btn">
-                      Ekle ve yayınla
-                    </button>
-                  </form>
-                  {data.brands.map((b) => (
-                    <div className="between" key={b.name}>
-                      {b.name}
-                      <button
-                        disabled={busy}
-                        onClick={() =>
-                          save("brand", {
-                            name: b.name,
-                            published: !b.published,
-                          })
-                        }
-                      >
-                        {b.published ? "Gizle" : "Yayınla"}
-                      </button>
-                    </div>
-                  ))}
-                </details>
                 {(data.items as Page[]).map((p) => (
                   <details key={p.code + p.revision}>
                     <summary>

@@ -6,18 +6,20 @@ Kurulumda yalnız `scripts/migrate.ts --local` komutu kardeş projenin `backend/
 
 - Sürücü mysql2/promise. Şema kaynağı database/schema.ts, üretilen SQL dosyaları database/migrations içinde ve uygulama geçmişi schema_history tablosundadır. Eski database/001.sql arşiv olarak kalır. İlk iki kurulum kaydı migrations tablosunda korunur.
 - Çalışma hesabı erka.* içinde SELECT, INSERT, UPDATE, DELETE ile sınırlı. MySQL parolası ve hız sınırı için kullanılan gizli değer Git dışındaki .env.local dosyasındadır.
-- Yerel yönetim adresi http://127.0.0.1:3124/admin/ . İlk kullanıcı bilgisi .private/erka.txt dosyasında bulunur. İkinci satır kullanıcı adı, üçüncü satır paroladır. Yerel ilk kullanıcıda kod alanı boş bırakılır. Dosyayı parola yöneticisine aktardıktan sonra özel dosyayı koruyun. Yerel entegrasyon testi bu dosyayı okur.
+- Yerel yönetim adresi http://127.0.0.1:3124/admin/ . İlk kullanıcı bilgisi .private/erka.txt dosyasında bulunur. İkinci satır kullanıcı adı, üçüncü satır paroladır. Yerel ilk kullanıcıda kod alanı boş bırakılır. Dosyayı parola yöneticisine aktardıktan sonra özel dosyayı koruyun. Yerel entegrasyon testi geçici bir test hesabı açar ve işlem sonunda test kayıtlarını temizler.
 - Yeni kullanıcı için `npm run staff -- kullanici sales` komutunda sales, editor veya admin rolünü seçin. `npm run staff -- kullanici disable` ilgili kullanıcının oturumlarını kapatıp hesabını devre dışı bırakır. Yeni hesap için yeni ad kullanın.
-- Editör sayfa ve marka yönetimine, satış rolü taleplere ve temiz dosyalara, yönetici tüm bu ekranlara ve işlem geçmişine erişir. Sayfa kaydı doğrudan yayınlar. Önceki içerik page_versions tablosunda tutulur. Eski sürüm yeniden yayınlandığında yeni bir sürüm oluşur. Eşzamanlı değişikliklerde güncel olmayan kayda 409 döner.
-- MySQL’den sayfa metinleri, kategori adları ve görünür markalar okunur. Şablonlar, bölüm sıralaması, sayfa adresleri, ana sayfa alt bölümleri, bölge listeleri, menü etiketleri ve medya dosyaları kodda kalır. Yönetim ekranı tam bir medya veya yetki yönetim sistemi değildir. Bazı içerik satırları yalnız meta açıklamasında veya veri kaynağında kullanılır.
+- Editör sayfa, marka ve ürün yönetimine, satış rolü taleplere ve temiz dosyalara, yönetici tüm bu ekranlara ve işlem geçmişine erişir. Sayfa kaydı doğrudan yayınlar. Önceki içerik page_versions tablosunda tutulur. Eski sürüm yeniden yayınlandığında yeni bir sürüm oluşur. Eşzamanlı değişikliklerde güncel olmayan kayda 409 döner.
+- MySQL’den sayfa metinleri, kategori adları ve görünür markalar okunur. Şablonlar, bölüm sıralaması, sayfa adresleri, ana sayfa alt bölümleri, bölge listeleri, menü etiketleri ve sabit sayfa görselleri kodda kalır. Yönetim ekranı tam bir medya veya yetki yönetim sistemi değildir. Bazı içerik satırları yalnız meta açıklamasında veya veri kaynağında kullanılır.
 
 ## Veri akışı
 
 | Adres | İşlev |
 |---|---|
 | POST /api/enquiries/ | multipart/form-data, UUID Idempotency-Key başlığı. Başarıda 201 ve referans, aynı anahtar ve aynı içerikte 200 ile önceki referans. |
-| GET /api/admin/ | Oturumdaki kişinin yetkisine göre talepler, içerik veya işlem geçmişi. Satış listesi sayfa başına 50 kayıt. |
-| POST /api/admin/ | Giriş, çıkış, atama, durum, içerik, sürüm ve marka işlemleri. |
+| GET /api/admin/ | Oturumdaki kişinin yetkisine göre talepler, katalog, sayfa içeriği veya işlem geçmişi. Satış listesi sayfa başına 50 kayıt. |
+| POST /api/admin/ | Giriş, çıkış, atama, durum, ekip içi not, içerik ve sürüm işlemleri. |
+| POST /api/catalogue/ | Yönetici veya editör için marka ve ürün ekleme, güncelleme, görsel yükleme veya kaldırma. |
+| GET /api/catalogue/?image=… | Kataloğa yüklenmiş görsel. Gizli kayıtların yüklenen görsellerini yalnızca yönetici ve editör görebilir. |
 | GET /api/attachment/?ref=… | Yetkili kullanıcıya yalnızca temiz sonucu bulunan dosyayı indirir. |
 
 Talepler enquiries tablosuna, ekler attachments tablosuna, bildirimler outbox tablosuna tek işlemde yazılır. Müşteriye yalnızca kalıcı kayıttan sonra referans gösterilir. Türkiye varışı yurt içine, diğer varışlar ihracata, katalog istekleri katalog ekibine düşer. Kuyruğa atama otomatik, personele atama panelden yapılır. İlk insan yanıtını satış sorumlusu panelde işaretler. Otomatik posta bu süreyi kapatmaz.
@@ -41,3 +43,11 @@ Otomatik dağıtım için [deploy.sh kılavuzunu](DEPLOYMENT.md) kullanın. Aşa
 ## Kontroller
 
 `npm test` iş takvimi, yönlendirme, dosya ve bağlantı kurallarını sınar. `npm run test:backend` çalışan 3124 sunucusunu, yerel ERKA hesabını ve geçici test verilerini kullanır. `npx tsx --env-file=.env.local tests/roles.ts` geçici hesaplarla yetki ve ikinci faktör denetimi yapar. Canlı sunucuda entegrasyon testlerini çalıştırmayın. Testler sadece ürettikleri talepleri ve geçici hesapları temizler. Normal yönetici giriş kaydı ve süreli hız sayaçları tutulur.
+
+## Teklif takibi
+
+Müşteri gönderimi başarıyla tamamlandığında talep ve bildirim kuyruğu aynı işlemde MySQL'e yazılır. **Talepler** ekranında **yeni teklif talebi** sayacını seçerek sadece yeni teklifleri görebilirsiniz. Liste açık ve görünürken her 30 saniyede ve sekmeye dönüldüğünde yenilenir. Talep ayrıntıları açıkken düzenlemeyi kesmemek için otomatik yenileme durur. Elle yenilemek için **Yenile** seçeneğini kullanın.
+
+Firma, ürün, e-posta ve referansla arama yapabilir, kuyruk, tür, durum ve sorumluya göre filtreleyebilirsiniz. Ayrıntıyı açıp sorumlu, durum ve ekip içi notu **Güncelle** ile kaydedin. Talep geçmişinde değişiklik zamanı ve işlemi yapan kişi görünür. Notlar müşteriye gönderilmez. Teklif verildi veya ilk yanıt verildi durumuna geçmek yanıt zamanını kaydeder. Bu işlem fiyat teklifi e-postası göndermez.
+
+Panel kaydı için SMTP gerekmez. E-posta teslimi, süre uyarıları ve yüklenen eklerin taranması ayrı çalışan işçi ve ortam yapılandırmasına bağlıdır. Katalog yönetimi için [ürün kılavuzuna](PRODUCTS.md) bakın.

@@ -128,3 +128,223 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.console
+  :is(
+    .record,
+    .sales-record,
+    .manage-row,
+    .media-box,
+    .catalog-edit,
+    .sales-filters
+  )
+  * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.console .record,
+.console .sales-filters,
+.console .catalog-edit form {
+  grid-template-columns: minmax(0, 1fr);
+}
+.inventory-tabs,
+.manage-filters,
+.manage-row > div:last-child,
+.console .remove-picture {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.inventory-tabs {
+  margin: 24px 0 16px;
+  border-bottom: 1px solid #ccd7df;
+}
+.inventory-tabs button {
+  font-weight: 600;
+  border-bottom: 3px solid transparent;
+}
+.inventory-tabs [aria-pressed="true"] {
+  color: var(--blue);
+  border-color: currentColor;
+}
+.manage-filters {
+  margin: 12px 0;
+}
+.manage-filters .search {
+  flex: 2 1 250px;
+  max-width: none;
+  min-width: 0;
+}
+.manage-filters select {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.manage-list,
+.sales-totals button,
+.console .catalog-edit {
+  background: white;
+  border: 1px solid #dae2ec;
+  border-radius: 12px;
+}
+.manage-list {
+  margin: 12px 0;
+}
+.manage-list > p {
+  padding: 0 16px;
+}
+.manage-row {
+  display: grid;
+  gap: 10px;
+  align-items: center;
+  padding: 14px;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+}
+.manage-row + .manage-row {
+  border-top: 1px solid #e3e9ef;
+}
+.manage-row > div:last-child {
+  grid-column: 1/-1;
+  justify-content: flex-end;
+}
+.manage-row .link {
+  font-size: 14px;
+  gap: 6px;
+}
+.manage-row small button {
+  min-height: 30px;
+}
+.manage-thumb,
+.media-box > img {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 58px;
+  background: white;
+  border-radius: 8px;
+}
+.manage-thumb img,
+.media-box > img {
+  width: 100%;
+  height: 58px;
+  object-fit: contain;
+}
+.console img[src="/brands/loreal.webp"] {
+  filter: brightness(0);
+}
+.publish-state {
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 12px;
+  background: #eef2f6;
+  color: #47586d;
+  max-width: 85px;
+  text-align: center;
+}
+.publish-state.online {
+  background: #e2f6ee;
+  color: #0a634a;
+}
+.console .catalog-edit {
+  margin: auto;
+  inset: 0;
+  transform: none;
+  width: min(780px, 96%);
+  height: fit-content;
+  max-height: 94dvh;
+  padding: 0 clamp(12px, 3vw, 28px);
+}
+.console .catalog-edit form {
+  gap: 16px;
+  align-items: center;
+}
+.console .catalog-edit h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.catalog-edit textarea {
+  min-height: 90px;
+}
+.media-box {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #f4f7fa;
+  border-radius: 8px;
+}
+.media-box > img {
+  height: 96px;
+  padding: 6px;
+}
+.media-box input[type="file"] {
+  padding: 9px;
+  margin: 6px 0;
+}
+.console .remove-picture input {
+  min-height: 0;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.console .remove-picture {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.sales-totals,
+.console .sales-filters {
+  display: grid;
+  gap: 12px;
+}
+.sales-totals {
+  margin: 20px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+}
+.sales-totals button {
+  text-align: left;
+  padding: 16px;
+  font-weight: 650;
+  color: #104769;
+}
+.sales-totals button:hover {
+  border-color: var(--blue);
+}
+.console .sales-filters :is(input, select) {
+  margin: 0;
+}
+.sales-event {
+  border-left: 3px solid #97bdd4;
+  padding: 4px 12px;
+  margin: 16px 0;
+}
+.sales-event p {
+  margin: 6px 0;
+  white-space: pre-wrap;
+}
+@media (min-width: 580px) {
+  .console .sales-filters,
+  .console .catalog-edit form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .media-box {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .console .sales-filters input {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 760px) {
+  .console .sales-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .console .record {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .manage-row {
+    grid-template-columns: 84px minmax(0, 1fr) 90px 210px;
+    gap: 16px;
+  }
+  .manage-row > div:last-child {
+    grid-column: auto;
+  }
+}

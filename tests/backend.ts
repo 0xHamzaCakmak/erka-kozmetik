@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { credential } from "../src/server/auth";
 import { chromium } from "playwright";
 import { PDFDocument } from "pdf-lib";
 import { db, rows, transaction, config } from "../src/server/db";
@@ -14,9 +14,19 @@ async function run() {
       ["127.0.0.1", "localhost"].includes(config().host),
   );
   const browser = await chromium.launch();
+  const username = "qa-" + batch.slice(0, 12),
+    password = randomUUID();
+  const sku = "QA-" + batch,
+    brand = "QA " + batch;
+  let staffId = 0;
   try {
     const p = await browser.newPage({ viewport: { width: 320, height: 568 } });
-    p.setDefaultTimeout(5500);
+    p.setDefaultTimeout(15000);
+    const [tester] = await db().execute<import("mysql2").ResultSetHeader>(
+      "INSERT INTO staff(username,credential,role) VALUES(?,?,'admin')",
+      [username, await credential(password)],
+    );
+    staffId = tester.insertId;
     const api = p.request;
     const admin = base + "/api/admin/";
     const anon = await api.get(admin);
@@ -112,10 +122,6 @@ async function run() {
     assert(records.every((x) => +x.pending === 2));
     assert(records.some((x) => x.scan === "pending"));
     await p.goto(base + "/admin/");
-    const [, username, password] = readFileSync(
-      ".private/erka.txt",
-      "utf8",
-    ).split(/\r?\n/);
     await p.fill("[name=username]", username);
     await p.fill("[name=password]", password);
     await p.click(".access button");
@@ -131,6 +137,7 @@ async function run() {
       action: "update",
       ref,
       state: "replied",
+      note: "Görüşme yapıldı",
       owner: data.user.id,
       revision: 1,
     };
@@ -146,7 +153,13 @@ async function run() {
       [ref],
     );
     assert(updated.first_reply);
-    await p.locator("details summary").first().click();
+    await p.fill(".sales-filters [name=search]", ref);
+    await p.selectOption(".sales-filters [name=state]", "replied");
+    await p.getByText("Filtrele", { exact: true }).click();
+    await p.waitForSelector(".sales-event", { state: "attached" });
+    assert.equal(await p.locator(".sales-record").count(), 1);
+    await p.locator(".sales-record summary").click();
+    await p.getByText(update.note, { exact: true }).waitFor();
     for (const width of [320, 768, 1440]) {
       await p.setViewportSize({ width, height: 900 });
       assert(
@@ -155,9 +168,101 @@ async function run() {
         ),
       );
     }
-    await p.getByText("İçerik ve markalar", { exact: true }).click();
+    await p.getByText("Markalar ve ürünler", { exact: true }).click();
+    const dialog = p.locator(".catalog-edit");
+    const list = p.locator(".manage-row").filter({ hasText: batch });
+    const submit = async () => {
+      const response = p.waitForResponse(
+        (r) =>
+          r.url() === base + "/api/catalogue/" &&
+          r.request().method() === "POST",
+      );
+      await dialog.getByText("Kaydet", { exact: true }).click();
+      const res = await response;
+      assert.equal(res.status(), 200, (await res.json()).error);
+      await p.waitForSelector(".inventory-manager [role=status]");
+    };
+    const upload = (slug: string) =>
+      dialog
+        .locator("[name=file]")
+        .setInputFiles("public/brands/" + slug + ".webp");
+    const fill = (name: string, value: string) =>
+      dialog.locator("[name=" + name + "]").fill(value);
+    const select = (name: string, value: string) =>
+      dialog.locator("[name=" + name + "]").selectOption(value);
+    await p.getByText("Yeni marka", { exact: true }).click();
+    await fill("name", brand);
+    await fill("sort_order", "0");
+    await fill("description_tr", "Örnek marka");
+    await fill("description_en", "Sample brand");
+    await upload("reis");
+    await select("published", "1");
+    await submit();
+    await p.getByLabel("Katalogda ara").fill(batch);
+    const firstLogo = await list.locator("img").getAttribute("src");
+    assert(firstLogo?.startsWith("/api/catalogue/?image="));
+    await list.getByText("Düzenle").click();
+    await fill("name", brand + " Yeni");
+    await upload("yayla");
+    await submit();
+    assert.equal((await api.get(base + firstLogo)).status(), 404);
+    await list.getByText("Ürün ekle").click();
+    assert(await dialog.locator("[name=brand_id]").inputValue());
+    await select("category_id", "34");
+    await select("product_type", "rice");
+    await fill("name_tr", "Pirinç " + batch);
+    await fill("name_en", "Rice " + batch);
+    await fill("sku", sku);
+    await upload("yayla");
+    await select("published", "1");
+    for (const width of [320, 768, 1440]) {
+      await p.setViewportSize({ width, height: 800 });
+      assert(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    }
+    await submit();
+    await p.getByLabel("Katalogda ara").fill(batch);
+    await list.getByText("Düzenle").click();
+    await fill("description_en", "Test description");
+    await fill("units_per_case", "12");
+    await upload("reis");
+    await submit();
+    const visitor = await browser.newPage();
+    await visitor.goto(base + "/en/brands/");
+    const publicBrand = visitor
+      .locator(".brand-entry")
+      .filter({ hasText: batch });
+    assert.match(await publicBrand.innerText(), /Sample brand/);
+    await publicBrand
+      .locator("img")
+      .evaluate((img: HTMLImageElement) => img.decode());
+    await visitor.goto(base + "/en/products/?sku=" + sku);
+    await visitor
+      .locator(".product-detail")
+      .getByText("Test description")
+      .waitFor();
+    await visitor
+      .locator(".product-detail img")
+      .evaluate((img: HTMLImageElement) => img.decode());
+    const req = await post({
+      unit: "",
+      products: JSON.stringify([{ sku, quantity: 7, unit: 0 }]),
+    });
+    assert.equal(req.status, 201);
+    const inbox = await (
+      await api.get(admin + "?kind=quote&state=new&owner=none&search=" + sku)
+    ).json();
+    assert.equal(inbox.items.length, 1);
+    assert.equal(inbox.items[0].ref, req.ref);
+    assert.equal(inbox.items[0].details.products[0].units_per_case, 12);
+    await list.getByText("Düzenle").click();
+    await select("published", "0");
+    await submit();
+    const page = await visitor.request.get(base + "/en/products/");
+    assert(!(await page.text()).includes(sku));
+    await visitor.close();
+    await p.getByText("Sayfa içerikleri", { exact: true }).click();
     await p.waitForSelector("details textarea", { state: "attached" });
-    assert.equal(await p.locator("details").count(), 39);
+    assert.equal(await p.locator("details").count(), 38);
     assert.equal(
       (
         await api.post(admin, {
@@ -186,6 +291,29 @@ async function run() {
         );
         for (const table of ["attachments", "outbox", "enquiries"])
           await c.execute("DELETE FROM " + table + " WHERE ref=?", [ref]);
+      }
+      const images = await rows<{ path: string }>(
+        "SELECT logo path FROM brands WHERE name IN (?,?) UNION SELECT image path FROM products WHERE sku=?",
+        [brand, brand + " Yeni", sku],
+        c,
+      );
+      await c.execute("DELETE FROM products WHERE sku=?", [sku]);
+      await c.execute("DELETE FROM brands WHERE name IN (?,?)", [
+        brand,
+        brand + " Yeni",
+      ]);
+      for (const { path } of images)
+        if (path?.startsWith("/api/catalogue/?image="))
+          await c.execute("DELETE FROM catalogue_images WHERE id=?", [
+            path.split("=")[1],
+          ]);
+      if (staffId) {
+        await c.execute("DELETE FROM sessions WHERE staff_id=?", [staffId]);
+        await c.execute("DELETE FROM audit WHERE staff_id=?", [staffId]);
+        await c.execute("DELETE FROM staff WHERE id=? AND username=?", [
+          staffId,
+          username,
+        ]);
       }
     });
     await db().end();

@@ -13,6 +13,9 @@ import { locale, Lang, groups, photo } from "./model";
 import { Navigation } from "./navigation";
 import Directory from "./directory";
 import Draft from "./draft";
+import ProductBrowser from "./product-browser";
+import type { Product } from "./server/products";
+import { types } from "./product-meta.json";
 
 const regions = [
   [
@@ -51,11 +54,15 @@ export default function Site({
   id,
   rows,
   names,
+  products,
+  categoryTypes,
 }: {
   l: Lang;
   id: number;
   rows: string[][];
   names: string[];
+  products: Product[];
+  categoryTypes: string[];
 }) {
   const { t, url, name } = locale(l),
     txt = (i: number) => rows[i][l + 1];
@@ -143,7 +150,9 @@ export default function Site({
       </div>
       <Navigation names={names} id={id} l={l} />
       <main id="main">
-        {!id ? (
+        {id === -1 ? (
+          <ProductBrowser l={l} products={products} />
+        ) : !id ? (
           <>
             <section className="hero">
               <div className="wrap split">
@@ -157,7 +166,11 @@ export default function Site({
                       {name(13)}
                       <ArrowRight />
                     </a>
-                    <a className="btn outline" href={url(13) + "#list"}>
+                    <a className="btn outline" href={locale(l).products}>
+                      <Package />
+                      {t("Ürünleri incele", "Browse products")}
+                    </a>
+                    <a className="link" href={url(13) + "#list"}>
                       <FilePlus2 />
                       {t("Liste ekle", "Add a list")}
                     </a>
@@ -292,6 +305,11 @@ export default function Site({
                     )}
                     <h1>{txt(0)}</h1>
                     <p>{txt(1)}</p>
+                    {id === 5 && (
+                      <a className="link" href={locale(l).products}>
+                        {t("Tüm ürünler", "All products")} <ArrowRight />
+                      </a>
+                    )}
                     {id === 12 && actions(13, 15)}
                   </div>
                   {id >= 21
@@ -314,31 +332,54 @@ export default function Site({
                   {actions(13)}
                 </>
               ) : form ? (
-                <Draft l={l} id={id} />
+                <Draft l={l} id={id} products={products} />
               ) : id === 20 ? (
                 <Directory names={names} l={l} kind="all" />
               ) : id >= 21 ? (
                 <div className="split">
                   <div>
                     <h2>{txt(2)}</h2>
+                    {!!categoryTypes.length && (
+                      <a
+                        className="link"
+                        href={locale(l).products + "?category=" + id}
+                      >
+                        {t(
+                          "Bu kategorideki ürünler",
+                          "Products in this category",
+                        )}{" "}
+                        <ArrowRight />
+                      </a>
+                    )}
                     {txt(3)
                       .split(", ")
-                      .map((s) => (
-                        <a
-                          className="row"
-                          key={s}
-                          href={
-                            url(13) +
-                            "?category=" +
-                            id +
-                            "&item=" +
-                            encodeURIComponent(s)
-                          }
-                        >
-                          {s}
-                          <ArrowUpRight />
-                        </a>
-                      ))}
+                      .map((s) => {
+                        const type = categoryTypes.find(
+                          (key) => types[key as keyof typeof types]?.[l] === s,
+                        );
+                        return (
+                          <a
+                            className="row"
+                            key={s}
+                            href={
+                              type
+                                ? locale(l).products +
+                                  "?category=" +
+                                  id +
+                                  "&type=" +
+                                  encodeURIComponent(type)
+                                : url(13) +
+                                  "?category=" +
+                                  id +
+                                  "&item=" +
+                                  encodeURIComponent(s)
+                            }
+                          >
+                            {s}
+                            <ArrowUpRight />
+                          </a>
+                        );
+                      })}
                   </div>
                   <div>
                     <h2>{txt(4)}</h2>
@@ -409,10 +450,20 @@ export default function Site({
                 <div key={title}>
                   <div className="footWide">
                     <strong>{title}</strong>
+                    {!i && (
+                      <a href={locale(l).products}>
+                        {t("Tüm ürünler", "All products")}
+                      </a>
+                    )}
                     {footerLinks(ids)}
                   </div>
                   <details className="footSmall">
                     <summary>{title}</summary>
+                    {!i && (
+                      <a href={locale(l).products}>
+                        {t("Tüm ürünler", "All products")}
+                      </a>
+                    )}
                     {footerLinks(ids)}
                   </details>
                 </div>

@@ -1,14 +1,8 @@
 "use client";
-import { useCategories } from "./catalogue";
+import { useCategories, useBrands } from "./catalogue";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
-import { photo, groups, Lang, locale } from "./model";
-const fold = (s: string) =>
-  s
-    .normalize("NFD")
-    .toLowerCase()
-    .replaceAll("ı", "i")
-    .replace(/[^a-z0-9]/g, "");
+import { photo, groups, Lang, locale, fold } from "./model";
 export default function Directory({
   l,
   kind,
@@ -19,6 +13,7 @@ export default function Directory({
   kind: "all" | "brands" | "home" | "cats";
 }) {
   const cats = useCategories();
+  const info = useBrands();
   const { t, url, name } = locale(l);
   const [q, query] = useState(""),
     [g, filter] = useState("");
@@ -60,9 +55,9 @@ export default function Directory({
                   "deterjan laundry",
                   "",
                   "",
-                  "",
-                  "chocolate",
-                  "coffee kahve",
+                  " un şeker tuz bakliyat kuru fasulye nohut pirinç bulgur mercimek flour sugar salt pulses beans chickpeas rice lentils",
+                  " chocolate gofret",
+                  " coffee kahve çay tea gazlı içecek soda meyve suyu maden suyu juice mineral water",
                   "",
                 ][c.id - 21],
             ),
@@ -78,15 +73,18 @@ export default function Directory({
             "Oral-B",
             "Ariel",
             "Finish",
-            "ETİ",
-            "Nescafé",
+            "Domestos",
+            "Fairy",
           ].filter((n) => names.includes(n))
-        : names.filter(match);
+        : names.filter((n) => match(n + " " + (info[n].description || "")));
   const label =
     kind === "cats"
       ? t("Kategori ara", "Search categories")
       : kind === "all"
-        ? t("Marka veya kategori ara", "Search brands or categories")
+        ? t(
+            "Ürün, marka, kategori veya barkod ara",
+            "Search products, brands, categories or barcodes",
+          )
         : t("Marka ara", "Search brands");
   return (
     <div
@@ -100,7 +98,7 @@ export default function Directory({
         if (
           e.target instanceof HTMLInputElement &&
           e.key === "Enter" &&
-          choices.length === 1
+          (choices.length === 1 || (kind === "all" && choices.length > 0))
         ) {
           e.preventDefault();
           choices[0].click();
@@ -150,6 +148,17 @@ export default function Directory({
         )}
       </div>
       <div aria-live="polite">
+        {kind === "all" && (
+          <a
+            className="link"
+            href={locale(l).products + "?q=" + encodeURIComponent(q)}
+          >
+            {q
+              ? t("Ürünlerde ara", "Search products") + " “" + q + "”"
+              : t("Tüm ürünler", "All products")}{" "}
+            <ArrowUpRight />
+          </a>
+        )}
         {!!products.length && (
           <div className="cards">
             {products.map((c) => (
@@ -173,14 +182,39 @@ export default function Directory({
         )}
         {!!brands.length && (
           <div className="brandsGrid">
-            {brands.map((b) => (
-              <a key={b} href={url(13) + "?brand=" + encodeURIComponent(b)}>
-                {b}
-              </a>
-            ))}
+            {brands.map((b) => {
+              const { logo, total, description } = info[b];
+              return (
+                <a
+                  className="brand-entry"
+                  key={b}
+                  href={
+                    (total ? locale(l).products : url(13)) +
+                    "?brand=" +
+                    encodeURIComponent(b)
+                  }
+                >
+                  {logo && kind !== "all" && (
+                    <img src={logo} loading="lazy" alt="" />
+                  )}
+                  <span>
+                    {b}
+                    <small>
+                      {total
+                        ? total +
+                          t(" ürün", " product" + (total === 1 ? "" : "s"))
+                        : t("Teklif iste", "Request a quote")}
+                    </small>
+                  </span>
+                  {kind === "brands" && description && (
+                    <small className="brand-copy">{description}</small>
+                  )}
+                </a>
+              );
+            })}
           </div>
         )}
-        {!brands.length && !products.length && (
+        {kind !== "all" && !brands.length && !products.length && (
           <p>
             {t(
               "Eşleşme yok. Ürünü kendiniz yazabilirsiniz.",

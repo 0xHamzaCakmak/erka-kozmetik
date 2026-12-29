@@ -50,8 +50,50 @@ export const categories = mysqlTable(
 export const brands = mysqlTable("brands", {
   id: id(),
   name: varchar({ length: 120 }).notNull().unique("name"),
+  logo: varchar({ length: 180 }),
+  description_tr: varchar({ length: 1500 }),
+  description_en: varchar({ length: 1500 }),
+  sort_order: int().notNull().default(1000),
+  revision: revision(),
   published: boolean().notNull().default(false),
 });
+export const catalogueImages = mysqlTable("catalogue_images", {
+  id: char({ length: 36 }).primaryKey(),
+  payload: mediumblob().notNull(),
+});
+export const products = mysqlTable(
+  "products",
+  {
+    sku: varchar({ length: 40 }).primaryKey(),
+    barcode: varchar({ length: 32 }).unique("barcode"),
+    brand_id: int().notNull(),
+    category_id: categoryKey().notNull(),
+    product_type: varchar({ length: 64 }).notNull(),
+    name_tr: varchar({ length: 250 }).notNull(),
+    name_en: varchar({ length: 250 }).notNull(),
+    description_tr: varchar({ length: 1500 }),
+    description_en: varchar({ length: 1500 }),
+    revision: revision(),
+    units_per_case: int({ unsigned: true }),
+    cases_per_pallet: int({ unsigned: true }),
+    units_per_pallet: int({ unsigned: true }),
+    case_grams: int({ unsigned: true }),
+    image: varchar({ length: 180 }),
+    published: boolean().notNull().default(false),
+  },
+  (t) => [
+    foreignKey({
+      name: "products_brand",
+      columns: [t.brand_id],
+      foreignColumns: [brands.id],
+    }),
+    foreignKey({
+      name: "products_category",
+      columns: [t.category_id],
+      foreignColumns: [categories.id],
+    }),
+  ],
+);
 export const categoryBrands = mysqlTable(
   "category_brands",
   {
@@ -184,6 +226,7 @@ export const audit = mysqlTable(
     details: json(),
   },
   (t) => [
+    index("audit_target").on(t.target, t.at_time),
     foreignKey({
       name: "audit_ibfk_1",
       columns: [t.staff_id],
