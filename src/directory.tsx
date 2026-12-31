@@ -1,4 +1,5 @@
 "use client";
+import { productCount } from "./languages";
 import { useCategories, useBrands } from "./catalogue";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
@@ -41,6 +42,7 @@ export default function Directory({
             (!g || g === String(c.g)) &&
             match(
               c.name.join(" ") +
+                " " +
                 [
                   "",
                   "",
@@ -55,9 +57,9 @@ export default function Directory({
                   "deterjan laundry",
                   "",
                   "",
-                  " un şeker tuz bakliyat kuru fasulye nohut pirinç bulgur mercimek flour sugar salt pulses beans chickpeas rice lentils",
+                  " un şeker tuz bakliyat kuru fasulye nohut pirinç bulgur mercimek flour sugar salt pulses beans chickpeas rice lentils мука сахар соль фасоль рис чечевица нут دقيق سكر ملح فاصوليا أرز عدس حمص",
                   " chocolate gofret",
-                  " coffee kahve çay tea gazlı içecek soda meyve suyu maden suyu juice mineral water",
+                  " coffee kahve çay tea gazlı içecek soda meyve suyu maden suyu juice mineral water чай кофе сок شاي قهوة عصير",
                   "",
                 ][c.id - 21],
             ),
@@ -79,13 +81,25 @@ export default function Directory({
         : names.filter((n) => match(n + " " + (info[n].description || "")));
   const label =
     kind === "cats"
-      ? t("Kategori ara", "Search categories")
+      ? t(
+          "Kategori ara",
+          "Search categories",
+          "Поиск по категориям",
+          "البحث في الفئات",
+        )
       : kind === "all"
         ? t(
             "Ürün, marka, kategori veya barkod ara",
             "Search products, brands, categories or barcodes",
+            "Поиск по товарам, брендам, категориям или штрихкодам",
+            "البحث بالمنتج أو العلامة التجارية أو الفئة أو الباركود",
           )
-        : t("Marka ara", "Search brands");
+        : t(
+            "Marka ara",
+            "Search brands",
+            "Поиск бренда",
+            "البحث عن علامة تجارية",
+          );
   return (
     <div
       className={"directory " + kind}
@@ -131,14 +145,21 @@ export default function Directory({
         </label>
         {kind === "cats" && (
           <select
-            aria-label={t("Ürün grubu", "Product group")}
+            aria-label={t(
+              "Ürün grubu",
+              "Product group",
+              "Группа товаров",
+              "مجموعة المنتجات",
+            )}
             value={g}
             onChange={(e) => {
               filter(e.target.value);
               change("group", e.target.value);
             }}
           >
-            <option value="">{t("Tüm gruplar", "All groups")}</option>
+            <option value="">
+              {t("Tüm gruplar", "All groups", "Все группы", "جميع المجموعات")}
+            </option>
             {groups.map((a, i) => (
               <option value={i} key={i}>
                 {a[l]}
@@ -154,8 +175,21 @@ export default function Directory({
             href={locale(l).products + "?q=" + encodeURIComponent(q)}
           >
             {q
-              ? t("Ürünlerde ara", "Search products") + " “" + q + "”"
-              : t("Tüm ürünler", "All products")}{" "}
+              ? t(
+                  "Ürünlerde ara",
+                  "Search products",
+                  "Поиск товаров",
+                  "البحث عن منتجات",
+                ) +
+                " “" +
+                q +
+                "”"
+              : t(
+                  "Tüm ürünler",
+                  "All products",
+                  "Все товары",
+                  "جميع المنتجات",
+                )}{" "}
             <ArrowUpRight />
           </a>
         )}
@@ -201,9 +235,13 @@ export default function Directory({
                     {b}
                     <small>
                       {total
-                        ? total +
-                          t(" ürün", " product" + (total === 1 ? "" : "s"))
-                        : t("Teklif iste", "Request a quote")}
+                        ? productCount(total, l)
+                        : t(
+                            "Teklif iste",
+                            "Request a quote",
+                            "Запросить предложение",
+                            "طلب عرض سعر",
+                          )}
                     </small>
                   </span>
                   {kind === "brands" && description && (
@@ -219,6 +257,8 @@ export default function Directory({
             {t(
               "Eşleşme yok. Ürünü kendiniz yazabilirsiniz.",
               "No matches. Enter the item yourself.",
+              "Ничего не найдено. Укажите товар вручную.",
+              "لم نعثر على نتائج. يمكنك كتابة اسم المنتج.",
             )}{" "}
             <a className="link" href={url(13)}>
               {name(13)}

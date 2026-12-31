@@ -561,7 +561,7 @@ aside h2 {
     align-items: flex-start;
   }
   .cards span svg {
-    margin-left: auto;
+    margin-inline-start: auto;
   }
 }
 @media (max-width: 599px) {

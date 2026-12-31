@@ -119,9 +119,13 @@ async function run() {
           subject: "ERKA • " + job.ref,
           text:
             (customer
-              ? job.locale === "tr"
-                ? "Talebiniz kaydedildi. Referans numaranız"
-                : "Your enquiry was recorded. Reference"
+              ? ((
+                  {
+                    tr: "Talebiniz kaydedildi. Referans numaranız",
+                    ru: "Ваш запрос зарегистрирован. Номер обращения",
+                    ar: "تم تسجيل طلبك. الرقم المرجعي",
+                  } as Record<string, string>
+                )[job.locale] ?? "Your enquiry was recorded. Reference")
               : job.queue + " / " + job.event) +
             " " +
             job.ref,

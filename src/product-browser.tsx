@@ -11,7 +11,9 @@ import {
   Check,
   Link2,
 } from "lucide-react";
-import { fold, Lang, locale, productUrls } from "./model";
+import { codes, productCount } from "./languages";
+import LanguageMenu from "./language-menu";
+import { fold, Lang, locale } from "./model";
 import { types } from "./product-meta.json";
 import type { Product } from "./server/products";
 import { useCategories } from "./catalogue";
@@ -47,6 +49,7 @@ function matches(p: Product, q: string) {
       p.brand,
       p.name_tr,
       p.name_en,
+      ...(p.names ?? []),
       p.description_tr,
       p.description_en,
       p.sku,
@@ -143,7 +146,7 @@ export default function ProductBrowser({
       (!brand || brand === p.brand) &&
       (!pack || pack === String(p.units_per_case)),
   );
-  const lang = l ? "en" : "tr";
+  const lang = codes[l];
   const compare = (a: string, b: string) =>
     a.localeCompare(b, lang, { numeric: true });
   if (!sort)
@@ -173,17 +176,31 @@ export default function ProductBrowser({
       onClick={() => update({ list: "1", sku: "" }, !sku)}
     >
       <ClipboardList />
-      {t("Teklif listem", "Quote list")}{" "}
+      {t(
+        "Teklif listem",
+        "Quote list",
+        "Список для запроса",
+        "قائمة عرض السعر",
+      )}{" "}
       <b aria-live="polite">{list.lines.length}</b>
     </button>
   );
-  const count = (n: number) =>
-    n + t(" ürün", n === 1 ? " product" : " products");
+  const count = (n: number) => productCount(n, l);
   const packText = (p: Product) =>
     p.units_per_case
       ? caseSize(p.units_per_case, l)
-      : t("Koli bilgisi teyit edilir", "Case size on request");
-  const pending = t("Teklifte teyit edilir", "Confirmed on request");
+      : t(
+          "Koli bilgisi teyit edilir",
+          "Case size on request",
+          "Фасовка по запросу",
+          "عدد القطع في الكرتون عند الطلب",
+        );
+  const pending = t(
+    "Teklifte teyit edilir",
+    "Confirmed on request",
+    "Уточняется при запросе",
+    "يُؤكَّد عند الطلب",
+  );
   const validPallet =
     item?.cases_per_pallet &&
     item.units_per_case &&
@@ -207,7 +224,7 @@ export default function ProductBrowser({
       <div className="catalog-head">
         <div className="wrap">
           <div className="between">
-            <h1>{t("Ürünler", "Products")}</h1>
+            <h1>{t("Ürünler", "Products", "Товары", "المنتجات")}</h1>
             {listButton}
           </div>
           <div className="catalog-intro">
@@ -219,13 +236,25 @@ export default function ProductBrowser({
                 placeholder={t(
                   "Ürün, marka, SKU veya barkod ara",
                   "Search products, brands, SKU or barcode",
+                  "Товар, бренд, SKU, штрихкод",
+                  "المنتج، العلامة، الرمز أو الباركود",
                 )}
-                aria-label={t("Ürün ara", "Search products")}
+                aria-label={t(
+                  "Ürün ara",
+                  "Search products",
+                  "Поиск товаров",
+                  "البحث عن منتجات",
+                )}
                 onChange={(e) => update({ q: e.target.value })}
               />
             </label>
             <a className="link" href={url(13) + "#list"}>
-              {t("Kendi listeni yükle", "Upload a buying list")}
+              {t(
+                "Kendi listeni yükle",
+                "Upload a buying list",
+                "Загрузить список закупок",
+                "رفع قائمة المشتريات",
+              )}
               <ArrowRight />
             </a>
           </div>
@@ -238,19 +267,24 @@ export default function ProductBrowser({
           onClick={() => toggle(!expanded)}
         >
           <SlidersHorizontal />
-          {t("Filtreler", "Filters")} {filters || ""}
+          {t("Filtreler", "Filters", "Фильтры", "عوامل التصفية")}{" "}
+          {filters || ""}
         </button>
         <div className={"catalog-filters" + (expanded ? " expanded" : "")}>
           <div className="between">
-            <strong>{t("Filtreler", "Filters")}</strong>
+            <strong>
+              {t("Filtreler", "Filters", "Фильтры", "عوامل التصفية")}
+            </strong>
             {active && (
               <button className="link" onClick={clear}>
-                {t("Temizle", "Reset")}
+                {t("Temizle", "Reset", "Сбросить", "إعادة ضبط")}
               </button>
             )}
           </div>
           <details open>
-            <summary>{t("Kategoriler", "Categories")}</summary>
+            <summary>
+              {t("Kategoriler", "Categories", "Категории", "الفئات")}
+            </summary>
             <div className="facets">
               {allTypes.map((k) =>
                 facet(
@@ -268,11 +302,23 @@ export default function ProductBrowser({
             </div>
           </details>
           <details open>
-            <summary>{t("Markalar", "Brands")}</summary>
+            <summary>
+              {t("Markalar", "Brands", "Бренды", "العلامات التجارية")}
+            </summary>
             <input
               type="search"
-              placeholder={t("Marka ara", "Find a brand")}
-              aria-label={t("Marka ara", "Find a brand")}
+              placeholder={t(
+                "Marka ara",
+                "Find a brand",
+                "Поиск бренда",
+                "البحث عن علامة تجارية",
+              )}
+              aria-label={t(
+                "Marka ara",
+                "Find a brand",
+                "Поиск бренда",
+                "البحث عن علامة تجارية",
+              )}
               value={brandSearch}
               onChange={(e) => searchBrand(e.target.value)}
             />
@@ -295,12 +341,19 @@ export default function ProductBrowser({
             </div>
           </details>
           <label>
-            {t("Koli içi adet", "Units per case")}
+            {t(
+              "Koli içi adet",
+              "Units per case",
+              "Штук в коробке",
+              "عدد القطع في الكرتون",
+            )}
             <select
               value={pack}
               onChange={(e) => update({ pack: e.target.value })}
             >
-              <option value="">{t("Tümü", "All sizes")}</option>
+              <option value="">
+                {t("Tümü", "All sizes", "Любая фасовка", "جميع الأحجام")}
+              </option>
               {[
                 ...new Set(
                   products
@@ -315,22 +368,43 @@ export default function ProductBrowser({
             </select>
           </label>
           <button className="mobile-filters btn" onClick={() => toggle(false)}>
-            {t("Göster", "Show")} ({filtered.length})
+            {t("Göster", "Show", "Показать", "عرض")} ({filtered.length})
           </button>
         </div>
         <div>
           <div className="between result-bar">
             <strong role="status">{count(filtered.length)}</strong>
             <select
-              aria-label={t("Sıralama", "Sort by")}
+              aria-label={t("Sıralama", "Sort by", "Сортировка", "ترتيب حسب")}
               value={sort}
               onChange={(e) => update({ sort: e.target.value })}
             >
-              <option value="">{t("Öne çıkanlar", "Featured")}</option>
-              <option value="brand">{t("Marka A–Z", "Brand A–Z")}</option>
-              <option value="name">{t("Ürün A–Z", "Product A–Z")}</option>
+              <option value="">
+                {t(
+                  "Öne çıkanlar",
+                  "Featured",
+                  "Рекомендуемые",
+                  "المنتجات المميزة",
+                )}
+              </option>
+              <option value="brand">
+                {t(
+                  "Marka A–Z",
+                  "Brand A–Z",
+                  "По бренду",
+                  "اسم العلامة التجارية",
+                )}
+              </option>
+              <option value="name">
+                {t("Ürün A–Z", "Product A–Z", "По названию", "اسم المنتج")}
+              </option>
               <option value="pack">
-                {t("Koli içi adet", "Units per case")}
+                {t(
+                  "Koli içi adet",
+                  "Units per case",
+                  "Штук в коробке",
+                  "عدد القطع في الكرتون",
+                )}
               </option>
             </select>
           </div>
@@ -342,7 +416,15 @@ export default function ProductBrowser({
                   category,
                 type: typeNames[type]?.[l] || type,
                 brand,
-                pack: pack && pack + t(" adet/koli", " units/case"),
+                pack:
+                  pack &&
+                  pack +
+                    t(
+                      " adet/koli",
+                      " units/case",
+                      " шт./кор.",
+                      " قطعة في الكرتون",
+                    ),
                 q,
               }).map(
                 ([k, v]) =>
@@ -354,7 +436,7 @@ export default function ProductBrowser({
                   ),
               )}
               <button className="link" onClick={clear}>
-                {t("Tümünü temizle", "Clear all")}
+                {t("Tümünü temizle", "Clear all", "Сбросить всё", "مسح الكل")}
               </button>
             </div>
           )}
@@ -380,25 +462,40 @@ export default function ProductBrowser({
           </div>
           {filtered.length === 0 && (
             <div className="empty-products">
-              <h2>{t("Ürün bulunamadı", "No products found")}</h2>
+              <h2>
+                {t(
+                  "Ürün bulunamadı",
+                  "No products found",
+                  "Товар не найден",
+                  "لم نعثر على المنتج",
+                )}
+              </h2>
               <p>
                 {t(
                   "Filtreleri kaldırın veya aradığınız ürün için teklif isteyin.",
                   "Clear the filters or request a quote for the item you need.",
+                  "Сбросьте фильтры или отправьте запрос на нужный товар.",
+                  "امسح عوامل التصفية أو اطلب عرض سعر للمنتج المطلوب.",
                 )}
               </p>
               <a
                 className="btn"
                 href={url(13) + "?" + new URLSearchParams({ item: q, brand })}
               >
-                {t("Teklif iste", "Request a quote")} <ArrowRight />
+                {t(
+                  "Teklif iste",
+                  "Request a quote",
+                  "Запросить предложение",
+                  "طلب عرض سعر",
+                )}{" "}
+                <ArrowRight />
               </a>
             </div>
           )}
           {pages > 1 && (
             <div className="pagination">
               <button
-                aria-label={t("Önceki", "Previous")}
+                aria-label={t("Önceki", "Previous", "Назад", "السابق")}
                 disabled={page === 1}
                 onClick={() => pageTo(page - 1)}
               >
@@ -418,7 +515,7 @@ export default function ProductBrowser({
                   </button>
                 ))}
               <button
-                aria-label={t("Sonraki", "Next")}
+                aria-label={t("Sonraki", "Next", "Далее", "التالي")}
                 disabled={page === pages}
                 onClick={() => pageTo(page + 1)}
               >
@@ -433,6 +530,8 @@ export default function ProductBrowser({
           {t(
             "Kaydedilmiş listeyi kontrol edin. Bazı seçimler korunamadı.",
             "Check your saved list. Some selections could not be restored.",
+            "Проверьте сохранённый список. Часть позиций не удалось восстановить.",
+            "راجع قائمتك المحفوظة. تعذّرت استعادة بعض المنتجات.",
           )}
         </p>
       )}
@@ -451,34 +550,52 @@ export default function ProductBrowser({
         <div className="catalog-sheet">
           <button
             className="catalog-close"
-            aria-label={t("Kapat", "Close")}
+            aria-label={t("Kapat", "Close", "Закрыть", "إغلاق")}
             onClick={close}
           >
             <X />
           </button>
-          <a
-            className="catalog-switch link"
-            title={t("İngilizceye geç", "Switch to Turkish")}
-            href={productUrls[1 - l] + "?" + params.toString()}
-          >
-            {t("TR", "EN")}
-          </a>
+          <LanguageMenu l={l} id={-1} compact />
           {basket ? (
             <>
-              <h2 id="catalog-title">{t("Teklif listem", "Quote list")}</h2>
+              <h2 id="catalog-title">
+                {t(
+                  "Teklif listem",
+                  "Quote list",
+                  "Список для запроса",
+                  "قائمة عرض السعر",
+                )}
+              </h2>
               {list.lines.length ? (
                 <>
                   <QuoteRows l={l} list={list} products={products} />
                   <a className="btn" href={url(13) + "?list=1"}>
-                    {t("Teklif formuna geç", "Continue to quote")}
+                    {t(
+                      "Teklif formuna geç",
+                      "Continue to quote",
+                      "Перейти к запросу",
+                      "الانتقال إلى طلب عرض السعر",
+                    )}
                     <ArrowRight />
                   </a>
                 </>
               ) : (
-                <p>{t("Listeniz boş.", "Your list is empty.")}</p>
+                <p>
+                  {t(
+                    "Listeniz boş.",
+                    "Your list is empty.",
+                    "Ваш список пуст.",
+                    "قائمتك فارغة.",
+                  )}
+                </p>
               )}
               <button className="link" onClick={close}>
-                {t("Ürünlere dön", "Back to products")}
+                {t(
+                  "Ürünlere dön",
+                  "Back to products",
+                  "Вернуться к товарам",
+                  "العودة إلى المنتجات",
+                )}
               </button>
             </>
           ) : item ? (
@@ -513,24 +630,47 @@ export default function ProductBrowser({
                   <dl>
                     {[
                       ["SKU", item.sku],
-                      [t("Barkod", "Barcode"), item.barcode],
                       [
-                        t("Koli içi adet", "Units per case"),
+                        t("Barkod", "Barcode", "Штрихкод", "الباركود"),
+                        item.barcode,
+                      ],
+                      [
+                        t(
+                          "Koli içi adet",
+                          "Units per case",
+                          "Штук в коробке",
+                          "عدد القطع في الكرتون",
+                        ),
                         item.units_per_case,
                       ],
                       [
-                        t("Koli ağırlığı", "Case weight"),
+                        t(
+                          "Koli ağırlığı",
+                          "Case weight",
+                          "Вес коробки",
+                          "وزن الكرتون",
+                        ),
                         item.case_grams
                           ? (item.case_grams / 1000).toLocaleString(lang) +
-                            " kg"
+                            t(" kg", " kg", " кг", " كغ")
                           : null,
                       ],
                       [
-                        t("Paletteki koli", "Cases per pallet"),
+                        t(
+                          "Paletteki koli",
+                          "Cases per pallet",
+                          "Коробок на палете",
+                          "عدد الكراتين في المنصة",
+                        ),
                         validPallet ? item.cases_per_pallet : null,
                       ],
                       [
-                        t("Paletteki adet", "Units per pallet"),
+                        t(
+                          "Paletteki adet",
+                          "Units per pallet",
+                          "Штук на палете",
+                          "عدد القطع في المنصة",
+                        ),
                         validPallet ? item.units_per_pallet : null,
                       ],
                     ].map(([label, value]) => (
@@ -555,7 +695,12 @@ export default function ProductBrowser({
                           copy(true);
                         } catch {
                           window.prompt(
-                            t("Ürün bağlantısı", "Product link"),
+                            t(
+                              "Ürün bağlantısı",
+                              "Product link",
+                              "Ссылка на товар",
+                              "رابط المنتج",
+                            ),
                             location.href,
                           );
                         }
@@ -563,14 +708,25 @@ export default function ProductBrowser({
                     >
                       <Link2 />
                       {copied
-                        ? t("Kopyalandı", "Copied")
-                        : t("Bağlantıyı kopyala", "Copy link")}
+                        ? t("Kopyalandı", "Copied", "Скопировано", "تم النسخ")
+                        : t(
+                            "Bağlantıyı kopyala",
+                            "Copy link",
+                            "Копировать ссылку",
+                            "نسخ الرابط",
+                          )}
                     </button>
                     <button
                       className="link"
                       onClick={() => update({ list: "1", sku: "" })}
                     >
-                      {t("Teklif listem", "Quote list")} ({list.lines.length})
+                      {t(
+                        "Teklif listem",
+                        "Quote list",
+                        "Список для запроса",
+                        "قائمة عرض السعر",
+                      )}{" "}
+                      ({list.lines.length})
                     </button>
                   </div>
                 </div>
@@ -578,7 +734,12 @@ export default function ProductBrowser({
             </>
           ) : (
             <h2 id="catalog-title">
-              {t("Ürün bulunamadı", "Product not found")}
+              {t(
+                "Ürün bulunamadı",
+                "Product not found",
+                "Товар не найден",
+                "لم نعثر على المنتج",
+              )}
             </h2>
           )}
         </div>

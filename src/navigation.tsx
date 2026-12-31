@@ -1,8 +1,9 @@
 "use client";
 import { useCategories } from "./catalogue";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Menu, Search, X, Globe2, ChevronDown } from "lucide-react";
-import { groups, links, locale, Lang, productUrls } from "./model";
+import { ArrowRight, Menu, Search, X, ChevronDown } from "lucide-react";
+import { groups, locale, Lang, productUrls } from "./model";
+import LanguageMenu from "./language-menu";
 import Directory from "./directory";
 export function Navigation({
   l,
@@ -17,16 +18,24 @@ export function Navigation({
   const { t, url, name } = locale(l);
   const dialog = useRef<HTMLDialogElement>(null);
   const [mode, set] = useState("");
-  const search = t("Ara", "Search"),
-    menu = t("Menü", "Menu");
+  const search = t("Ara", "Search", "Поиск", "بحث"),
+    menu = t("Menü", "Menu", "Меню", "القائمة");
   const sections: { title: string; page: number; children?: number[] }[] = [
-    { title: t("Anasayfa", "Home"), page: 0 },
-    { title: t("Hakkımızda", "About us"), page: 1 },
-    { title: t("Ürünler", "Products"), page: -1 },
+    { title: t("Anasayfa", "Home", "Главная", "الرئيسية"), page: 0 },
+    { title: t("Hakkımızda", "About us", "О нас", "من نحن"), page: 1 },
+    { title: t("Ürünler", "Products", "Товары", "المنتجات"), page: -1 },
     { title: name(6), page: 6 },
     { title: name(5), page: 5, children: [5] },
-    { title: t("Ticaret", "Trade"), page: 7, children: [7, 8, 9, 10] },
-    { title: t("Kurumsal", "Company"), page: 2, children: [2, 3, 4, 11] },
+    {
+      title: t("Ticaret", "Trade", "Торговля", "التجارة"),
+      page: 7,
+      children: [7, 8, 9, 10],
+    },
+    {
+      title: t("Kurumsal", "Company", "Компания", "الشركة"),
+      page: 2,
+      children: [2, 3, 4, 11],
+    },
     { title: name(12), page: 12 },
   ];
   const direct = (page: number, title: string) => (
@@ -89,22 +98,7 @@ export function Navigation({
           >
             <Search />
           </button>
-          <a
-            className="language"
-            title={t("İngilizceye geç", "Switch to Turkish")}
-            href={id === -1 ? productUrls[1 - l] : links[id].url[1 - l]}
-            onClick={(e) => {
-              document.cookie =
-                "language=" +
-                t("en", "tr") +
-                "; Path=/; SameSite=Lax; Max-Age=31536000";
-              e.currentTarget.search = location.search;
-              e.currentTarget.hash = location.hash;
-            }}
-          >
-            <Globe2 size={18} />
-            {t("TR", "EN")}
-          </a>
+          <LanguageMenu l={l} id={id} />
           <div className="wide">{quote}</div>
           <button className="hamb" aria-label={menu} onClick={() => show(menu)}>
             <Menu />
@@ -123,7 +117,7 @@ export function Navigation({
           <div className="between">
             <h2>{mode}</h2>
             <button
-              aria-label={t("Kapat", "Close")}
+              aria-label={t("Kapat", "Close", "Закрыть", "إغلاق")}
               onClick={() => dialog.current?.close()}
             >
               <X />
@@ -137,9 +131,9 @@ export function Navigation({
                     <summary>{title}</summary>
                     {list(children)}
                     {page === 5 &&
-                      groups.map(([tr, en], j) => (
-                        <a href={url(5) + "?group=" + j} key={tr}>
-                          {t(tr, en)}
+                      groups.map((labels, j) => (
+                        <a href={url(5) + "?group=" + j} key={labels[0]}>
+                          {labels[l]}
                         </a>
                       ))}
                   </details>

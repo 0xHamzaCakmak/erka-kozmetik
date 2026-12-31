@@ -1,15 +1,20 @@
 "use client";
 import { useLocale } from "next-intl";
+import { languageIndex } from "../../languages";
+import { locale } from "../../model";
+import LanguageMenu from "../../language-menu";
 export default function Missing() {
-  const tr = useLocale() === "tr";
+  const l = languageIndex(useLocale()) ?? 1;
+  const { name, url } = locale(l);
   return (
     <main className="wrap section">
-      <strong>ERKA / 404</strong>
-      <h1>
-        {tr ? "Aradığınız sayfayı bulamadık" : "We couldn’t find that page"}
-      </h1>
-      <a className="btn" href={tr ? "/tr/" : "/en/"}>
-        {tr ? "Ana sayfa" : "Home"}
+      <div className="between">
+        <strong>ERKA / 404</strong>
+        <LanguageMenu l={l} id={20} />
+      </div>
+      <h1>{name(20)}</h1>
+      <a className="btn" href={url(0)}>
+        {name(0)}
       </a>
     </main>
   );

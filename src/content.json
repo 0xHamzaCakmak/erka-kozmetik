@@ -2,8 +2,8 @@
   "pages": [
     {
       "id": "P01",
-      "url": ["/tr/", "/en/"],
-      "name": ["Ana sayfa", "Home"],
+      "url": ["/tr/", "/en/", "/ru/", "/ar/"],
+      "name": ["Ana sayfa", "Home", "Главная", "الرئيسية"],
       "rows": [
         [
           "H1",
@@ -24,8 +24,8 @@
     },
     {
       "id": "P02",
-      "url": ["/tr/kurumsal/", "/en/about/"],
-      "name": ["Hakkımızda", "About ERKA"],
+      "url": ["/tr/kurumsal/", "/en/about/", "/ru/about/", "/ar/about/"],
+      "name": ["Hakkımızda", "About ERKA", "О нас", "من نحن"],
       "rows": [
         [
           "H1",
@@ -52,71 +52,43 @@
           "Bir şampuan siparişinde şişe hacmini ve etiket dilini, bakliyat siparişinde paket ağırlığını ve teslimde kalan raf ömrünü kontrol ediyoruz. Bu ayrıntıları sipariş öncesinde netleştiriyor, her ürünün fiyatını ve teslim koşullarını teklifimizde ayrı ayrı gösteriyoruz.",
           "For shampoo, we check the bottle size and label language. For dried pulses, we check the pack weight and remaining shelf life on delivery. We confirm these details before you order and itemise prices and delivery terms in your quote."
         ],
-        [
-          "Hizmet 1",
-          "Kara ve deniz yolu",
-          "Road and sea freight"
-        ],
+        ["Hizmet 1", "Kara ve deniz yolu", "Road and sea freight"],
         [
           "Hizmet 1 açıklama",
           "Yükünüze ve rotanıza göre tır ve konteyner seçeneklerini karşılaştırıyoruz.",
           "We compare truck and container options for your cargo and destination."
         ],
-        [
-          "Hizmet 2",
-          "Karma yükleme",
-          "Mixed loads"
-        ],
+        ["Hizmet 2", "Karma yükleme", "Mixed loads"],
         [
           "Hizmet 2 açıklama",
           "Taşıma koşulları uyumlu ürünleri aynı sevkiyatta birleştiriyoruz.",
           "We combine products with compatible transport requirements in one shipment."
         ],
-        [
-          "Hizmet 3",
-          "Ürün tedariki",
-          "Product sourcing"
-        ],
+        ["Hizmet 3", "Ürün tedariki", "Product sourcing"],
         [
           "Hizmet 3 açıklama",
           "Marka, barkod ve ambalaj bilgilerini tedarikçilerimizle teyit ediyoruz.",
           "We confirm brands, barcodes and pack sizes with our suppliers."
         ],
-        [
-          "Hizmet 4",
-          "İhracat belgeleri",
-          "Export documentation"
-        ],
+        ["Hizmet 4", "İhracat belgeleri", "Export documentation"],
         [
           "Hizmet 4 açıklama",
           "Ürün ve varış ülkesine göre gerekli belgeleri sipariş öncesinde belirliyoruz.",
           "We identify the documents needed for your products and destination before you order."
         ],
-        [
-          "Misyon başlığı",
-          "Misyonumuz",
-          "Our mission"
-        ],
+        ["Misyon başlığı", "Misyonumuz", "Our mission"],
         [
           "Misyon",
           "Alıcıların doğru ürünü seçebilmesi için ürün özelliklerini, maliyetleri ve teslim koşullarını ilk tekliften itibaren açıkça paylaşmak.",
           "To give buyers the product details, costs and delivery terms they need to make an informed choice from the first quote."
         ],
-        [
-          "Vizyon başlığı",
-          "Vizyonumuz",
-          "Our vision"
-        ],
+        ["Vizyon başlığı", "Vizyonumuz", "Our vision"],
         [
           "Vizyon",
           "Türkiye’deki üreticilerle farklı ülkelerdeki alıcılar arasında kalıcı ticaret ilişkileri kurmak ve düzenli siparişlerde tercih edilen tedarik ortağı olmak.",
           "To build lasting relationships between producers in Türkiye and buyers abroad, becoming their preferred partner for repeat orders."
         ],
-        [
-          "Markalar başlığı",
-          "Marka ve ürün seçimi",
-          "Brands and products"
-        ],
+        ["Markalar başlığı", "Marka ve ürün seçimi", "Brands and products"],
         [
           "Markalar metni",
           "Kozmetik ve hijyen ürünlerinden un, şeker, bakliyat ve içeceklere kadar farklı kategorilerdeki markaları kataloğumuzda inceleyebilirsiniz.",
@@ -127,41 +99,25 @@
           "Talebinizden teslimata dört adım",
           "From enquiry to delivery in four steps"
         ],
-        [
-          "Adım 1",
-          "Ürün listesi",
-          "Product list"
-        ],
+        ["Adım 1", "Ürün listesi", "Product list"],
         [
           "Adım 1 açıklama",
           "Ürünleri, miktarları ve teslimat noktasını bize iletin.",
           "Send us your product list, quantities and delivery destination."
         ],
-        [
-          "Adım 2",
-          "Fiyat teklifi",
-          "Quotation"
-        ],
+        ["Adım 2", "Fiyat teklifi", "Quotation"],
         [
           "Adım 2 açıklama",
           "Ürün fiyatlarını, teslim şeklini ve navluna dahil kalemleri paylaşalım.",
           "We set out prices, delivery terms and what the freight charge covers."
         ],
-        [
-          "Adım 3",
-          "Sipariş hazırlığı",
-          "Order preparation"
-        ],
+        ["Adım 3", "Sipariş hazırlığı", "Order preparation"],
         [
           "Adım 3 açıklama",
           "Onayınızın ardından ambalaj ve etiket bilgilerini kontrol edip yüklemeyi planlayalım.",
           "After approval, we check packaging and labels and plan the load."
         ],
-        [
-          "Adım 4",
-          "Sevkiyat",
-          "Shipment"
-        ],
+        ["Adım 4", "Sevkiyat", "Shipment"],
         [
           "Adım 4 açıklama",
           "Gerekli belgeleri hazırlayıp gümrük ve nakliye süreçlerini koordine edelim.",
@@ -181,8 +137,18 @@
     },
     {
       "id": "P03",
-      "url": ["/tr/kurumsal/misyon-vizyon/", "/en/about/mission-vision/"],
-      "name": ["Misyon ve vizyon", "Mission and vision"],
+      "url": [
+        "/tr/kurumsal/misyon-vizyon/",
+        "/en/about/mission-vision/",
+        "/ru/about/mission-vision/",
+        "/ar/about/mission-vision/"
+      ],
+      "name": [
+        "Misyon ve vizyon",
+        "Mission and vision",
+        "Миссия и видение",
+        "الرسالة والرؤية"
+      ],
       "rows": [
         ["H1", "Misyonumuz ve vizyonumuz", "Our mission and vision"],
         [
@@ -212,8 +178,13 @@
     },
     {
       "id": "P04",
-      "url": ["/tr/kurumsal/degerler/", "/en/about/values/"],
-      "name": ["Değerlerimiz", "Our values"],
+      "url": [
+        "/tr/kurumsal/degerler/",
+        "/en/about/values/",
+        "/ru/about/values/",
+        "/ar/about/values/"
+      ],
+      "name": ["Değerlerimiz", "Our values", "Наши ценности", "قيمنا"],
       "rows": [
         [
           "H1",
@@ -253,8 +224,18 @@
     },
     {
       "id": "P05",
-      "url": ["/tr/kurumsal/kalite/", "/en/about/quality/"],
-      "name": ["Kalite ve belgeler", "Quality and documents"],
+      "url": [
+        "/tr/kurumsal/kalite/",
+        "/en/about/quality/",
+        "/ru/about/quality/",
+        "/ar/about/quality/"
+      ],
+      "name": [
+        "Kalite ve belgeler",
+        "Quality and documents",
+        "Качество и документы",
+        "الجودة والمستندات"
+      ],
       "rows": [
         [
           "H1",
@@ -292,8 +273,13 @@
     },
     {
       "id": "P06",
-      "url": ["/tr/kategoriler/", "/en/categories/"],
-      "name": ["Kategoriler", "Categories"],
+      "url": [
+        "/tr/kategoriler/",
+        "/en/categories/",
+        "/ru/categories/",
+        "/ar/categories/"
+      ],
+      "name": ["Kategoriler", "Categories", "Категории", "الفئات"],
       "rows": [
         ["H1", "Ürün kategorileri", "Product categories"],
         [
@@ -339,8 +325,8 @@
     },
     {
       "id": "P07",
-      "url": ["/tr/markalar/", "/en/brands/"],
-      "name": ["Markalar", "Brands"],
+      "url": ["/tr/markalar/", "/en/brands/", "/ru/brands/", "/ar/brands/"],
+      "name": ["Markalar", "Brands", "Бренды", "العلامات التجارية"],
       "rows": [
         ["H1", "Tedarik için marka seçin", "Find a brand to source"],
         [
@@ -369,8 +355,18 @@
     },
     {
       "id": "P08",
-      "url": ["/tr/ic-ticaret/", "/en/wholesale-turkiye/"],
-      "name": ["İç ticaret", "Wholesale in Türkiye"],
+      "url": [
+        "/tr/ic-ticaret/",
+        "/en/wholesale-turkiye/",
+        "/ru/wholesale-turkiye/",
+        "/ar/wholesale-turkiye/"
+      ],
+      "name": [
+        "İç ticaret",
+        "Wholesale in Türkiye",
+        "Оптовые продажи в Турции",
+        "البيع بالجملة في تركيا"
+      ],
       "rows": [
         [
           "H1",
@@ -408,8 +404,8 @@
     },
     {
       "id": "P09",
-      "url": ["/tr/ihracat/", "/en/exports/"],
-      "name": ["İhracat", "Export services"],
+      "url": ["/tr/ihracat/", "/en/exports/", "/ru/exports/", "/ar/exports/"],
+      "name": ["İhracat", "Export services", "Экспорт", "التصدير"],
       "rows": [
         ["H1", "Türkiye’den FMCG ihracatı", "FMCG exports from Türkiye"],
         [
@@ -447,8 +443,18 @@
     },
     {
       "id": "P10",
-      "url": ["/tr/tedarik-lojistik/", "/en/sourcing-logistics/"],
-      "name": ["Tedarik ve lojistik", "Sourcing and logistics"],
+      "url": [
+        "/tr/tedarik-lojistik/",
+        "/en/sourcing-logistics/",
+        "/ru/sourcing-logistics/",
+        "/ar/sourcing-logistics/"
+      ],
+      "name": [
+        "Tedarik ve lojistik",
+        "Sourcing and logistics",
+        "Закупки и логистика",
+        "التوريد والخدمات اللوجستية"
+      ],
       "rows": [
         [
           "H1",
@@ -488,8 +494,8 @@
     },
     {
       "id": "P11",
-      "url": ["/tr/pazarlar/", "/en/markets/"],
-      "name": ["Pazarlar", "Markets served"],
+      "url": ["/tr/pazarlar/", "/en/markets/", "/ru/markets/", "/ar/markets/"],
+      "name": ["Pazarlar", "Markets served", "Рынки сбыта", "أسواقنا"],
       "rows": [
         ["H1", "İhracat pazarlarımız", "Our export markets"],
         [
@@ -522,8 +528,13 @@
     },
     {
       "id": "P12",
-      "url": ["/tr/sss/", "/en/faq/"],
-      "name": ["Sık sorulan sorular", "FAQ"],
+      "url": ["/tr/sss/", "/en/faq/", "/ru/faq/", "/ar/faq/"],
+      "name": [
+        "Sık sorulan sorular",
+        "FAQ",
+        "Частые вопросы",
+        "الأسئلة الشائعة"
+      ],
       "rows": [
         [
           "H1",
@@ -579,8 +590,8 @@
     },
     {
       "id": "P13",
-      "url": ["/tr/iletisim/", "/en/contact/"],
-      "name": ["İletişim", "Contact"],
+      "url": ["/tr/iletisim/", "/en/contact/", "/ru/contact/", "/ar/contact/"],
+      "name": ["İletişim", "Contact", "Контакты", "تواصل معنا"],
       "rows": [
         ["H1", "ERKA ile iletişime geçin", "Contact ERKA"],
         [
@@ -604,8 +615,8 @@
     },
     {
       "id": "P14",
-      "url": ["/tr/teklif/", "/en/quote/"],
-      "name": ["Teklif al", "Request a quote"],
+      "url": ["/tr/teklif/", "/en/quote/", "/ru/quote/", "/ar/quote/"],
+      "name": ["Teklif al", "Request a quote", "Запросить цены", "طلب عرض سعر"],
       "rows": [
         ["H1", "Ürün bazında teklif alın", "Request a product quote"],
         [
@@ -635,8 +646,18 @@
     },
     {
       "id": "P15",
-      "url": ["/tr/toptan-basvuru/", "/en/wholesale-enquiry/"],
-      "name": ["Toptan satış başvurusu", "Wholesale enquiry"],
+      "url": [
+        "/tr/toptan-basvuru/",
+        "/en/wholesale-enquiry/",
+        "/ru/wholesale-enquiry/",
+        "/ar/wholesale-enquiry/"
+      ],
+      "name": [
+        "Toptan satış başvurusu",
+        "Wholesale enquiry",
+        "Оптовая заявка",
+        "طلب شراء بالجملة"
+      ],
       "rows": [
         ["H1", "Toptan satış başvurusu", "Wholesale enquiry for Türkiye"],
         [
@@ -665,8 +686,18 @@
     },
     {
       "id": "P16",
-      "url": ["/tr/katalog/", "/en/catalogue/"],
-      "name": ["Katalog talebi", "Request a catalogue"],
+      "url": [
+        "/tr/katalog/",
+        "/en/catalogue/",
+        "/ru/catalogue/",
+        "/ar/catalogue/"
+      ],
+      "name": [
+        "Katalog talebi",
+        "Request a catalogue",
+        "Запросить каталог",
+        "طلب الكتالوج"
+      ],
       "rows": [
         ["H1", "Kategori kataloğu isteyin", "Request a category catalogue"],
         [
@@ -694,8 +725,18 @@
     },
     {
       "id": "P17",
-      "url": ["/tr/aydinlatma/", "/en/data-notice/"],
-      "name": ["KVKK aydınlatması", "Data protection notice"],
+      "url": [
+        "/tr/aydinlatma/",
+        "/en/data-notice/",
+        "/ru/data-notice/",
+        "/ar/data-notice/"
+      ],
+      "name": [
+        "KVKK aydınlatması",
+        "Data protection notice",
+        "Защита данных",
+        "حماية البيانات"
+      ],
       "rows": [
         [
           "H1",
@@ -737,8 +778,8 @@
     },
     {
       "id": "P18",
-      "url": ["/tr/gizlilik/", "/en/privacy/"],
-      "name": ["Gizlilik", "Privacy"],
+      "url": ["/tr/gizlilik/", "/en/privacy/", "/ru/privacy/", "/ar/privacy/"],
+      "name": ["Gizlilik", "Privacy", "Конфиденциальность", "الخصوصية"],
       "rows": [
         ["H1", "Gizlilik politikası", "Privacy policy"],
         [
@@ -768,8 +809,8 @@
     },
     {
       "id": "P19",
-      "url": ["/tr/cerezler/", "/en/cookies/"],
-      "name": ["Çerezler", "Cookies"],
+      "url": ["/tr/cerezler/", "/en/cookies/", "/ru/cookies/", "/ar/cookies/"],
+      "name": ["Çerezler", "Cookies", "Файлы cookie", "ملفات تعريف الارتباط"],
       "rows": [
         [
           "H1",
@@ -797,8 +838,13 @@
     },
     {
       "id": "P20",
-      "url": ["/tr/kullanim/", "/en/terms/"],
-      "name": ["Kullanım koşulları", "Terms of use"],
+      "url": ["/tr/kullanim/", "/en/terms/", "/ru/terms/", "/ar/terms/"],
+      "name": [
+        "Kullanım koşulları",
+        "Terms of use",
+        "Условия использования",
+        "شروط الاستخدام"
+      ],
       "rows": [
         ["H1", "Web sitesi kullanım koşulları", "Website terms of use"],
         [
@@ -828,8 +874,13 @@
     },
     {
       "id": "P21",
-      "url": ["/tr/404/", "/en/404/"],
-      "name": ["Sayfa bulunamadı", "Page not found"],
+      "url": ["/tr/404/", "/en/404/", "/ru/404/", "/ar/404/"],
+      "name": [
+        "Sayfa bulunamadı",
+        "Page not found",
+        "Страница не найдена",
+        "الصفحة غير موجودة"
+      ],
       "rows": [
         ["H1", "Aradığınız sayfayı bulamadık", "We couldn’t find that page"],
         [
@@ -853,10 +904,17 @@
     },
     {
       "id": "K01",
-      "name": ["Kozmetik ve güzellik", "Cosmetics & Beauty"],
+      "name": [
+        "Kozmetik ve güzellik",
+        "Cosmetics & Beauty",
+        "Косметика и макияж",
+        "مستحضرات التجميل"
+      ],
       "url": [
         "/tr/kategoriler/kozmetik-guzellik/",
-        "/en/categories/cosmetics-beauty/"
+        "/en/categories/cosmetics-beauty/",
+        "/ru/categories/cosmetics-beauty/",
+        "/ar/categories/cosmetics-beauty/"
       ],
       "rows": [
         ["H1", "Kozmetik ve güzellik", "Cosmetics & Beauty"],
@@ -886,10 +944,17 @@
     },
     {
       "id": "K02",
-      "name": ["Kişisel bakım", "Personal Care"],
+      "name": [
+        "Kişisel bakım",
+        "Personal Care",
+        "Личная гигиена",
+        "العناية الشخصية"
+      ],
       "url": [
         "/tr/kategoriler/kisisel-bakim/",
-        "/en/categories/personal-care/"
+        "/en/categories/personal-care/",
+        "/ru/categories/personal-care/",
+        "/ar/categories/personal-care/"
       ],
       "rows": [
         ["H1", "Kişisel bakım", "Personal Care"],
@@ -919,8 +984,13 @@
     },
     {
       "id": "K03",
-      "name": ["Saç bakımı", "Hair Care"],
-      "url": ["/tr/kategoriler/sac-bakimi/", "/en/categories/hair-care/"],
+      "name": ["Saç bakımı", "Hair Care", "Уход за волосами", "العناية بالشعر"],
+      "url": [
+        "/tr/kategoriler/sac-bakimi/",
+        "/en/categories/hair-care/",
+        "/ru/categories/hair-care/",
+        "/ar/categories/hair-care/"
+      ],
       "rows": [
         ["H1", "Saç bakımı", "Hair Care"],
         [
@@ -945,8 +1015,13 @@
     },
     {
       "id": "K04",
-      "name": ["Cilt bakımı", "Skin Care"],
-      "url": ["/tr/kategoriler/cilt-bakimi/", "/en/categories/skin-care/"],
+      "name": ["Cilt bakımı", "Skin Care", "Уход за кожей", "العناية بالبشرة"],
+      "url": [
+        "/tr/kategoriler/cilt-bakimi/",
+        "/en/categories/skin-care/",
+        "/ru/categories/skin-care/",
+        "/ar/categories/skin-care/"
+      ],
       "rows": [
         ["H1", "Cilt bakımı", "Skin Care"],
         [
@@ -975,8 +1050,18 @@
     },
     {
       "id": "K05",
-      "name": ["Ağız bakımı", "Oral Care"],
-      "url": ["/tr/kategoriler/agiz-bakimi/", "/en/categories/oral-care/"],
+      "name": [
+        "Ağız bakımı",
+        "Oral Care",
+        "Гигиена полости рта",
+        "العناية بالفم والأسنان"
+      ],
+      "url": [
+        "/tr/kategoriler/agiz-bakimi/",
+        "/en/categories/oral-care/",
+        "/ru/categories/oral-care/",
+        "/ar/categories/oral-care/"
+      ],
       "rows": [
         ["H1", "Ağız bakımı", "Oral Care"],
         [
@@ -1001,8 +1086,18 @@
     },
     {
       "id": "K06",
-      "name": ["Erkek bakımı", "Men’s Grooming"],
-      "url": ["/tr/kategoriler/erkek-bakimi/", "/en/categories/mens-grooming/"],
+      "name": [
+        "Erkek bakımı",
+        "Men’s Grooming",
+        "Мужской уход",
+        "العناية بالرجال"
+      ],
+      "url": [
+        "/tr/kategoriler/erkek-bakimi/",
+        "/en/categories/mens-grooming/",
+        "/ru/categories/mens-grooming/",
+        "/ar/categories/mens-grooming/"
+      ],
       "rows": [
         ["H1", "Erkek bakımı", "Men’s Grooming"],
         [
@@ -1031,10 +1126,17 @@
     },
     {
       "id": "K07",
-      "name": ["Deodorant ve parfüm", "Deodorants & Fragrances"],
+      "name": [
+        "Deodorant ve parfüm",
+        "Deodorants & Fragrances",
+        "Дезодоранты и парфюмерия",
+        "مزيلات العرق والعطور"
+      ],
       "url": [
         "/tr/kategoriler/deodorant-parfum/",
-        "/en/categories/deodorants-fragrances/"
+        "/en/categories/deodorants-fragrances/",
+        "/ru/categories/deodorants-fragrances/",
+        "/ar/categories/deodorants-fragrances/"
       ],
       "rows": [
         ["H1", "Deodorant ve parfüm", "Deodorants & Fragrances"],
@@ -1060,8 +1162,18 @@
     },
     {
       "id": "K08",
-      "name": ["Bebek bakımı", "Baby Care"],
-      "url": ["/tr/kategoriler/bebek-bakimi/", "/en/categories/baby-care/"],
+      "name": [
+        "Bebek bakımı",
+        "Baby Care",
+        "Уход за ребёнком",
+        "العناية بالطفل"
+      ],
+      "url": [
+        "/tr/kategoriler/bebek-bakimi/",
+        "/en/categories/baby-care/",
+        "/ru/categories/baby-care/",
+        "/ar/categories/baby-care/"
+      ],
       "rows": [
         ["H1", "Bebek bakımı", "Baby Care"],
         [
@@ -1090,10 +1202,17 @@
     },
     {
       "id": "K09",
-      "name": ["Kadın hijyeni", "Feminine Hygiene"],
+      "name": [
+        "Kadın hijyeni",
+        "Feminine Hygiene",
+        "Женская гигиена",
+        "العناية النسائية"
+      ],
       "url": [
         "/tr/kategoriler/kadin-hijyeni/",
-        "/en/categories/feminine-hygiene/"
+        "/en/categories/feminine-hygiene/",
+        "/ru/categories/feminine-hygiene/",
+        "/ar/categories/feminine-hygiene/"
       ],
       "rows": [
         ["H1", "Kadın hijyeni", "Feminine Hygiene"],
@@ -1119,10 +1238,17 @@
     },
     {
       "id": "K10",
-      "name": ["Ev temizliği", "Household Cleaning"],
+      "name": [
+        "Ev temizliği",
+        "Household Cleaning",
+        "Уборка дома",
+        "التنظيف المنزلي"
+      ],
       "url": [
         "/tr/kategoriler/ev-temizligi/",
-        "/en/categories/household-cleaning/"
+        "/en/categories/household-cleaning/",
+        "/ru/categories/household-cleaning/",
+        "/ar/categories/household-cleaning/"
       ],
       "rows": [
         ["H1", "Ev temizliği", "Household Cleaning"],
@@ -1148,10 +1274,17 @@
     },
     {
       "id": "K11",
-      "name": ["Çamaşır bakımı", "Laundry Care"],
+      "name": [
+        "Çamaşır bakımı",
+        "Laundry Care",
+        "Стирка и уход за бельём",
+        "غسيل الملابس والعناية بها"
+      ],
       "url": [
         "/tr/kategoriler/camasir-bakimi/",
-        "/en/categories/laundry-care/"
+        "/en/categories/laundry-care/",
+        "/ru/categories/laundry-care/",
+        "/ar/categories/laundry-care/"
       ],
       "rows": [
         ["H1", "Çamaşır bakımı", "Laundry Care"],
@@ -1181,10 +1314,17 @@
     },
     {
       "id": "K12",
-      "name": ["Bulaşık ürünleri", "Dishwashing"],
+      "name": [
+        "Bulaşık ürünleri",
+        "Dishwashing",
+        "Мытьё посуды",
+        "غسل الأطباق"
+      ],
       "url": [
         "/tr/kategoriler/bulasik-urunleri/",
-        "/en/categories/dishwashing/"
+        "/en/categories/dishwashing/",
+        "/ru/categories/dishwashing/",
+        "/ar/categories/dishwashing/"
       ],
       "rows": [
         ["H1", "Bulaşık ürünleri", "Dishwashing"],
@@ -1210,8 +1350,13 @@
     },
     {
       "id": "K13",
-      "name": ["Ortam kokuları", "Air Care"],
-      "url": ["/tr/kategoriler/ortam-kokulari/", "/en/categories/air-care/"],
+      "name": ["Ortam kokuları", "Air Care", "Ароматы для дома", "معطرات الجو"],
+      "url": [
+        "/tr/kategoriler/ortam-kokulari/",
+        "/en/categories/air-care/",
+        "/ru/categories/air-care/",
+        "/ar/categories/air-care/"
+      ],
       "rows": [
         ["H1", "Ortam kokuları", "Air Care"],
         [
@@ -1236,10 +1381,17 @@
     },
     {
       "id": "K14",
-      "name": ["Gıda ve temel tüketim", "Food & Grocery"],
+      "name": [
+        "Gıda ve temel tüketim",
+        "Food & Grocery",
+        "Продукты питания и бакалея",
+        "المواد الغذائية والتموينية"
+      ],
       "url": [
         "/tr/kategoriler/gida-temel-tuketim/",
-        "/en/categories/food-grocery/"
+        "/en/categories/food-grocery/",
+        "/ru/categories/food-grocery/",
+        "/ar/categories/food-grocery/"
       ],
       "rows": [
         ["H1", "Gıda ve temel tüketim", "Food & Grocery"],
@@ -1269,10 +1421,17 @@
     },
     {
       "id": "K15",
-      "name": ["Çikolata ve şekerleme", "Chocolate & Confectionery"],
+      "name": [
+        "Çikolata ve şekerleme",
+        "Chocolate & Confectionery",
+        "Шоколад и кондитерские изделия",
+        "الشوكولاتة والحلويات"
+      ],
       "url": [
         "/tr/kategoriler/cikolata-sekerleme/",
-        "/en/categories/chocolate-confectionery/"
+        "/en/categories/chocolate-confectionery/",
+        "/ru/categories/chocolate-confectionery/",
+        "/ar/categories/chocolate-confectionery/"
       ],
       "rows": [
         ["H1", "Çikolata ve şekerleme", "Chocolate & Confectionery"],
@@ -1302,8 +1461,13 @@
     },
     {
       "id": "K16",
-      "name": ["İçecekler", "Beverages"],
-      "url": ["/tr/kategoriler/icecekler/", "/en/categories/beverages/"],
+      "name": ["İçecekler", "Beverages", "Напитки", "المشروبات"],
+      "url": [
+        "/tr/kategoriler/icecekler/",
+        "/en/categories/beverages/",
+        "/ru/categories/beverages/",
+        "/ar/categories/beverages/"
+      ],
       "rows": [
         ["H1", "İçecekler", "Beverages"],
         [
@@ -1330,11 +1494,15 @@
       "id": "K17",
       "name": [
         "Profesyonel ve kurumsal ürünler",
-        "Professional & Institutional Products"
+        "Professional & Institutional Products",
+        "Продукция для предприятий и учреждений",
+        "منتجات المنشآت والمؤسسات"
       ],
       "url": [
         "/tr/kategoriler/profesyonel-urunler/",
-        "/en/categories/professional-institutional/"
+        "/en/categories/professional-institutional/",
+        "/ru/categories/professional-institutional/",
+        "/ar/categories/professional-institutional/"
       ],
       "rows": [
         [
@@ -1425,95 +1593,154 @@
   ],
   "home": [
     [
-      ["Satın alacağınız ürün grubunu seçin", "Choose a product category"],
+      [
+        "Satın alacağınız ürün grubunu seçin",
+        "Choose a product category",
+        "Выберите категорию товаров",
+        "اختر فئة المنتجات"
+      ],
       ["17 kategori, tek talep", "17 categories, one enquiry"],
       [
         "Şampuandan çamaşır deterjanına, çikolatadan içeceğe kadar aradığınız grubu açın. İstediğiniz ambalajı teklifinize ekleyin.",
-        "From shampoo and laundry care to chocolate and beverages, open a category and tell us the pack size you need."
+        "From shampoo and laundry care to chocolate and beverages, open a category and tell us the pack size you need.",
+        "От шампуней и средств для стирки до шоколада и напитков. Выберите категорию и укажите фасовку.",
+        "من الشامبو ومنظفات الملابس إلى الشوكولاتة والمشروبات، اختر فئة وحدّد حجم العبوة."
       ]
     ],
     [
-      ["Aradığınız marka hangisi?", "Which brand are you sourcing?"],
+      [
+        "Aradığınız marka hangisi?",
+        "Which brand are you sourcing?",
+        "Какой бренд вас интересует?",
+        "ما العلامة التجارية التي تبحث عنها؟"
+      ],
       ["Markaya göre arayın", "Search by brand"],
       [
         "Markayı seçin, ürünün tam adını ve istediğiniz miktarı yazın. Listede göremediğiniz bir ürünü de sorabilirsiniz.",
-        "Select a brand, then tell us the exact item and quantity. You can also ask about products outside the directory."
+        "Select a brand, then tell us the exact item and quantity. You can also ask about products outside the directory.",
+        "Выберите бренд, товар и количество. Вы также можете запросить товар вне каталога.",
+        "اختر العلامة وحدّد المنتج والكمية. يمكنك طلب منتجات من خارج الدليل أيضًا."
       ]
     ],
     [
-      ["Teslimatınız nereye yapılacak?", "Where should your shipment go?"],
+      [
+        "Teslimatınız nereye yapılacak?",
+        "Where should your shipment go?",
+        "Куда доставить ваш заказ?",
+        "إلى أين نشحن طلبك؟"
+      ],
       ["Türkiye içi ve uluslararası alım", "Domestic and export orders"],
       [
         "Türkiye’deki teslimatlar için şehri, ihracat taleplerinde varış ülkesini ve varsa limanı bildirin.",
-        "For delivery in Türkiye, share the city. For exports, include the destination country and port if known."
+        "For delivery in Türkiye, share the city. For exports, include the destination country and port if known.",
+        "Для доставки по Турции укажите город. Для экспорта укажите страну и, если известен, порт назначения.",
+        "للتسليم داخل تركيا اذكر المدينة. وللتصدير حدّد بلد الوجهة والميناء إن كان معروفًا."
       ]
     ],
     [
-      ["Listenizden yüklemeye dört adım", "Four steps from list to loading"],
+      [
+        "Listenizden yüklemeye dört adım",
+        "Four steps from list to loading",
+        "От списка до погрузки за четыре шага",
+        "من القائمة إلى التحميل في أربع خطوات"
+      ],
       [
         "Ürün, ambalaj ve teslimat birlikte planlanır",
         "Product, packaging and delivery planning"
       ],
       [
         "Listenizi inceler, ürün ve ambalajı doğrular, teklif koşullarını paylaşırız. Onayınızdan sonra yüklemeyi koordine ederiz.",
-        "We review your list, confirm product and pack details, and send our terms. Once you approve, we coordinate loading."
+        "We review your list, confirm product and pack details, and send our terms. Once you approve, we coordinate loading.",
+        "Проверим список, уточним товар и упаковку, направим условия. После вашего подтверждения организуем погрузку.",
+        "نراجع قائمتك ونؤكد المنتج والتعبئة ونرسل الشروط. بعد موافقتك ننسّق التحميل."
       ]
     ],
     [
-      ["Rakamlarla ERKA", "ERKA in numbers"],
+      ["Rakamlarla ERKA", "ERKA in numbers", "ERKA в цифрах", "ERKA بالأرقام"],
       ["2019’dan bu yana İstanbul’da", "Based in Istanbul since 2019"],
       [
         "50’den fazla ülkeye ihracat. 200’den fazla aktif marka. 1.000’den fazla ürün çeşidi. 20.000 m² depo alanı.",
-        "Exports to over 50 countries. More than 200 active brands. Over 1,000 products. A 20,000 m² warehouse."
+        "Exports to over 50 countries. More than 200 active brands. Over 1,000 products. A 20,000 m² warehouse.",
+        "Данные о поставках",
+        "بيانات التوريد"
       ]
     ],
     [
       [
         "İstanbul’dan hangi pazarlara ulaştık?",
-        "Where have we shipped from Istanbul?"
+        "Where have we shipped from Istanbul?",
+        "Куда мы поставляем товары из Стамбула?",
+        "إلى أين شحنّا من إسطنبول؟"
       ],
       ["İhracat yaptığımız pazarlardan seçmeler", "Selected export markets"],
       [
         "Geçmiş sevkiyatlarımızdan bazılarını inceleyin. Yeni siparişinizin koşullarını ürün ve varış noktasına göre değerlendirelim.",
-        "Explore selected destinations from previous shipments. We’ll check the options for your product and destination."
+        "Explore selected destinations from previous shipments. We’ll check the options for your product and destination.",
+        "Посмотрите примеры прежних поставок. Мы проверим доступные варианты для вашего товара и маршрута.",
+        "تعرّف على بعض وجهاتنا السابقة. سنتحقق من الخيارات المتاحة لمنتجك ووجهتك."
       ]
     ],
     [
-      ["İstanbul’daki ekibimiz", "Our team in Istanbul"],
+      [
+        "İstanbul’daki ekibimiz",
+        "Our team in Istanbul",
+        "Наша команда в Стамбуле",
+        "فريقنا في إسطنبول"
+      ],
       [
         "Satın alma listeniz için tek temas noktası",
         "One contact for your buying list"
       ],
       [
         "2019’dan bu yana zincir marketler, toptancılar ve ticaret şirketleri için farklı markaları aynı tedarik planında buluşturuyoruz.",
-        "Since 2019, we’ve helped retail chains, wholesalers and trading companies source several brands through one purchasing plan."
+        "Since 2019, we’ve helped retail chains, wholesalers and trading companies source several brands through one purchasing plan.",
+        "С 2019 года помогаем торговым сетям, оптовикам и торговым компаниям объединять товары разных брендов в одном плане закупок.",
+        "منذ عام 2019 نساعد سلاسل المتاجر وتجار الجملة والشركات التجارية على شراء علامات متعددة ضمن خطة واحدة."
       ]
     ],
     [
       [
         "Pazarınız için hangi belge gerekiyor?",
-        "Which documents does your market require?"
+        "Which documents does your market require?",
+        "Какие документы нужны для вашего рынка?",
+        "ما المستندات المطلوبة في سوقك؟"
       ],
       ["Ürün ve ülke bazında kontrol", "Checks by product and destination"],
       [
         "İhtiyacınız olan belgeyi ürün adı ve varış ülkesiyle birlikte bildirin. İlgili kapsamı ve paylaşım koşullarını kontrol edelim.",
-        "Tell us the document you need, the product and its destination. We’ll check the scope and whether we can share it."
+        "Tell us the document you need, the product and its destination. We’ll check the scope and whether we can share it.",
+        "Назовите документ, товар и страну назначения. Проверим область действия документа и возможность его предоставления.",
+        "اذكر المستند المطلوب والمنتج والوجهة. سنتحقق من نطاق المستند وإمكانية مشاركته."
       ]
     ],
     [
-      ["Satın alma listeniz hazır mı?", "Is your buying list ready?"],
+      [
+        "Satın alma listeniz hazır mı?",
+        "Is your buying list ready?",
+        "Ваш список закупок готов?",
+        "هل قائمة مشترياتك جاهزة؟"
+      ],
       ["Excel veya PDF ile başlayın", "Start with Excel or PDF"],
       [
         "Listenizi gönderin ya da ilgilendiğiniz kategoriler için katalog isteyin. Teklifinizde ürün adı, miktar ve varış noktası yer alsın.",
-        "Upload your list or request a catalogue for the categories you’re reviewing. For a quote, include item names, quantities and destination."
+        "Upload your list or request a catalogue for the categories you’re reviewing. For a quote, include item names, quantities and destination.",
+        "Загрузите список или запросите каталог. Для расчёта цены укажите товары, количество и место доставки.",
+        "ارفع قائمتك أو اطلب الكتالوج. للحصول على عرض سعر اذكر المنتجات والكميات والوجهة."
       ]
     ],
     [
-      ["Satın alma ekibinizle görüşelim", "Let’s talk about your requirements"],
+      [
+        "Satın alma ekibinizle görüşelim",
+        "Let’s talk about your requirements",
+        "Обсудим ваши потребности",
+        "لنناقش احتياجاتك"
+      ],
       ["İstanbul, Türkiye", "Istanbul, Türkiye"],
       [
         "Ürün ve teslimat sorularınız için ekibimize ulaşın. İlk yanıtımızı iki mesai saati içinde veririz.",
-        "Contact our team about products and delivery. We respond within two business hours."
+        "Contact our team about products and delivery. We respond within two business hours.",
+        "Свяжитесь с нами по вопросам товаров и доставки.",
+        "تواصل معنا بشأن المنتجات والتسليم."
       ]
     ]
   ]

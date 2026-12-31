@@ -1,3 +1,4 @@
+import { codes, nativeNames } from "../languages";
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { rows, transaction } from "./db";
@@ -53,7 +54,7 @@ const optional = (max: number) => z.string().trim().max(max).default("");
 const schema = z
   .object({
     kind: z.enum(["quote", "wholesale", "catalogue"]),
-    locale: z.enum(["tr", "en"]),
+    locale: z.enum(codes),
     company: text(150),
     contact: text(100),
     email: z.string().trim().email().max(254),
@@ -76,7 +77,7 @@ const schema = z
   })
   .strict();
 export const domestic = (s: string) =>
-  ["tr", "turkiye", "turkey", "tur", "türkiye"].includes(
+  ["tr", "turkiye", "turkey", "tur", "турция", "تركيا"].includes(
     s.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, ""),
   );
 export async function submit(r: Request) {
@@ -110,7 +111,7 @@ export async function submit(r: Request) {
   if (kind === "catalogue") {
     if (
       !category ||
-      !["English", "Türkçe"].includes(info.language) ||
+      !nativeNames.some((n) => n === info.language) ||
       hasFile ||
       info.phone
     )

@@ -1,4 +1,6 @@
-﻿import { Catalogue } from "../../../catalogue";
+import { codes, languageIndex } from "../../../languages";
+import translations from "../../../translations/pages.json";
+import { Catalogue } from "../../../catalogue";
 import { notFound } from "next/navigation";
 import { pages } from "../../../content.json";
 import Site from "../../../site";
@@ -12,7 +14,8 @@ const load = cache(async (id: number) => {
     "SELECT content FROM pages WHERE code=?",
     [pages[id].id],
   );
-  return page.content;
+  const local = translations[pages[id].id as keyof typeof translations];
+  return page.content.map((row, i) => [...row, ...local[i]]);
 });
 type Props = { params: Promise<{ locale: string; path?: string[] }> };
 export function generateStaticParams() {
@@ -25,27 +28,37 @@ export function generateStaticParams() {
 }
 async function resolve({ params }: Props) {
   const { locale, path = [] } = await params;
-  const l = locale === "tr" ? 0 : 1;
+  const l = languageIndex(locale);
+  if (l === undefined) notFound();
   if (productUrls[l] === "/" + [locale, ...path].join("/") + "/")
-    return { l: l as 0 | 1, id: -1 };
+    return { l, id: -1 };
   const id = pages.findIndex(
     (p) => p.url[l] === "/" + [locale, ...path].join("/") + "/",
   );
   if (id < 0) notFound();
-  return { l: l as 0 | 1, id };
+  return { l, id };
 }
 export async function generateMetadata(props: Props) {
   const { l, id } = await resolve(props);
+  const urls = id === -1 ? productUrls : pages[id].url;
+  const languages = Object.fromEntries(
+    codes.map((code, index) => [code, urls[index]]),
+  );
   if (id === -1)
     return {
-      title: (l ? "Products" : "Ürünler") + " | ERKA",
-      description: l
-        ? "Search products by brand, category, SKU or barcode and build a quote list."
-        : "Marka, kategori, SKU veya barkodla ürün arayın ve teklif listenizi oluşturun.",
+      title: ["Ürünler", "Products", "Товары", "المنتجات"][l] + " | ERKA",
+      description:
+        l === 2
+          ? "Ищите товары по бренду, категории, артикулу или штрихкоду и составляйте список для запроса цен."
+          : l === 3
+            ? "ابحث بالعلامة أو الفئة أو رمز المنتج أو الباركود وأنشئ قائمة لطلب عرض سعر."
+            : l
+              ? "Search products by brand, category, SKU or barcode and build a quote list."
+              : "Marka, kategori, SKU veya barkodla ürün arayın ve teklif listenizi oluşturun.",
       robots: { index: false, follow: false },
       alternates: {
         canonical: productUrls[l],
-        languages: { tr: productUrls[0], en: productUrls[1] },
+        languages,
       },
     };
   const p = pages[id],
@@ -56,7 +69,7 @@ export async function generateMetadata(props: Props) {
     robots: { index: false, follow: false },
     alternates: {
       canonical: p.url[l],
-      languages: { en: p.url[1], tr: p.url[0] },
+      languages,
     },
   };
 }
@@ -97,7 +110,11 @@ export default async function Page(props: Props) {
           },
         ]),
       )}
-      value={categories.map((c) => [c.name_tr, c.name_en])}
+      value={categories.map((c, i) => [
+        c.name_tr,
+        c.name_en,
+        ...pages[i + 21].name.slice(2),
+      ])}
     >
       <Site
         l={l}

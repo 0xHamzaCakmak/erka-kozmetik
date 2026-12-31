@@ -33,6 +33,7 @@
     "start": "next start",
     "qa": "node tests/qa.mjs",
     "qa:catalogue": "node tests/catalogue.mjs",
+    "qa:languages": "node tests/languages.mjs",
     "check": "tsc --noEmit",
     "db:local": "tsx scripts/migrate.ts --local",
     "db:migrate": "tsx scripts/migrate.ts",

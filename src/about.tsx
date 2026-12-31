@@ -28,10 +28,26 @@ export default function About({
   const { t, url, name, products: catalogue } = locale(l);
   const copy = (i: number) => rows[i][l + 1];
   const stats = [
-    ["2019", t("Kuruluş yılı", "Founded")],
-    [brands, t("Marka", "Brands")],
-    [products, t("Katalog ürünü", "Catalogue products")],
-    [cats.length, t("Ürün kategorisi", "Product categories")],
+    ["2019", t("Kuruluş yılı", "Founded", "Год основания", "سنة التأسيس")],
+    [brands, t("Marka", "Brands", "Бренды", "العلامات التجارية")],
+    [
+      products,
+      t(
+        "Katalog ürünü",
+        "Catalogue products",
+        "Товары в каталоге",
+        "المنتجات في الكتالوج",
+      ),
+    ],
+    [
+      cats.length,
+      t(
+        "Ürün kategorisi",
+        "Product categories",
+        "Категории товаров",
+        "فئات المنتجات",
+      ),
+    ],
   ];
   return (
     <div className="company-page">
@@ -41,12 +57,23 @@ export default function About({
           <h1>{copy(0)}</h1>
           <p>{copy(1)}</p>
           <a href="#how-we-work" className="btn">
-            {t("Nasıl çalışıyoruz?", "How we work")} <ArrowRight />
+            {t(
+              "Nasıl çalışıyoruz?",
+              "How we work",
+              "Как мы работаем",
+              "آلية العمل",
+            )}{" "}
+            <ArrowRight />
           </a>
         </div>
       </section>
       <section
-        aria-label={t("Hizmetlerimiz", "Our services")}
+        aria-label={t(
+          "Hizmetlerimiz",
+          "Our services",
+          "Наши услуги",
+          "خدماتنا",
+        )}
         className="wrap company-services"
       >
         {services.map(({ icon: Icon, page }, i) => (
@@ -73,12 +100,19 @@ export default function About({
             alt={t(
               "Paletli ürünlerin bulunduğu depo koridoru",
               "Warehouse aisle with palletised goods",
+              "Проход между стеллажами с палетами на складе",
+              "ممر بين رفوف البضائع المخزنة على منصات نقالة",
             )}
             loading="lazy"
           />
           <div>
             <div className="company-tag">
-              {t("Kurumsal profil", "Company profile")}
+              {t(
+                "Kurumsal profil",
+                "Company profile",
+                "О компании",
+                "نبذة عن الشركة",
+              )}
             </div>
             <h2>{copy(2)}</h2>
             <p>{copy(3)}</p>
@@ -98,7 +132,13 @@ export default function About({
             </div>
           ))}
           <a href={url(6)} className="link">
-            {t("Markaları inceleyin", "Explore brands")} <ArrowRight />
+            {t(
+              "Markaları inceleyin",
+              "Explore brands",
+              "Посмотреть бренды",
+              "تصفّح العلامات التجارية",
+            )}{" "}
+            <ArrowRight />
           </a>
         </div>
         <img
@@ -108,6 +148,8 @@ export default function About({
           alt={t(
             "Kişisel bakım ürünleri için otomatik dolum hattı",
             "Automated personal care bottling line",
+            "Автоматическая линия розлива средств личной гигиены",
+            "خط آلي لتعبئة منتجات العناية الشخصية",
           )}
           loading="lazy"
         />
@@ -124,7 +166,12 @@ export default function About({
       </div>
       <section className="wrap section company-work" id="how-we-work">
         <div className="company-tag">
-          {t("Nasıl çalışıyoruz?", "How we work")}
+          {t(
+            "Nasıl çalışıyoruz?",
+            "How we work",
+            "Как мы работаем",
+            "آلية العمل",
+          )}
         </div>
         <h2>{copy(19)}</h2>
         <ol>
@@ -147,7 +194,12 @@ export default function About({
               <ArrowRight />
             </a>
             <a className="btn outline" href={catalogue}>
-              {t("Ürünleri incele", "Explore products")}
+              {t(
+                "Ürünleri incele",
+                "Explore products",
+                "Перейти к товарам",
+                "تصفّح المنتجات",
+              )}
               <ArrowRight />
             </a>
           </div>

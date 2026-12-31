@@ -7,13 +7,59 @@ import { Lang, locale } from "./model";
 export type Line = { sku: string; quantity: number; unit: number };
 const key = "erka-quote-v1";
 export const unitNames = [
-  ["Koli", "Cases"],
-  ["Adet", "Units"],
-  ["Palet", "Pallets"],
+  ["Koli", "Cases", "Коробки", "كراتين"],
+  ["Adet", "Units", "Штуки", "قطع"],
+  ["Palet", "Pallets", "Палеты", "منصات نقالة"],
 ];
-export const productName = (p: Product, l: Lang) => (l ? p.name_en : p.name_tr);
+const formsRu = [
+  ["коробка", "коробки", "коробок"],
+  ["штука", "штуки", "штук"],
+  ["палета", "палеты", "палет"],
+];
+export function quantityText(quantity: number, unit: number, l: Lang) {
+  if (l === 2) {
+    const form = new Intl.PluralRules("ru").select(quantity);
+    return (
+      quantity +
+      " " +
+      formsRu[unit][form === "one" ? 0 : form === "few" ? 1 : 2]
+    );
+  }
+  if (l === 3) {
+    const form = new Intl.PluralRules("ar").select(quantity);
+    if (form === "one") return ["كرتون واحد", "قطعة واحدة", "منصة واحدة"][unit];
+    if (form === "two") return ["كرتونان", "قطعتان", "منصتان"][unit];
+    return (
+      quantity.toLocaleString("ar") +
+      " " +
+      (form === "few" ? unitNames[unit][l] : ["كرتون", "قطعة", "منصة"][unit])
+    );
+  }
+  return (
+    quantity +
+    " " +
+    (l === 1 && quantity === 1
+      ? ["Case", "Unit", "Pallet"][unit]
+      : unitNames[unit][l])
+  );
+}
+export const productName = (p: Product, l: Lang) =>
+  l >= 2 && p.names
+    ? p.brand + " " + p.names[l - 2]
+    : l
+      ? p.name_en
+      : p.name_tr;
 export const caseSize = (n: number, l: Lang) =>
-  n + (l ? (n === 1 ? " unit/case" : " units/case") : " adet/koli");
+  n +
+  (l === 2
+    ? " шт./кор."
+    : l === 3
+      ? " قطعة في الكرتون"
+      : l
+        ? n === 1
+          ? " unit/case"
+          : " units/case"
+        : " adet/koli");
 
 export function Pack({ p }: { p: Product }) {
   const src = p.image || p.logo;
@@ -76,7 +122,7 @@ export function Quantity({ l, p, list }: { l: Lang; p: Product; list: List }) {
         onClick={() => list.change(p.sku, 1)}
       >
         <Plus />
-        {t("Listeye ekle", "Add to list")}
+        {t("Listeye ekle", "Add to list", "В список", "أضف إلى القائمة")}
       </button>
     );
   const { quantity, unit } = line;
@@ -86,22 +132,22 @@ export function Quantity({ l, p, list }: { l: Lang; p: Product; list: List }) {
         type="button"
         aria-label={
           quantity === 1
-            ? t("Listeden çıkar", "Remove")
-            : t("Azalt", "Decrease")
+            ? t(
+                "Listeden çıkar",
+                "Remove",
+                "Удалить из списка",
+                "إزالة من القائمة",
+              )
+            : t("Azalt", "Decrease", "Уменьшить", "تقليل الكمية")
         }
         onClick={() => list.change(p.sku, quantity - 1, unit)}
       >
         {quantity === 1 ? <Trash2 /> : <Minus />}
       </button>
-      <span>
-        {quantity}{" "}
-        {l && quantity === 1
-          ? ["Case", "Unit", "Pallet"][unit]
-          : unitNames[unit][l]}
-      </span>
+      <span>{quantityText(quantity, unit, l)}</span>
       <button
         type="button"
-        aria-label={t("Artır", "Increase")}
+        aria-label={t("Artır", "Increase", "Увеличить", "زيادة الكمية")}
         disabled={quantity === 99999}
         onClick={() => list.change(p.sku, quantity + 1, unit)}
       >
@@ -138,7 +184,9 @@ export function QuoteRows({
             </div>
             <div className="row-fields">
               <input
-                aria-label={t("Miktar", "Quantity") + " " + title}
+                aria-label={
+                  t("Miktar", "Quantity", "Количество", "الكمية") + " " + title
+                }
                 type="number"
                 min="1"
                 max="99999"
@@ -153,7 +201,11 @@ export function QuoteRows({
                 }}
               />
               <select
-                aria-label={t("Birim", "Unit") + " " + title}
+                aria-label={
+                  t("Birim", "Unit", "Единица измерения", "الوحدة") +
+                  " " +
+                  title
+                }
                 value={unit}
                 onChange={(e) => list.change(sku, quantity, +e.target.value)}
               >
@@ -165,7 +217,9 @@ export function QuoteRows({
               </select>
               <button
                 type="button"
-                aria-label={t("Çıkar", "Remove") + " " + title}
+                aria-label={
+                  t("Çıkar", "Remove", "Удалить", "إزالة") + " " + title
+                }
                 onClick={() => list.change(sku, 0)}
               >
                 <Trash2 size={18} />

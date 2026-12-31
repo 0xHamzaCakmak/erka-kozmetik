@@ -1,10 +1,11 @@
+import translatedNames from "../translations/products.json";
 import { rows } from "./db";
 import type { products } from "../../database/schema";
 
 export type Product = Omit<
   typeof products.$inferSelect,
   "brand_id" | "published" | "revision"
-> & { brand: string; logo: string | null };
+> & { brand: string; names?: string[]; logo: string | null };
 
 export async function publishedProducts(skus?: string[]) {
   const result = await rows<Product & { revision: number }>(
@@ -17,7 +18,11 @@ export async function publishedProducts(skus?: string[]) {
       ORDER BY b.name,p.name_en,p.sku`,
     skus ? [skus] : [],
   );
-  return result.map(normalizeImportedName).map(({ revision, ...p }) => p);
+  return result.map(normalizeImportedName).map(({ revision, ...p }) => {
+    if (!Object.hasOwn(translatedNames, p.name_en)) return p;
+    const entry = translatedNames[p.name_en as keyof typeof translatedNames];
+    return { ...p, names: entry };
+  });
 }
 
 export function normalizeImportedName<

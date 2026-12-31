@@ -17,7 +17,15 @@ async function test() {
   assert.equal(warn?.toISOString(), "2026-12-22T07:00:00.000Z");
   assert.equal(due?.toISOString(), "2026-12-22T07:30:00.000Z");
   assert.deepEqual(deadlines(received, { NODE_ENV: "test" }), [null, null]);
-  for (const s of ["TR", "Türkiye", "turkiye", "TÜRKİYE", "Turkey"])
+  for (const s of [
+    "TR",
+    "Türkiye",
+    "turkiye",
+    "TÜRKİYE",
+    "Turkey",
+    "Турция",
+    "تركيا",
+  ])
     assert(domestic(s));
   assert(!domestic("DE"));
   assert.throws(() =>

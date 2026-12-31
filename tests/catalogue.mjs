@@ -26,6 +26,7 @@ try {
   await $(".product-detail .quantity button").last().click();
   assert.equal(await $(".catalog-switch").innerText(), "TR");
   await $(".catalog-switch").click();
+  await $(".language-options:visible a[hreflang=en]").click();
   await $(".product-detail .quantity").waitFor();
   assert.equal(await $(".catalog-switch").innerText(), "EN");
   assert.match(await $(".product-detail").innerText(), /2 Cases/);
@@ -52,6 +53,7 @@ try {
     await $("[name=" + key + "]").fill(value);
   assert.equal(await $(".language").innerText(), "EN");
   await $(".language").click();
+  await $(".language-options:visible a[hreflang=tr]").click();
   await $("form .quote-row").nth(1).waitFor();
   assert.equal(await $(".language").innerText(), "TR");
   assert.equal(await $("[name=company]").inputValue(), "Test Ltd");
@@ -127,6 +129,7 @@ try {
   assert.equal(await $(".product-card").count(), 2);
   assert.match(await $(".product-open").first().innerText(), /Kuru fasulye/);
   await $(".language").click();
+  await $(".language-options:visible a[hreflang=en]").click();
   await $(".catalog-chips").waitFor();
   assert.match(await $(".product-open").first().innerText(), /Dried beans/);
   await page.goto("/en/products/?sku=36.18417");
@@ -156,6 +159,7 @@ try {
   assert.equal(await $(".result-bar strong").innerText(), "80 products");
   assert.equal(await $(".language").innerText(), "EN");
   await $(".language").click();
+  await $(".language-options:visible a[hreflang=tr]").click();
   await $(".catalog-chips").waitFor();
   assert.equal(await $(".language").innerText(), "TR");
   assert.equal(await $(".result-bar strong").innerText(), "80 ürün");

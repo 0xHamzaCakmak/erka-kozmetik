@@ -1,6 +1,12 @@
+import { codes, languageIndex } from "./languages";
 import { NextRequest, NextResponse } from "next/server";
 export function proxy(req: NextRequest) {
-  const lang = req.cookies.get("language")?.value === "tr" ? "tr" : "en";
-  return NextResponse.redirect(new URL("/" + lang + "/", req.url), 302);
+  const lang =
+    codes[languageIndex(req.cookies.get("language")?.value ?? "") ?? 1];
+  const dest = req.nextUrl.clone();
+  dest.pathname = "/" + lang + "/";
+  const response = NextResponse.redirect(dest, 302);
+  response.headers.set("Cache-Control", "private, no-store");
+  return response;
 }
 export const config = { matcher: ["/"] };

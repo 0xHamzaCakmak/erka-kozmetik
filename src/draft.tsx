@@ -1,9 +1,10 @@
 "use client";
 import { useCategories } from "./catalogue";
 import { useEffect, useState, useRef } from "react";
+import { codes, nativeNames } from "./languages";
 import { Lang, locale } from "./model";
 import { Download } from "lucide-react";
-import { useList, QuoteRows, productName, unitNames } from "./quote-list";
+import { useList, QuoteRows, productName, quantityText } from "./quote-list";
 import type { Product } from "./server/products";
 export default function Draft({
   id,
@@ -44,7 +45,7 @@ export default function Draft({
     try {
       if (!request.current) request.current = crypto.randomUUID();
       data.set("kind", quote ? "quote" : cat ? "catalogue" : "wholesale");
-      data.set("locale", l ? "en" : "tr");
+      data.set("locale", codes[l]);
       if (!file) data.delete("list");
       if (batch) data.set("products", JSON.stringify(list.lines));
       const res = await fetch("/api/enquiries/", {
@@ -64,25 +65,35 @@ export default function Draft({
           ? t(
               "Çok sayıda deneme. Birkaç dakika sonra tekrar deneyin.",
               "Too many requests. Try again later.",
+              "Слишком много запросов. Повторите попытку позже.",
+              "عدد الطلبات كبير. يرجى المحاولة لاحقًا.",
             )
           : body.error === "products"
             ? t(
                 "Listeyi kontrol edin. Bir ürün artık yayında olmayabilir.",
                 "Check your list. A product may no longer be available.",
+                "Проверьте список. Возможно, один из товаров больше недоступен.",
+                "يرجى مراجعة القائمة، فقد يكون أحد المنتجات غير متاح.",
               )
             : body.error === "file" || res.status === 413
               ? t(
                   "Şifresiz bir PDF veya XLSX seçin. En fazla 10 MB.",
                   "Choose an unencrypted PDF or XLSX up to 10 MB.",
+                  "Выберите незашифрованный файл PDF или XLSX размером до 10 МБ.",
+                  "اختر ملف PDF أو XLSX غير مشفّر بحجم لا يتجاوز 10 ميغابايت.",
                 )
               : res.status === 422
                 ? t(
                     "Zorunlu alanları ve miktarı kontrol edin.",
                     "Check required fields and quantity.",
+                    "Проверьте обязательные поля и количество.",
+                    "تحقق من الحقول المطلوبة والكمية.",
                   )
                 : t(
                     "Kayıt doğrulanamadı. Tekrar deneyin.",
                     "Could not confirm receipt. Please retry.",
+                    "Не удалось подтвердить получение. Повторите попытку.",
+                    "تعذّر تأكيد الاستلام. يرجى المحاولة مجددًا.",
                   ),
       );
     } catch {
@@ -90,6 +101,8 @@ export default function Draft({
         t(
           "Bağlantı hatası. Bilgileriniz korundu, tekrar deneyin.",
           "Connection failed. Your details are preserved. Please retry.",
+          "Нет соединения. Введённые данные сохранены. Повторите попытку.",
+          "تعذّر الاتصال. احتفظنا بالبيانات المدخلة، يرجى المحاولة مجددًا.",
         ),
       );
     } finally {
@@ -135,9 +148,8 @@ export default function Draft({
         }),
       );
     }
-    const switcher = document.querySelector(".language");
-    switcher?.addEventListener("click", preserve);
-    return () => switcher?.removeEventListener("click", preserve);
+    window.addEventListener("erka-language-change", preserve);
+    return () => window.removeEventListener("erka-language-change", preserve);
   }, [id, ref]);
   function field(key: string, label: string, required = true, type = "text") {
     return (
@@ -179,25 +191,39 @@ export default function Draft({
             ? t(
                 "Katalog talebiniz kaydedildi.",
                 "Your catalogue request was recorded.",
+                "Ваш запрос на каталог зарегистрирован.",
+                "تم تسجيل طلب الكتالوج.",
               )
             : quote
               ? t(
                   "Teklif talebiniz kaydedildi.",
                   "Your quote request was recorded.",
+                  "Ваш запрос на коммерческое предложение зарегистрирован.",
+                  "تم تسجيل طلب عرض السعر.",
                 )
               : t(
                   "Toptan satış başvurunuz kaydedildi.",
                   "Your wholesale enquiry was recorded.",
+                  "Ваша заявка на оптовую закупку зарегистрирована.",
+                  "تم تسجيل طلب الشراء بالجملة.",
                 )}
         </h2>
         <p>
-          {t("Referans numarası", "Reference number")} <strong>{ref}</strong>
+          {t(
+            "Referans numarası",
+            "Reference number",
+            "Номер обращения",
+            "الرقم المرجعي",
+          )}{" "}
+          <strong>{ref}</strong>
         </p>
         {file && (
           <p>
             {t(
               "Dosyanız güvenlik kontrolü için bekliyor.",
               "Your file is awaiting a security check.",
+              "Файл ожидает проверки безопасности.",
+              "ملفك بانتظار الفحص الأمني.",
             )}
           </p>
         )}
@@ -209,11 +235,20 @@ export default function Draft({
   return (
     <div className="draft">
       <aside>
-        <h2>{t("Talep bilgileri", "Enquiry details")}</h2>
+        <h2>
+          {t(
+            "Talep bilgileri",
+            "Enquiry details",
+            "Данные запроса",
+            "تفاصيل الطلب",
+          )}
+        </h2>
         <p>
           {t(
             "Gönderdiğiniz bilgiler ERKA sistemine kaydedilir. Taslağı indirmek talep oluşturmaz.",
             "Submitting saves your details in ERKA’s system. Downloading a draft does not submit it.",
+            "После отправки данные сохранятся в системе ERKA. При скачивании черновика запрос не отправляется.",
+            "تُحفظ بياناتك في نظام ERKA عند الإرسال. تنزيل المسودة لا يرسل الطلب.",
           )}
         </p>
         <a className="link" href={url(16)}>
@@ -239,7 +274,12 @@ export default function Draft({
             Number(quantity.value) < 1
           ) {
             quantity.setCustomValidity(
-              t("En az bir palet seçin.", "Minimum one pallet."),
+              t(
+                "En az bir palet seçin.",
+                "Minimum one pallet.",
+                "Минимальный заказ — одна палета.",
+                "الحد الأدنى للطلب منصة نقالة واحدة.",
+              ),
             );
             quantity.reportValidity();
             quantity.setCustomValidity("");
@@ -258,7 +298,7 @@ export default function Draft({
                     sku,
                     p.barcode,
                     productName(p, l),
-                    quantity + " " + unitNames[unit][l],
+                    quantityText(quantity, unit, l),
                   ]
                     .filter(Boolean)
                     .join(" · ");
@@ -272,7 +312,13 @@ export default function Draft({
                 const value =
                   el instanceof HTMLSelectElement
                     ? el.selectedOptions[0]?.text
-                    : data.get(el.name);
+                    : el instanceof HTMLInputElement && el.type === "checkbox"
+                      ? el.checked
+                        ? t("Evet", "Yes", "Да", "نعم")
+                        : t("Hayır", "No", "Нет", "لا")
+                      : el.name
+                        ? data.get(el.name)
+                        : el.value;
                 return (
                   (label.firstChild?.textContent || label.textContent) +
                   " — " +
@@ -296,7 +342,13 @@ export default function Draft({
             {batch && (
               <>
                 <h2>
-                  {t("Teklif listem", "Quote list")} ({list.lines.length})
+                  {t(
+                    "Teklif listem",
+                    "Quote list",
+                    "Список для запроса",
+                    "قائمة عرض السعر",
+                  )}{" "}
+                  ({list.lines.length})
                 </h2>
                 <fieldset disabled={sending}>
                   <QuoteRows l={l} products={products} list={list} />
@@ -308,51 +360,115 @@ export default function Draft({
                 {t(
                   "Bazı seçimler yüklenemedi. Lütfen listeyi kontrol edin.",
                   "Some items could not be loaded. Please check your list.",
+                  "Часть товаров не загрузилась. Проверьте список.",
+                  "تعذّر تحميل بعض المنتجات. يرجى مراجعة القائمة.",
                 )}
               </p>
             )}
             {!batch && !!list.lines.length && (
               <a className="link" href={url(13) + "?list=1"}>
-                {t("Teklif listemi kullan", "Use my quote list")} (
-                {list.lines.length})
+                {t(
+                  "Teklif listemi kullan",
+                  "Use my quote list",
+                  "Использовать мой список",
+                  "استخدام قائمتي",
+                )}{" "}
+                ({list.lines.length})
               </a>
             )}
             <a className="link" href={locale(l).products}>
-              {t("Katalogdan ürün seç", "Choose products from the catalogue")}
+              {t(
+                "Katalogdan ürün seç",
+                "Choose products from the catalogue",
+                "Выбрать товары из каталога",
+                "اختيار منتجات من الكتالوج",
+              )}
             </a>
           </div>
         )}
-        {field("company", t("Firma", "Company"))}
-        {field("contact", t("Ad soyad", "Full name"))}
-        {field("email", t("İş e-postası", "Business email"), true, "email")}
-        {!cat && field("phone", t("Telefon", "Phone"), false, "tel")}
+        {field("company", t("Firma", "Company", "Компания", "الشركة"))}
+        {field(
+          "contact",
+          t("Ad soyad", "Full name", "Имя и фамилия", "الاسم الكامل"),
+        )}
+        {field(
+          "email",
+          t(
+            "İş e-postası",
+            "Business email",
+            "Рабочая эл. почта",
+            "البريد الإلكتروني للعمل",
+          ),
+          true,
+          "email",
+        )}
+        {!cat &&
+          field(
+            "phone",
+            t("Telefon", "Phone", "Телефон", "الهاتف"),
+            false,
+            "tel",
+          )}
         {id === 14 ? (
           <label>
-            {t("Firma ülkesi", "Company country")}
-            <input name="country" value="Türkiye" readOnly />
+            {t(
+              "Firma ülkesi",
+              "Company country",
+              "Страна регистрации компании",
+              "بلد الشركة",
+            )}
+            <input
+              value={t("Türkiye", "Türkiye", "Турция", "تركيا")}
+              readOnly
+            />
+            <input type="hidden" name="country" value="Türkiye" />
           </label>
         ) : (
           field(
             "country",
             cat
-              ? t("Satış ülkesi", "Sales market")
-              : t("Firma ülkesi", "Company country"),
+              ? t("Satış ülkesi", "Sales market", "Рынок сбыта", "سوق البيع")
+              : t(
+                  "Firma ülkesi",
+                  "Company country",
+                  "Страна регистрации компании",
+                  "بلد الشركة",
+                ),
           )
         )}
         {quote &&
-          field("destination", t("Varış ülkesi", "Destination country"))}
+          field(
+            "destination",
+            t(
+              "Varış ülkesi",
+              "Destination country",
+              "Страна назначения",
+              "بلد الوجهة",
+            ),
+          )}
         {!cat &&
           field(
             "city",
             quote
-              ? t("Şehir veya liman", "City or port")
-              : t("Teslim şehri", "Delivery city"),
+              ? t(
+                  "Şehir veya liman",
+                  "City or port",
+                  "Город или порт",
+                  "المدينة أو الميناء",
+                )
+              : t(
+                  "Teslim şehri",
+                  "Delivery city",
+                  "Город доставки",
+                  "مدينة التسليم",
+                ),
             !quote,
           )}
         {id === 14 && (
           <>
             <label>
-              {t("Satış kanalı", "Sales channel")} *
+              {t("Satış kanalı", "Sales channel", "Канал продаж", "قناة البيع")}{" "}
+              *
               <select name="channel" required>
                 <option value="">—</option>
                 {[
@@ -369,13 +485,19 @@ export default function Draft({
                       t(
                         "Zincir,Yerel market,Toptancı,Bayi,İhracatçı,E-ticaret,Diğer",
                         "Chain,Local market,Wholesaler,Dealer,Exporter,E-commerce,Other",
+                        "Торговая сеть,Местный магазин,Оптовая компания,Дилер,Экспортёр,Интернет-магазин,Другое",
+                        "سلسلة متاجر,متجر محلي,تاجر جملة,موزّع,مصدّر,تجارة إلكترونية,أخرى",
                       ).split(",")[i]
                     }
                   </option>
                 ))}
               </select>
             </label>
-            {field("frequency", t("Alım sıklığı", "Frequency"), false)}
+            {field(
+              "frequency",
+              t("Alım sıklığı", "Frequency", "Частота закупок", "وتيرة الشراء"),
+              false,
+            )}
           </>
         )}
         {!batch && (
@@ -384,7 +506,9 @@ export default function Draft({
               {name(5)}
               {!quote ? " *" : ""}
               <select name="category" required={!quote}>
-                <option value="">{t("Seçin", "Select")}</option>
+                <option value="">
+                  {t("Seçin", "Select", "Выберите", "اختر")}
+                </option>
                 {cats.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.name[l]}
@@ -392,24 +516,52 @@ export default function Draft({
                 ))}
               </select>
             </label>
-            {field("brand", t("Marka", "Brand"), false)}
+            {field(
+              "brand",
+              t("Marka", "Brand", "Бренды", "العلامات التجارية"),
+              false,
+            )}
           </>
         )}
         {cat ? (
           <label>
-            {t("Katalog dili", "Catalogue language")} *
+            {t(
+              "Katalog dili",
+              "Catalogue language",
+              "Язык каталога",
+              "لغة الكتالوج",
+            )}{" "}
+            *
             <select required name="language">
               <option value="">—</option>
-              <option>English</option>
-              <option>Türkçe</option>
+              {nativeNames.map((n, i) => (
+                <option key={n} value={n} lang={codes[i]}>
+                  {n}
+                </option>
+              ))}
             </select>
           </label>
         ) : (
           <>
-            {quote && !batch && field("barcode", t("Barkod", "Barcode"), false)}
             {quote &&
               !batch &&
-              field("item", t("Ürün ve ambalaj", "Item and pack size"), !file)}
+              field(
+                "barcode",
+                t("Barkod", "Barcode", "Штрихкод", "الباركود"),
+                false,
+              )}
+            {quote &&
+              !batch &&
+              field(
+                "item",
+                t(
+                  "Ürün ve ambalaj",
+                  "Item and pack size",
+                  "Товар и фасовка",
+                  "المنتج وحجم العبوة",
+                ),
+                !file,
+              )}
             {!quote && (
               <label className="discuss">
                 <input
@@ -419,24 +571,33 @@ export default function Draft({
                   checked={discuss}
                   onChange={(e) => setDiscuss(e.target.checked)}
                 />
-                {t("Miktarı görüşelim", "To be discussed")}
+                {t(
+                  "Miktarı görüşelim",
+                  "To be discussed",
+                  "Обсудим дополнительно",
+                  "تُحدَّد لاحقًا",
+                )}
               </label>
             )}
             {!discuss &&
               !batch &&
               field(
                 "quantity",
-                quote ? t("Miktar", "Quantity") : t("Palet sayısı", "Pallets"),
+                quote
+                  ? t("Miktar", "Quantity", "Количество", "الكمية")
+                  : t("Palet sayısı", "Pallets", "Палеты", "منصات نقالة"),
                 quote ? !file : true,
                 "number",
               )}
             {quote && !batch && (
               <label>
-                {t("Birim", "Unit")}
+                {t("Birim", "Unit", "Единица измерения", "الوحدة")}
                 <select name="unit">
                   {t(
                     "Koli,Adet,Palet,Tır,Konteyner",
                     "Cases,Units,Pallets,Trucks,Containers",
+                    "Коробки,Штуки,Палеты,Фуры,Контейнеры",
+                    "كراتين,قطع,منصات نقالة,شاحنات,حاويات",
                   )
                     .split(",")
                     .map((s, i) => (
@@ -451,33 +612,57 @@ export default function Draft({
               {t(
                 "Ürün listesi • Gönderirken dosya eklenir",
                 "Buying list • Attached on submission",
+                "Список закупок • Файл прилагается при отправке",
+                "قائمة المشتريات • يُرفق الملف عند الإرسال",
               )}{" "}
-              (PDF / XLSX, 10 MB)
-              <input
-                type="file"
-                name="list"
-                accept=".pdf,.xlsx"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  const bad =
-                    f && (f.size > 10485760 || !/[.](pdf|xlsx)$/i.test(f.name));
-                  e.target.setCustomValidity(
-                    bad
-                      ? t(
-                          "PDF veya XLSX seçin, en fazla 10 MB.",
-                          "Choose PDF or XLSX up to 10 MB.",
-                        )
-                      : "",
-                  );
-                  setFile(!bad && f ? f.name : "");
-                  e.target.reportValidity();
-                }}
-              />
+              <bdi>(PDF / XLSX, 10 MB)</bdi>
+              <span className="upload-choice">
+                <span>
+                  {t("Dosya seç", "Choose file", "Выбрать файл", "اختيار ملف")}
+                </span>
+                <bdi>
+                  {file ||
+                    t(
+                      "Dosya seçilmedi",
+                      "No file chosen",
+                      "Файл не выбран",
+                      "لم يتم اختيار ملف",
+                    )}
+                </bdi>
+                <input
+                  type="file"
+                  name="list"
+                  accept=".pdf,.xlsx"
+                  onChange={(e) => {
+                    const f = e.target.files?.[0];
+                    const bad =
+                      f &&
+                      (f.size > 10485760 || !/[.](pdf|xlsx)$/i.test(f.name));
+                    e.target.setCustomValidity(
+                      bad
+                        ? t(
+                            "PDF veya XLSX seçin, en fazla 10 MB.",
+                            "Choose PDF or XLSX up to 10 MB.",
+                            "Выберите PDF или XLSX размером до 10 МБ.",
+                            "اختر ملف PDF أو XLSX بحجم لا يتجاوز 10 ميغابايت.",
+                          )
+                        : "",
+                    );
+                    setFile(!bad && f ? f.name : "");
+                    e.target.reportValidity();
+                  }}
+                />
+              </span>
             </label>
           </>
         )}
         <label className="full">
-          {t("Ek bilgiler", "Requirements")}
+          {t(
+            "Ek bilgiler",
+            "Requirements",
+            "Дополнительные требования",
+            "متطلبات إضافية",
+          )}
           <textarea name="notes" maxLength={2000} />
         </label>
         {reselect && !file && (
@@ -485,6 +670,8 @@ export default function Draft({
             {t(
               "Dil değişti. Dosyayı tekrar seçin.",
               "Language changed. Please select your file again.",
+              "Язык изменён. Выберите файл ещё раз.",
+              "تغيّرت اللغة. يرجى اختيار الملف مجددًا.",
             )}
           </p>
         )}
@@ -494,7 +681,12 @@ export default function Draft({
           className="btn outline full"
         >
           <Download />
-          {t("Taslağı indir", "Download draft")}
+          {t(
+            "Taslağı indir",
+            "Download draft",
+            "Скачать черновик",
+            "تنزيل المسودة",
+          )}
         </button>
         <button
           id="send"
@@ -503,8 +695,13 @@ export default function Draft({
           className="btn full"
         >
           {sending
-            ? t("Kaydediliyor…", "Saving…")
-            : t("Talebi gönder", "Submit enquiry")}
+            ? t("Kaydediliyor…", "Saving…", "Сохранение…", "جارٍ الحفظ…")
+            : t(
+                "Talebi gönder",
+                "Submit enquiry",
+                "Отправить запрос",
+                "إرسال الطلب",
+              )}
         </button>
         {error && (
           <p className="full" role="alert">
@@ -516,6 +713,8 @@ export default function Draft({
             {t(
               "İndirme başlatıldı. Talep gönderilmedi.",
               "Download started. No enquiry was sent.",
+              "Скачивание началось. Запрос не отправлен.",
+              "بدأ التنزيل. لم يُرسل الطلب.",
             )}
           </p>
         )}

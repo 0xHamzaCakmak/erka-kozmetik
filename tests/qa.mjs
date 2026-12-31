@@ -104,7 +104,7 @@ async function worker() {
         const links = page.locator(
           mobile ? "header dialog[open] .panel > a" : "header nav > a",
         );
-        const lang = url.startsWith("/tr/") ? 0 : 1;
+        const lang = pages[1].url.indexOf(url);
         for (const n of [0, 1]) {
           if ((await links.nth(n).getAttribute("href")) !== pages[n].url[lang])
             issues.push("header order");
@@ -148,7 +148,7 @@ console.log(
   api.length,
 );
 if (fails.length || errors.length) process.exitCode = 1;
-for (const l of ["tr", "en"])
+for (const l of ["tr", "en", "ru", "ar"])
   for (const w of [320, 768, 1440]) {
     const width = w === 320 ? 142 : w === 768 ? 225 : 300;
     const tiles = await Promise.all(

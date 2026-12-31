@@ -22,32 +22,52 @@ const regions = [
   [
     "Avrupa",
     "Europe",
+    "Европа",
+    "أوروبا",
     "İngiltere, Almanya, İspanya, Sırbistan, Hırvatistan, Slovakya, İsveç, Norveç",
     "England, Germany, Spain, Serbia, Croatia, Slovakia, Sweden, Norway",
+    "Великобритания, Германия, Испания, Сербия, Хорватия, Словакия, Швеция, Норвегия",
+    "المملكة المتحدة، ألمانيا، إسبانيا، صربيا، كرواتيا، سلوفاكيا، السويد، النرويج",
   ],
   [
     "Avrasya",
     "Eurasia",
+    "Евразия",
+    "أوراسيا",
     "Rusya, Özbekistan, Kırgızistan, Kazakistan, Azerbaycan, Gürcistan",
     "Russia, Uzbekistan, Kyrgyzstan, Kazakhstan, Azerbaijan, Georgia",
+    "Россия, Узбекистан, Кыргызстан, Казахстан, Азербайджан, Грузия",
+    "روسيا، أوزبكستان، قيرغيزستان، كازاخستان، أذربيجان، جورجيا",
   ],
   [
     "Orta Doğu",
     "Middle East",
+    "Ближний Восток",
+    "الشرق الأوسط",
     "Suudi Arabistan, Umman, Ürdün, Bahreyn, BAE, Katar, Kuveyt, Irak, Suriye",
     "Saudi Arabia, Oman, Jordan, Bahrain, United Arab Emirates, Qatar, Kuwait, Iraq, Syria",
+    "Саудовская Аравия, Оман, Иордания, Бахрейн, ОАЭ, Катар, Кувейт, Ирак, Сирия",
+    "السعودية، عُمان، الأردن، البحرين، الإمارات، قطر، الكويت، العراق، سوريا",
   ],
   [
     "Kuzey Afrika",
     "North Africa",
+    "Северная Африка",
+    "شمال أفريقيا",
     "Mısır, Libya, Tunus, Cezayir, Fas",
     "Egypt, Libya, Tunisia, Algeria, Morocco",
+    "Египет, Ливия, Тунис, Алжир, Марокко",
+    "مصر، ليبيا، تونس، الجزائر، المغرب",
   ],
   [
     "Amerika",
     "Americas",
+    "Северная и Южная Америка",
+    "الأمريكتان",
     "ABD, Brezilya, Şili, Arjantin, Kanada",
     "United States, Brazil, Chile, Argentina, Canada",
+    "США, Бразилия, Чили, Аргентина, Канада",
+    "الولايات المتحدة، البرازيل، تشيلي، الأرجنتين، كندا",
   ],
 ];
 export default function Site({
@@ -76,7 +96,12 @@ export default function Site({
       loading={id ? "eager" : "lazy"}
       width="1290"
       height="758"
-      alt={t("ERKA İstanbul ofisi", "ERKA Istanbul office")}
+      alt={t(
+        "ERKA İstanbul ofisi",
+        "ERKA Istanbul office",
+        "Офис ERKA в Стамбуле",
+        "مكتب ERKA في إسطنبول",
+      )}
     />
   );
   const image = (i: number) => (
@@ -114,7 +139,7 @@ export default function Site({
       {regions.map((r) => (
         <details key={r[0]}>
           <summary>{r[l]}</summary>
-          <p>{r[l + 2]}</p>
+          <p>{r[l + 4]}</p>
         </details>
       ))}
     </div>
@@ -125,7 +150,12 @@ export default function Site({
       <p>{home[i][2][l]}</p>
     </>
   );
-  const city = t("İstanbul, Türkiye", "Istanbul, Türkiye");
+  const city = t(
+    "İstanbul, Türkiye",
+    "Istanbul, Türkiye",
+    "Стамбул, Турция",
+    "إسطنبول، تركيا",
+  );
   const legal = id >= 16 && id <= 19,
     form = id >= 13 && id <= 15;
   const footerLinks = (ids: number[]) =>
@@ -137,7 +167,12 @@ export default function Site({
   return (
     <>
       <a className="skip" href="#main">
-        {t("İçeriğe geç", "Skip to content")}
+        {t(
+          "İçeriğe geç",
+          "Skip to content",
+          "Перейти к содержанию",
+          "انتقل إلى المحتوى",
+        )}
       </a>
       <div className="top">
         <div className="wrap between">
@@ -147,7 +182,12 @@ export default function Site({
           </span>
           <span>
             <Package />
-            {t("Minimum sipariş 1 palet", "Minimum order of one pallet")}
+            {t(
+              "Minimum sipariş 1 palet",
+              "Minimum order of one pallet",
+              "Минимальный заказ — 1 палета",
+              "الحد الأدنى للطلب منصة نقالة واحدة",
+            )}
           </span>
         </div>
       </div>
@@ -167,7 +207,14 @@ export default function Site({
             <section className="hero">
               <div className="wrap split">
                 <div className="copy">
-                  <div className="eyebrow">Global FMCG Trade</div>
+                  <div className="eyebrow">
+                    {t(
+                      "Uluslararası FMCG Ticareti",
+                      "Global FMCG Trade",
+                      "Международная торговля товарами повседневного спроса",
+                      "التجارة الدولية للسلع الاستهلاكية",
+                    )}
+                  </div>
                   <h1>{txt(0)}</h1>
                   <strong>{txt(1)}</strong>
                   <p>{txt(2)}</p>
@@ -178,11 +225,21 @@ export default function Site({
                     </a>
                     <a className="btn outline" href={locale(l).products}>
                       <Package />
-                      {t("Ürünleri incele", "Browse products")}
+                      {t(
+                        "Ürünleri incele",
+                        "Browse products",
+                        "Перейти к товарам",
+                        "تصفّح المنتجات",
+                      )}
                     </a>
                     <a className="link" href={url(13) + "#list"}>
                       <FilePlus2 />
-                      {t("Liste ekle", "Add a list")}
+                      {t(
+                        "Liste ekle",
+                        "Add a list",
+                        "Прикрепить список",
+                        "إرفاق قائمة",
+                      )}
                     </a>
                   </div>
                 </div>
@@ -197,6 +254,8 @@ export default function Site({
                   alt={t(
                     "Kişisel bakım, temizlik ve gıda ambalajları",
                     "Personal care, cleaning and grocery packaging",
+                    "Упаковка средств гигиены, бытовой химии и продуктов питания",
+                    "عبوات منتجات العناية الشخصية والتنظيف والمواد الغذائية",
                   )}
                 />
               </div>
@@ -204,7 +263,15 @@ export default function Site({
             <section className="wrap section">
               <div className="between title">
                 <h2>{home[0][0][l]}</h2>
-                {link(5, t("Tüm kategoriler", "All categories"))}
+                {link(
+                  5,
+                  t(
+                    "Tüm kategoriler",
+                    "All categories",
+                    "Все категории",
+                    "جميع الفئات",
+                  ),
+                )}
               </div>
               <div className="cards five">
                 {groups.map((g, i) => (
@@ -222,7 +289,15 @@ export default function Site({
               <div className="wrap">
                 <div className="between title">
                   <h2>{home[1][0][l]}</h2>
-                  {link(6, t("Tüm markalar", "All brands"))}
+                  {link(
+                    6,
+                    t(
+                      "Tüm markalar",
+                      "All brands",
+                      "Все бренды",
+                      "جميع العلامات التجارية",
+                    ),
+                  )}
                 </div>
                 <Directory names={names} l={l} kind="home" />
               </div>
@@ -247,6 +322,8 @@ export default function Site({
                     {t(
                       "Ürün belirleme,Ambalaj kontrolü,Teklif,Yükleme ve sevkiyat",
                       "Item selection,Pack verification,Quotation,Loading and shipment",
+                      "Подбор товара,Проверка упаковки,Коммерческое предложение,Погрузка и отправка",
+                      "تحديد المنتج,التحقق من العبوة,عرض السعر,التحميل والشحن",
                     )
                       .split(",")
                       .map((s) => (
@@ -310,6 +387,8 @@ export default function Site({
                         {t(
                           "Taslak • Onay bekliyor",
                           "Draft • Pending approval",
+                          "Проект • Ожидает утверждения",
+                          "مسودة • بانتظار الاعتماد",
                         )}
                       </div>
                     )}
@@ -317,7 +396,13 @@ export default function Site({
                     <p>{txt(1)}</p>
                     {id === 5 && (
                       <a className="link" href={locale(l).products}>
-                        {t("Tüm ürünler", "All products")} <ArrowRight />
+                        {t(
+                          "Tüm ürünler",
+                          "All products",
+                          "Все товары",
+                          "جميع المنتجات",
+                        )}{" "}
+                        <ArrowRight />
                       </a>
                     )}
                     {id === 12 && actions(13, 15)}
@@ -357,12 +442,14 @@ export default function Site({
                         {t(
                           "Bu kategorideki ürünler",
                           "Products in this category",
+                          "Товары этой категории",
+                          "منتجات هذه الفئة",
                         )}{" "}
                         <ArrowRight />
                       </a>
                     )}
                     {txt(3)
-                      .split(", ")
+                      .split(/[,،]\s*/)
                       .map((s) => {
                         const type = categoryTypes.find(
                           (key) => types[key as keyof typeof types]?.[l] === s,
@@ -441,22 +528,34 @@ export default function Site({
                   alt="ERKA"
                 />
               </a>
-              <p>Global FMCG Trade</p>
+              <p>
+                {t(
+                  "Uluslararası FMCG Ticareti",
+                  "Global FMCG Trade",
+                  "Международная торговля товарами повседневного спроса",
+                  "التجارة الدولية للسلع الاستهلاكية",
+                )}
+              </p>
             </div>
             {[
               [5, 6, 15, 13],
               [1, 2, 3, 4],
             ].map((ids, i) => {
               const title = i
-                ? t("Kurumsal", "Company")
-                : t("Ürünler", "Products");
+                ? t("Kurumsal", "Company", "Компания", "الشركة")
+                : t("Ürünler", "Products", "Товары", "المنتجات");
               return (
                 <div key={title}>
                   <div className="footWide">
                     <strong>{title}</strong>
                     {!i && (
                       <a href={locale(l).products}>
-                        {t("Tüm ürünler", "All products")}
+                        {t(
+                          "Tüm ürünler",
+                          "All products",
+                          "Все товары",
+                          "جميع المنتجات",
+                        )}
                       </a>
                     )}
                     {footerLinks(ids)}
@@ -465,7 +564,12 @@ export default function Site({
                     <summary>{title}</summary>
                     {!i && (
                       <a href={locale(l).products}>
-                        {t("Tüm ürünler", "All products")}
+                        {t(
+                          "Tüm ürünler",
+                          "All products",
+                          "Все товары",
+                          "جميع المنتجات",
+                        )}
                       </a>
                     )}
                     {footerLinks(ids)}

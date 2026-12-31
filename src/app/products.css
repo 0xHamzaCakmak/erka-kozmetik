@@ -52,7 +52,7 @@
   box-shadow: inset 0 -2px var(--blue);
 }
 .draft .link + .link {
-  margin-left: 18px;
+  margin-inline-start: 18px;
 }
 .catalog-head {
   background: linear-gradient(105deg, #edf4f9, #f6f9fc);
@@ -129,12 +129,12 @@
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--platinum) transparent;
-  padding-right: 6px;
+  padding-inline-end: 6px;
   margin-bottom: 12px;
 }
 .facets button {
   width: 100%;
-  text-align: left;
+  text-align: start;
   justify-content: space-between;
   border-radius: 6px;
   color: var(--secondary);
@@ -202,7 +202,7 @@
 }
 .product-open {
   flex-direction: column;
-  text-align: left;
+  text-align: start;
   align-items: stretch;
   justify-content: flex-start;
   flex: 1;
@@ -303,7 +303,7 @@
 .floating-quote {
   position: fixed;
   bottom: max(18px, env(safe-area-inset-bottom));
-  right: var(--edge);
+  inset-inline-end: var(--edge);
   z-index: 4;
   box-shadow: 0 5px 25px #10263f30;
   border-radius: 8px;
@@ -324,26 +324,20 @@
 .catalog-close {
   position: absolute;
   top: 10px;
-  right: 10px;
+  inset-inline-end: 10px;
   background: var(--light);
   border-radius: 50%;
   z-index: 1;
 }
-.catalog-switch {
-  position: absolute;
-  top: 10px;
-  right: 60px;
-  min-width: 44px;
-  justify-content: center;
-}
+
 .catalog-sheet h2 {
   font-size: clamp(22px, 3vw, 28px);
 }
 .catalog-sheet > h2 {
-  padding-right: 88px;
+  padding-inline-end: 88px;
 }
 .catalog-sheet > .link {
-  margin-left: 14px;
+  margin-inline-start: 14px;
 }
 .product-detail {
   display: grid;
@@ -452,8 +446,9 @@
     width: 100%;
   }
   .mobile-filters[aria-expanded="false"] {
-    float: left;
-    margin: 2px 14px 0 0;
+    float: inline-start;
+    margin: 2px 0 0;
+    margin-inline-end: 14px;
   }
   .result-bar {
     gap: 6px;
@@ -522,7 +517,7 @@
     padding: 20px;
   }
   .catalog-sheet > h2 {
-    padding-right: 88px;
+    padding-inline-end: 88px;
   }
   .product-detail .pack {
     margin-top: 20px;
@@ -548,7 +543,7 @@
     float: none;
     position: absolute;
     top: 18px;
-    left: 0;
+    inset-inline-start: 0;
     margin: 0;
   }
   .result-bar {

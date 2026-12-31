@@ -1,52 +1,192 @@
 {
   "types": {
-    "hair-care": ["Saç Bakımı", "Hair Care"],
-    "powder-detergent": ["Toz Deterjan", "Powder Detergent"],
-    "dishwashing-tablet": ["Bulaşık makinesi tableti", "Dishwashing Tablet"],
-    "liquid-detergent": ["Sıvı çamaşır deterjanı", "Liquid laundry detergent"],
-    "surface-cleaner": ["Yüzey Temizleyici", "Surface Cleaner"],
-    "surface-cleaning-wipe": ["Yüzey Mendili", "Surface Cleaning Wipes"],
-    "softener": ["Çamaşır Yumuşatıcı", "Fabric Softener"],
-    "bleach": ["Çamaşır Suyu", "Bleach"],
-    "liquid-hand-soap": ["Sıvı El Sabunu", "Liquid Hand Soap"],
-    "wc-block": ["Klozet bloğu", "Toilet blocks"],
-    "personal-care": ["Kişisel Bakım", "Personal Care"],
-    "dishwashing-liquid": ["Sıvı bulaşık deterjanı", "Dishwashing Liquid"],
-    "paper-towel": ["Kağıt Havlu", "Paper Towel"],
-    "toilet-paper": ["Tuvalet Kağıdı", "Toilet Paper"],
-    "cleaning-set": ["Temizlik Seti", "Cleaning Set"],
-    "wet-wipes": ["Islak Mendil", "Wet Wipes"],
-    "mop-wipe": ["Paspas ve mop mendili", "Mop & Wipes"],
-    "bar-soap": ["Katı Sabun", "Bar Soap"],
-    "stain-remover": ["Leke Çıkarıcı", "Stain Remover"],
-    "lighter": ["Çakmak", "Lighters"],
-    "room-freshener": ["Oda Kokusu", "Room Freshener"],
-    "cleaning-tool": ["Temizlik Gereçleri", "Cleaning Tools"],
-    "oral-care": ["Ağız Bakımı", "Oral Care"],
-    "scent-booster-beads": ["Çamaşır Parfümü", "Scent Booster Beads"],
-    "dishwashing-sponge": ["Bulaşık Süngeri", "Dishwashing Sponge"],
-    "dishwasher-care": ["Bulaşık makinesi bakımı", "Dishwasher care"],
-    "flour": ["Un", "Flour"],
-    "sugar": ["Şeker", "Sugar"],
-    "salt": ["Tuz", "Salt"],
-    "beans": ["Kuru fasulye", "Dried beans"],
-    "chickpeas": ["Nohut", "Chickpeas"],
-    "rice": ["Pirinç", "Rice"],
-    "lentils": ["Mercimek", "Lentils"],
-    "bulgur": ["Bulgur", "Bulgur"],
-    "spread": ["Kahvaltılık krema", "Breakfast spreads"],
-    "snacks": ["Cips", "Crisps"],
-    "biscuits": ["Bisküvi", "Biscuits"],
-    "chocolate": ["Çikolata", "Chocolate"],
-    "bars": ["Çikolata bar", "Chocolate bars"],
-    "wafers": ["Gofret", "Wafers"],
-    "pralines": ["Pralin", "Pralines"],
-    "tea": ["Siyah çay", "Black tea"],
-    "coffee": ["Kahve", "Coffee"],
-    "juice": ["Meyve suyu", "Fruit juice"],
-    "mineral": ["Maden suyu", "Mineral water"],
-    "soda": ["Gazlı içecek", "Soft drinks"],
-    "energy": ["Enerji içeceği", "Energy drinks"],
-    "icedtea": ["Soğuk çay", "Iced tea"]
+    "hair-care": [
+      "Saç Bakımı",
+      "Hair Care",
+      "Уход за волосами",
+      "العناية بالشعر"
+    ],
+    "powder-detergent": [
+      "Toz Deterjan",
+      "Powder Detergent",
+      "Стиральный порошок",
+      "مسحوق الغسيل"
+    ],
+    "dishwashing-tablet": [
+      "Bulaşık makinesi tableti",
+      "Dishwashing Tablet",
+      "Таблетки для посудомоечных машин",
+      "أقراص غسالة الأطباق"
+    ],
+    "liquid-detergent": [
+      "Sıvı çamaşır deterjanı",
+      "Liquid laundry detergent",
+      "Жидкое средство для стирки",
+      "سائل الغسيل"
+    ],
+    "surface-cleaner": [
+      "Yüzey Temizleyici",
+      "Surface Cleaner",
+      "Средство для поверхностей",
+      "منظف الأسطح"
+    ],
+    "surface-cleaning-wipe": [
+      "Yüzey Mendili",
+      "Surface Cleaning Wipes",
+      "Салфетки для уборки",
+      "مناديل تنظيف الأسطح"
+    ],
+    "softener": [
+      "Çamaşır Yumuşatıcı",
+      "Fabric Softener",
+      "Кондиционер для белья",
+      "منعم الأقمشة"
+    ],
+    "bleach": ["Çamaşır Suyu", "Bleach", "Отбеливатель", "مبيّض"],
+    "liquid-hand-soap": [
+      "Sıvı El Sabunu",
+      "Liquid Hand Soap",
+      "Жидкое мыло",
+      "صابون سائل"
+    ],
+    "wc-block": [
+      "Klozet bloğu",
+      "Toilet blocks",
+      "Блок для унитаза",
+      "معطر المرحاض"
+    ],
+    "personal-care": [
+      "Kişisel Bakım",
+      "Personal Care",
+      "Личная гигиена",
+      "العناية الشخصية"
+    ],
+    "dishwashing-liquid": [
+      "Sıvı bulaşık deterjanı",
+      "Dishwashing Liquid",
+      "Средство для мытья посуды",
+      "سائل غسل الأطباق"
+    ],
+    "paper-towel": [
+      "Kağıt Havlu",
+      "Paper Towel",
+      "Бумажные полотенца",
+      "مناشف ورقية"
+    ],
+    "toilet-paper": [
+      "Tuvalet Kağıdı",
+      "Toilet Paper",
+      "Туалетная бумага",
+      "ورق حمام"
+    ],
+    "cleaning-set": [
+      "Temizlik Seti",
+      "Cleaning Set",
+      "Набор для уборки",
+      "طقم تنظيف"
+    ],
+    "wet-wipes": [
+      "Islak Mendil",
+      "Wet Wipes",
+      "Влажные салфетки",
+      "مناديل مبللة"
+    ],
+    "mop-wipe": [
+      "Paspas ve mop mendili",
+      "Mop & Wipes",
+      "Салфетки для швабры",
+      "مناديل الممسحة"
+    ],
+    "bar-soap": ["Katı Sabun", "Bar Soap", "Твёрдое мыло", "صابون صلب"],
+    "stain-remover": [
+      "Leke Çıkarıcı",
+      "Stain Remover",
+      "Пятновыводитель",
+      "مزيل البقع"
+    ],
+    "lighter": ["Çakmak", "Lighters", "Зажигалки", "ولّاعات"],
+    "room-freshener": [
+      "Oda Kokusu",
+      "Room Freshener",
+      "Освежитель воздуха",
+      "معطر الجو"
+    ],
+    "cleaning-tool": [
+      "Temizlik Gereçleri",
+      "Cleaning Tools",
+      "Инвентарь для уборки",
+      "أدوات التنظيف"
+    ],
+    "oral-care": [
+      "Ağız Bakımı",
+      "Oral Care",
+      "Гигиена полости рта",
+      "العناية بالفم"
+    ],
+    "scent-booster-beads": [
+      "Çamaşır Parfümü",
+      "Scent Booster Beads",
+      "Ароматизатор для белья",
+      "معطر الغسيل"
+    ],
+    "dishwashing-sponge": [
+      "Bulaşık Süngeri",
+      "Dishwashing Sponge",
+      "Губка для посуды",
+      "إسفنجة غسل الأطباق"
+    ],
+    "dishwasher-care": [
+      "Bulaşık makinesi bakımı",
+      "Dishwasher care",
+      "Уход за посудомоечной машиной",
+      "العناية بغسالة الأطباق"
+    ],
+    "flour": ["Un", "Flour", "Мука", "دقيق"],
+    "sugar": ["Şeker", "Sugar", "Сахар", "سكر"],
+    "salt": ["Tuz", "Salt", "Соль", "ملح"],
+    "beans": ["Kuru fasulye", "Dried beans", "Фасоль", "فاصوليا جافة"],
+    "chickpeas": ["Nohut", "Chickpeas", "Нут", "حمص"],
+    "rice": ["Pirinç", "Rice", "Рис", "أرز"],
+    "lentils": ["Mercimek", "Lentils", "Чечевица", "عدس"],
+    "bulgur": ["Bulgur", "Bulgur", "Булгур", "برغل"],
+    "spread": [
+      "Kahvaltılık krema",
+      "Breakfast spreads",
+      "Сладкие пасты",
+      "كريمات قابلة للدهن"
+    ],
+    "snacks": ["Cips", "Crisps", "Чипсы", "رقائق البطاطس"],
+    "biscuits": ["Bisküvi", "Biscuits", "Печенье", "بسكويت"],
+    "chocolate": ["Çikolata", "Chocolate", "Шоколад", "شوكولاتة"],
+    "bars": [
+      "Çikolata bar",
+      "Chocolate bars",
+      "Шоколадные батончики",
+      "ألواح الشوكولاتة"
+    ],
+    "wafers": ["Gofret", "Wafers", "Вафли", "ويفر"],
+    "pralines": ["Pralin", "Pralines", "Пралине", "برالين"],
+    "tea": ["Siyah çay", "Black tea", "Чёрный чай", "شاي أسود"],
+    "coffee": ["Kahve", "Coffee", "Кофе", "قهوة"],
+    "juice": ["Meyve suyu", "Fruit juice", "Фруктовый сок", "عصير فواكه"],
+    "mineral": [
+      "Maden suyu",
+      "Mineral water",
+      "Минеральная вода",
+      "مياه معدنية"
+    ],
+    "soda": [
+      "Gazlı içecek",
+      "Soft drinks",
+      "Газированные напитки",
+      "مشروبات غازية"
+    ],
+    "energy": [
+      "Enerji içeceği",
+      "Energy drinks",
+      "Энергетические напитки",
+      "مشروبات طاقة"
+    ],
+    "icedtea": ["Soğuk çay", "Iced tea", "Холодный чай", "شاي مثلّج"]
   }
 }
